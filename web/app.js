@@ -2,9 +2,9 @@ const $ = id => document.getElementById(id);
 const names = { course: 'Bài học', grammar: 'Ngữ pháp', words: 'Từ vựng', exams: 'Thi vào 10' };
 const headings = {
   course: ['Global Success · Lớp 9', 'Học tiếng Anh lớp 9', '12 Unit và 4 bài ôn tập. Nghe, đọc, luyện nói rồi kiểm tra kiến thức.'],
-  grammar: ['Ngữ pháp · Lớp 9', 'Hiểu cách dùng', '16 chuyên đề với ví dụ, lỗi dễ mắc và câu hỏi vận dụng.'],
+  grammar: ['Ngữ pháp · Lớp 9', 'Hiểu cách dùng', `${grammar.length} chuyên đề với ví dụ, lỗi dễ mắc và câu hỏi vận dụng.`],
   words: ['Từ vựng · 12 Unit', 'Học từ theo chủ đề', '266 mục từ có phiên âm, nghĩa tiếng Việt và bài luyện theo Unit.'],
-  exams: ['Tiếng Anh · Hà Nội', 'Ôn thi vào lớp 10', '10 đề theo tài liệu Hà Nội và 1 đề tự luyện. Làm bài rồi xem lời giải từng câu.'],
+  exams: ['Tiếng Anh · Hà Nội', 'Ôn thi vào lớp 10', `${tracks.exams.length} đề luyện tập, gồm ${series2026.length} đề mới cho năm học 2026–2027. Nộp bài để xem lời giải và phân tích từng lựa chọn.`],
 };
 const attempts = new Map();
 let item, state;
@@ -32,7 +32,7 @@ function escapeText(s) {
 function mark(s) {
   return escapeText(s).replace(/\[([^\]]+)\]/g, '<u>$1</u>');
 }
-function duration(activity) { return activity.id === '2021-119' ? 45 : 60; }
+function duration(activity) { return activity.paper?.minutes ?? (activity.id === '2021-119' ? 45 : 60); }
 function badge(activity) {
   const data = attempt(activity);
   if (data.graded) return `<span class="pill finished">✓ ${score(activity, data.answers).correct}/${activity.count} đúng</span>`;
@@ -64,13 +64,39 @@ function catalog(track, selectedUnit) {
     $('listing').innerHTML = ['Cộng đồng của chúng ta', 'Di sản của chúng ta', 'Thế giới của chúng ta', 'Tầm nhìn tương lai']
       .map((name, i) => block(`${num(i+1)} · ${name}`, list.slice(i*4, i*4+4))).join('');
   } else if (track === 'grammar') {
-    $('listing').innerHTML = block('Nền tảng câu', list.slice(0, 8)) + block('So sánh và biến đổi câu', list.slice(8));
+    $('listing').innerHTML = block('Nền tảng câu', list.slice(0, 8)) + block('So sánh và biến đổi câu', list.slice(8, 16)) +
+      block('Ngữ âm và cấu trúc thường gặp', list.slice(16, 24)) + block('Kĩ năng làm bài', list.slice(24));
   } else if (track === 'words') {
     vocabulary(selectedUnit);
   } else {
-    $('listing').innerHTML = block('Đề tự luyện và hai năm gần nhất', list.slice(0, 3)) +
-      block('Minh họa và tham khảo 2025', list.slice(3, 7)) + block('Luyện thêm theo năm học', list.slice(7)) +
-      '<p class="note">Bản luyện tập biên tập từ các đề và bảng đáp án do Loigiaihay.com tổng hợp. Số năm theo năm học trên đề. Biển báo được chuyển thành chữ. Câu có dữ liệu mâu thuẫn được ghi rõ và không tính điểm. Điểm chỉ để tự luyện.</p>';
+    const recent = list.filter(a => a.paper);
+    const original = list.filter(a => !a.paper);
+    $('listing').innerHTML = `<div class="filters exam-filters">
+      <input id="exam-search" type="search" placeholder="Tìm trường, mã đề hoặc năm học…" aria-label="Tìm đề">
+      <select id="collection" aria-label="Bộ đề"><option value="all">Tất cả đề</option>
+      <option value="school">Đề trường và đề mẫu 2026–2027</option><option value="practice">Practice Tests · 60 phút</option>
+      <option value="mixed">Practice Tests · 90 phút</option><option value="original">Đề trước đây và đề tự luyện</option></select></div>
+      <div id="exam-list"></div>
+      <p class="note">Nguồn: bộ đề luyện thi 2026–2027 của Academic English — Thầy Hà và các đề do Loigiaihay.com tổng hợp. Đây là bản luyện tập đã biên tập, không phải đáp án chính thức. Biển báo chuyển thành chữ hoặc kí hiệu. Câu thảo luận không tính điểm.</p>`;
+    function showExams() {
+      const query = normalize($('exam-search').value.trim());
+      const collection = $('collection').value;
+      const groups = [
+        ['original', 'Đề tự luyện và hai năm gần nhất', original.slice(0, 3)],
+        ['school', '2026–2027 · Đề trường và đề mẫu', recent.slice(0, 20)],
+        ['practice', '2026–2027 · Practice Tests 1–15', recent.slice(20, 35)],
+        ['mixed', '2026–2027 · Practice Tests 16–18 · Có phần viết', recent.slice(35)],
+        ['original', 'Minh họa và tham khảo 2025', original.slice(3, 7)],
+        ['original', 'Luyện thêm theo năm học', original.slice(7)],
+      ];
+      $('exam-list').innerHTML = groups.map(([key, title, exams]) => {
+        if (collection !== 'all' && key !== collection) return '';
+        const found = exams.filter(a => normalize(`${a.title} ${a.label} ${a.id}`).includes(query));
+        return found.length ? block(title, found) : '';
+      }).join('') || '<p role="status">Không tìm thấy đề. Hãy thử tên trường hoặc mã đề khác.</p>';
+    }
+    $('exam-search').oninput = $('collection').onchange = showExams;
+    showExams();
   }
 }
 
@@ -94,6 +120,9 @@ document.addEventListener('click', event => {
   utterance.onerror = e => { if (!['canceled','interrupted'].includes(e.error)) warning(); };
   speechSynthesis.speak(utterance);
 });
+function normalize(s) {
+  return s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ','d');
+}
 function vocabulary(unit) {
   $('listing').innerHTML = `<section class="block"><h2>Tra từ</h2>
     <div class="filters"><input id="search" type="search" aria-label="Tra từ" placeholder="Tìm bằng tiếng Anh hoặc tiếng Việt…">
@@ -102,7 +131,6 @@ function vocabulary(unit) {
     <div id="matches" aria-live="polite"></div><div id="dictionary"></div></section>`;
   $('filter').value = String(unit);
   const defaultResume = $('resume').innerHTML;
-  const normalize = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ','d');
   function search() {
     const query = normalize($('search').value.trim());
     const selection = Number($('filter').value);
@@ -144,22 +172,38 @@ function study() {
     ${lesson.speak ? `<p><b>Luyện nói · </b>${lesson.speak}</p><p><b>Luyện viết · </b>${lesson.write}</p>` : ''}`;
 }
 
+function feedback(q, selected) {
+  const d = q.detail;
+  const correct = q.key === selected;
+  const verdict = !q.choices ? 'Câu mẫu' : q.key === '?' ? 'Cùng phân tích · Không tính điểm' :
+    correct ? `Đúng · ${q.key}` : `Bạn chọn ${selected} · Đáp án ${q.key}`;
+  const color = !scored(q) ? 'neutral' : correct ? 'right' : 'wrong';
+  const line = (label, value) => value ? `<p><b>${label}:</b> ${escapeText(value)}</p>` : '';
+  const other = Object.entries(d?.other || {}).filter(([letter]) => letter !== selected)
+    .map(([letter, value]) => line(letter, value)).join('');
+  return `<div class="feedback ${color}"><strong>${verdict}</strong>
+    ${line('Lưu ý về đề', d?.note)}
+    ${d?.reference ? line('Đáp án tham khảo', d.reference) : ''}
+    <p>${escapeText(q.why)}</p>
+    ${line(`Phương án ${selected}`, d?.other?.[selected])}
+    ${d ? `<details><summary>Phân tích chi tiết · ${escapeText(d.skill)}</summary>
+      ${line('Dịch', d.translation)}${line('Dẫn chứng', d.evidence)}${other}
+      ${line('Dễ nhầm', d.trap)}${line('Ghi nhớ', d.remember)}</details>` : ''}</div>`;
+}
 function renderQuestion(q, index) {
   const selected = state.answers[index];
   const manual = !scored(q);
-  const correct = q.key === selected;
   const note = !q.choices ? 'Tự đối chiếu' : manual ? 'Câu thảo luận · Không tính điểm' : '';
   const inputs = q.choices ? q.choices.map((choice, i) => {
-    const letter = letters[i];
+    const letter = choiceLetters(q)[i];
     const color = !state.graded || manual ? '' : q.key === letter ? 'right' : letter === selected ? 'wrong' : '';
     return `<label class="${color}"><input type="radio" name="${index}" value="${letter}" ${selected === letter ? 'checked' : ''}>
       <strong>${letter}</strong><span lang="${item.track === 'words' ? 'vi' : 'en'}">${mark(choice)}</span></label>`;
   }).join('') : `<textarea name="${index}" maxlength="1200" aria-label="Bài viết câu ${index+1}" rows="3" placeholder="Viết câu trả lời bằng tiếng Anh…">${escapeText(selected || '')}</textarea>`;
-  const verdict = manual ? (q.choices ? 'Cùng phân tích' : 'Câu mẫu') : correct ? `Đúng · ${q.key}` : `Bạn chọn ${selected} · Đáp án ${q.key}`;
   return `<fieldset id="q${index}" ${state.graded ? 'disabled' : ''}>
     <legend><b>Câu ${index+1}${note ? ' · '+note : ''}</b><span lang="en">${mark(q.prompt)}</span></legend>
     ${item.track === 'words' ? speechButton(q.prompt.split(' /')[0].split(' (')[0], 'Nghe từ') : ''}
-    ${inputs}${state.graded ? `<p class="feedback ${manual ? 'neutral' : correct ? 'right' : 'wrong'}"><strong>${verdict}</strong><br>${mark(q.why)}</p>` : ''}
+    ${inputs}${state.graded ? feedback(q, selected) : ''}
   </fieldset>`;
 }
 function updateProgress() {
@@ -223,6 +267,7 @@ function renderActivity(activity) {
   $('sections').hidden = item.groups.length === 1;
   $('sections').innerHTML = item.groups.map((s,i) => `<button data-part="${i}">${i+1}. ${s.title} <span></span></button>`).join('');
   study();
+  if (item.paper) $('related').innerHTML = '<small>Nguồn tài liệu</small><p>Academic English — Thầy Hà</p>';
   renderPart();
 }
 function go(part) {
@@ -269,18 +314,50 @@ $('grade').onclick = () => {
   state = emptyAttempt(item);
   go(0);
 };
-function route() {
+// Lazy paper scripts inherit the Pages build ID, including on a direct hash link.
+const releaseQuery = new URL(document.currentScript.src).search;
+const loading = new Map();
+function loadPaper(activity) {
+  if (loading.has(activity.id)) return loading.get(activity.id);
+  const task = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = `papers/${activity.id}.js${releaseQuery}`;
+    script.onload = () => activity.loaded ? resolve() : reject(new Error(activity.id));
+    script.onerror = reject;
+    document.head.append(script);
+  }).finally(() => loading.delete(activity.id));
+  loading.set(activity.id, task);
+  return task;
+}
+async function route() {
   window.speechSynthesis?.cancel();
   $('audio-status').textContent = '';
   const [id, n] = location.hash.slice(2).split('/');
   const activity = activities.get(id);
   const track = activity?.track || (Object.hasOwn(tracks,id) ? id : 'course');
   document.querySelectorAll('#tabs a').forEach(link => link.setAttribute('aria-current', link.hash === '#/'+track ? 'page' : 'false'));
+  const notice = $('paper-load');
+  notice.hidden = true;
   $('catalog').hidden = !!activity;
-  $('activity').hidden = !activity;
-  if (activity) renderActivity(activity);
-  else catalog(track, Number.isInteger(+n) && words[n-1] ? +n : 0);
+  $('activity').hidden = true;
   window.scrollTo(0,0);
+  if (!activity) return catalog(track, Number.isInteger(+n) && words[n-1] ? +n : 0);
+  if (activity.paper && !activity.loaded) {
+    const hash = location.hash;
+    notice.hidden = false;
+    notice.textContent = `Đang tải ${activity.title}…`;
+    try { await loadPaper(activity); }
+    catch {
+      if (hash !== location.hash) return;
+      notice.innerHTML = 'Không tải được đề. <button type="button">Thử lại</button> · <a href="#/exams">Về danh sách đề</a>';
+      notice.querySelector('button').onclick = route;
+      return;
+    }
+    if (hash !== location.hash) return;
+    notice.hidden = true;
+  }
+  $('activity').hidden = false;
+  renderActivity(activity);
 }
 window.addEventListener('hashchange', route);
 route();

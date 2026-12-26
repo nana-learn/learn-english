@@ -36,7 +36,19 @@ Các liên kết tài liệu bên dưới cần [bộ nguồn trên máy](../sou
 2. Dùng các đề tham khảo [1](../sources/hanoi/2025-tham-khao-1.md), [2](../sources/hanoi/2025-tham-khao-2.md), [3](../sources/hanoi/2025-tham-khao-3.md) để luyện đúng dạng còn yếu. Đề cũ hữu ích để ôn riêng từng kĩ năng, không phải lúc nào cũng có cùng thời gian hay cách tính điểm.
 3. Làm hai đề gần đây ở hai buổi khác nhau. Đừng học thuộc vị trí đáp án. Với câu không rõ trong bản chép, chữa riêng thay vì tính điểm.
 
-## Câu thảo luận trên website
+## Bộ luyện thi 2026–2027
+
+Trong **Thi vào 10**, lọc theo bộ hoặc tìm trường không cần dấu, ví dụ `dich vong`. Đây là tài liệu luyện tập của Academic English — Thầy Hà, không phải 38 đề thi chính thức.
+
+| Mã trên website | Nội dung | Thời gian gợi ý |
+| --- | --- | ---: |
+| `hn26-01` – `hn26-20` | 20 đề của trường, đề mẫu và minh họa | 60 phút |
+| `hn26-21` – `hn26-35` | Practice Tests 1–15 | 60 phút |
+| `hn26-36` – `hn26-38` | Practice Tests 16–18, có phần đúng/sai và tự viết | 90 phút |
+
+Có 93 câu thảo luận trong bộ mới. Với các câu này, xem **Lưu ý về đề** trước khi so sánh đáp án tham khảo. Một số câu có hơn một cách hiểu, phụ thuộc giọng đọc hoặc có lỗi trong bản in. Sau khi nộp, đọc lí do cho lựa chọn của mình rồi mở **Phân tích chi tiết** để xem các lựa chọn khác, dẫn chứng nếu có và mục ghi nhớ. Với câu viết, đối chiếu cấu trúc và nghĩa, không bắt buộc trùng từng chữ.
+
+## Câu thảo luận trong 10 đề trước đây
 
 Bài luyện giữ vị trí câu nhưng tách 10 câu sau khỏi điểm số. Có thể bỏ qua hoặc thử chọn đáp án rồi đọc giải thích sau khi nộp. Các mã là phần sau `#/` trong địa chỉ bài luyện.
 

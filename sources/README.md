@@ -2,7 +2,12 @@
 
 Bắt đầu với [Book Map](global-success/book-map.md) để tìm nội dung từng kĩ năng, hoặc [Glossary](global-success/glossary.md) để tra 266 mục từ theo Unit, kèm phiên âm và nghĩa tiếng Việt.
 
-## Thi vào 10 Hà Nội
+## Tài liệu bổ sung
+
+- `../30_chuyen_de.pdf` (173 trang ảnh): mục lục trang 1, bài học và luyện tập trang 2–151, đáp án trang 152–172, trang cuối trống. Website giữ mã 16 chuyên đề đã có, bổ sung 14 bài tự soạn theo nội dung còn thiếu. Câu phức và liên từ cùng nằm ở bài 18. Số bài trên web không phải số chuyên đề trong PDF.
+- `../Giai_de_vao_10_2026-2027.pdf` (732 trang): bộ 38 đề của Academic English — Thầy Hà. Mở `#/hn26-01` đến `#/hn26-38` theo thứ tự mục lục. Mỗi tệp trong `web/papers/` ghi trang bắt đầu của đề để tiện đối chiếu. Xem [bảng phân nhóm](../docs/hanoi.md#bộ-luyện-thi-20262027).
+
+## Thi vào 10 Hà Nội · 10 tệp ban đầu
 
 [Bản đồ ôn tập theo dạng câu và Unit](../docs/hanoi.md) · 10 tệp, 181 trang, 390 câu (382 trắc nghiệm, 8 câu viết). Bảng đáp án do Loigiaihay.com cung cấp, không coi là đáp án chính thức của Sở. Chọn mã đề theo **năm học in trong tài liệu**, không theo năm cuối tên tệp.
 

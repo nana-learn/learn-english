@@ -15,51 +15,58 @@ const types = {
   cues: ['Dựng câu', 'Chọn câu đúng nhất dựa vào từ gợi ý.'],
   signs: ['Biển báo và tin nhắn', 'Đọc nội dung biển báo hoặc tin nhắn rồi chọn cách hiểu phù hợp.'],
   fill: ['Ghép câu vào đoạn', 'Chọn cụm từ hoặc câu thích hợp cho mỗi vị trí. Dùng mỗi lựa chọn một lần.'],
+  forms: ['Dạng từ', 'Viết dạng đúng của từ trong ngoặc. Đối chiếu câu mẫu sau khi nộp.'],
+  dictionary: ['Tra từ điển', 'Dựa vào mục từ và ví dụ, điền cụm từ phù hợp vào từng câu.'],
   rewrite: ['Viết lại câu', 'Viết cả câu bắt đầu bằng từ gợi ý. Tự đối chiếu câu mẫu sau khi nộp.'],
   combine: ['Viết với từ gợi ý', 'Dùng nguyên từ trong ngoặc, giữ nghĩa của câu gốc. Tự đối chiếu sau khi nộp.'],
 };
 // Exam positions change by year; attach study links to the skill, not the number.
 const studyTips = {
-  sound: ['Đọc âm cuối của từ gốc trước khi xét -s hoặc -ed. So sánh âm, không so sánh mặt chữ.', 'unit-1'],
-  stress: ['Tách từng từ thành âm tiết, đọc to và đánh dấu âm mạnh nhất. So sánh vị trí tính từ trái sang.', 'unit-9'],
+  sound: ['Đọc âm cuối của từ gốc trước khi xét -s hoặc -ed. So sánh âm, không so sánh mặt chữ.', 'grammar-17'],
+  stress: ['Tách từng từ thành âm tiết, đọc to và đánh dấu âm mạnh nhất. So sánh vị trí tính từ trái sang.', 'grammar-17'],
   language: ['Tìm chủ ngữ, mốc thời gian và loại từ cần điền. Đọc lại cả câu sau khi thay đáp án.', 'grammar-4'],
-  response: ['Xác định người nói đang mời, cảm ơn, đề nghị hay xin lỗi rồi chọn lời đáp đúng mục đích.', 'unit-5'],
-  synonym: ['Thay từng từ vào câu. Câu đúng phải giữ cả nghĩa lẫn chức năng của từ gốc.', 'unit-9'],
-  antonym: ['Diễn đạt lại ý gốc rồi tìm ý ngược lại. Cẩn thận với đáp án đồng nghĩa.', 'unit-9'],
-  error: ['Thử sửa từng phần được gạch chân. Kiểm tra sự hòa hợp giữa chủ ngữ và động từ trước.', 'grammar-2'],
+  response: ['Xác định người nói đang mời, cảm ơn, đề nghị hay xin lỗi rồi chọn lời đáp đúng mục đích.', 'grammar-27'],
+  synonym: ['Thay từng từ vào câu. Câu đúng phải giữ cả nghĩa lẫn chức năng của từ gốc.', 'grammar-26'],
+  antonym: ['Diễn đạt lại ý gốc rồi tìm ý ngược lại. Cẩn thận với đáp án đồng nghĩa.', 'grammar-26'],
+  error: ['Thử sửa từng phần được gạch chân. Kiểm tra sự hòa hợp giữa chủ ngữ và động từ trước.', 'grammar-25'],
   cloze: ['Đọc tới cuối câu trước khi chọn. Chú ý từ đứng ngay sau chỗ trống và mối liên hệ giữa hai câu.', 'grammar-4'],
-  reading: ['Gạch dưới từ khóa trong câu hỏi, tìm câu làm bằng chứng. Với câu hỏi ý chính, đọc lại câu đầu và câu cuối.', 'unit-12'],
+  reading: ['Gạch dưới từ khóa trong câu hỏi, tìm câu làm bằng chứng. Với câu hỏi ý chính, đọc lại câu đầu và câu cuối.', 'grammar-28'],
   notice: ['Xác định thời gian, địa điểm, yêu cầu của thông báo rồi đọc lại các cụm từ quanh chỗ trống.', 'grammar-3'],
   order: ['Tìm ý khái quát trước. Từ như this, these hay they cần có thông tin đứng trước để quy chiếu.', 'unit-3'],
-  equivalent: ['Kiểm tra lần lượt chủ thể, thì và ý khẳng định hoặc phủ định. Tránh lựa chọn làm thay đổi một chi tiết.', 'grammar-10'],
-  cues: ['Tách chủ ngữ và động từ chính. Kiểm tra số ít, số nhiều rồi mới xét mệnh đề phụ.', 'grammar-13'],
+  equivalent: ['Kiểm tra lần lượt chủ thể, thì và ý khẳng định hoặc phủ định. Tránh lựa chọn làm thay đổi một chi tiết.', 'grammar-29'],
+  cues: ['Tách chủ ngữ và động từ chính. Kiểm tra số ít, số nhiều rồi mới xét mệnh đề phụ.', 'grammar-30'],
   signs: ['Xác định hành động được yêu cầu hoặc bị cấm. Đừng thêm điều kiện không có trên biển.', 'unit-8'],
   fill: ['Thử ghép cả phần trước và sau chỗ trống. Kiểm tra câu đủ chủ ngữ, động từ và hợp mạch ý.', 'unit-10'],
-  rewrite: ['Giữ nguyên ý và mốc thời gian khi đổi cấu trúc. Đọc lại câu từ phần mở đầu cho sẵn.', 'grammar-12'],
+  forms: ['Xét vị trí chỗ trống, chọn từ loại rồi kiểm tra số nhiều, tiền tố và hậu tố.', 'grammar-4'],
+  dictionary: ['So sánh từ trước và sau chỗ trống với các cụm từ trong ví dụ của từ điển.', 'unit-9'],
+  rewrite: ['Giữ nguyên ý và mốc thời gian khi đổi cấu trúc. Đọc lại câu từ phần mở đầu cho sẵn.', 'grammar-29'],
   combine: ['Giữ nguyên từ trong ngoặc và kiểm tra quan hệ giữa hai ý.', 'unit-12'],
 };
 const letters = 'ABCD';
 const activities = new Map();
 const tracks = { course: [], grammar: [], words: [], exams: [] };
 
-function addActivity(track, id, title, label, parts, lesson = null) {
+function addActivity(track, id, title, label, parts, lesson = null, paper = null) {
   let start = 0;
   const groups = parts.map(part => {
     const [heading, instruction] = types[part.type] || [part.title, part.instruction];
-    const questions = part.questions.map(([prompt, options, key, why]) => ({
-      prompt, key, why,
-      choices: typeof options === 'string' ? options.split('|') : options || part.choices,
-    }));
+    // A paper's outline is enough to restore progress and scores in the catalog.
+    const questions = part.keys
+      ? Array.from(part.keys, key => ({ key: key === 'W' ? null : key }))
+      : part.questions.map(([prompt, options, key, why]) => ({
+          prompt, key, why,
+          choices: typeof options === 'string' ? options.split('|') : options || part.choices,
+        }));
     const group = { title: heading, instruction, start, questions, passage: part.passage, unit: part.unit, tip: studyTips[part.type] };
     start += questions.length;
     return group;
   });
   const questions = groups.flatMap(g => g.questions);
-  const item = { track, id, title, label, groups, questions, lesson,
+  const item = { track, id, title, label, groups, questions, lesson, paper,
     // Preserve the original test attempt across the upgrade.
     storageKey: id === 'practice' ? 'learn-english:hanoi:01:v1' : `learn-english:v1:${id}`,
     count: questions.filter(q => scored(q)).length,
-    written: questions.filter(q => !q.choices).length,
+    written: questions.filter(q => q.key === null).length,
     disputed: questions.filter(q => q.key === '?').length,
   };
   activities.set(id, item);
@@ -67,8 +74,10 @@ function addActivity(track, id, title, label, parts, lesson = null) {
 }
 
 function scored(q) { return q.key !== null && q.key !== '?'; }
+function choiceLetters(q) { return q.key === 'T' || q.key === 'F' ? 'TF' : letters; }
 function answered(q, answer) {
-  return typeof answer === 'string' && (q.choices ? /^[A-D]$/.test(answer) : answer.trim().length > 0);
+  if (typeof answer !== 'string') return false;
+  return q.key === null ? answer.trim().length > 0 : answer.length === 1 && choiceLetters(q).includes(answer);
 }
 function missingIndex(item, answers) {
   return item.questions.findIndex((q, i) => q.key !== '?' && !answered(q, answers[i]));
@@ -78,7 +87,7 @@ function score(item, answers) {
   item.questions.forEach((q, i) => {
     if (!scored(q) || answers[i] !== q.key) return;
     correct++;
-    // 2021: first 20 questions worth 0.3, last 10 worth 0.4. 2019: writing self-marked.
+    // 2021: first 20 questions worth 0.3, last 10 worth 0.4. Written work is self-assessed.
     points += item.id === '2021-119' ? (i < 20 ? 0.3 : 0.4) : 10 / item.count;
   });
   return { correct, grade: item.written ? null : Math.round(points * 100) / 100 };
@@ -89,7 +98,7 @@ function emptyAttempt(item) {
 function restoreAttempt(item, data) {
   if (!Array.isArray(data?.answers) || data.answers.length !== item.questions.length ||
       !Number.isInteger(data.part) || !item.groups[data.part] ||
-      !item.questions.every((q, i) => data.answers[i] === null || (q.choices ? answered(q, data.answers[i]) :
+      !item.questions.every((q, i) => data.answers[i] === null || (q.key !== null ? answered(q, data.answers[i]) :
         typeof data.answers[i] === 'string' && data.answers[i].length <= 1200))) return emptyAttempt(item);
   return { part: data.part, answers: data.answers, graded: data.graded === true && missingIndex(item, data.answers) < 0 };
 }
@@ -134,4 +143,28 @@ addActivity('exams', 'practice', 'Đề tự luyện 01', 'Tự biên soạn', s
 for (const paper of examBank) {
   const label = paper.id.includes('tham-khao') ? 'Đề tham khảo' : paper.id.includes('minh-hoa') ? 'Đề minh họa' : 'Đề theo năm học';
   addActivity('exams', paper.id, paper.title, label, paper.groups);
+}
+for (const paper of series2026) {
+  const parts = paper.plan.map(([type, keys]) => ({ type, keys }));
+  addActivity('exams', paper.id, paper.title, `2026–2027 · Bộ ${paper.id.slice(-2)}`, parts, null, paper);
+}
+
+// Each on-demand script supplies the content, while the catalog owns the answer keys.
+function installPaper(id, parts) {
+  const activity = activities.get(id);
+  if (!activity?.paper || parts.length !== activity.groups.length ||
+      parts.some((part, i) => part.items.length !== activity.groups[i].questions.length)) {
+    throw new Error(`Unexpected paper structure: ${id}`);
+  }
+  parts.forEach(({passage, choices, items}, i) => {
+    const group = activity.groups[i];
+    group.passage = passage;
+    items.forEach(([prompt, options, why, detail], j) => {
+      Object.assign(group.questions[j], { prompt, choices: options || choices, why, detail });
+    });
+    if (group.questions.some(q => choiceLetters(q) === 'TF')) {
+      group.instruction = 'Chọn True hoặc False cho câu 23–26, rồi chọn A, B, C hoặc D cho câu 27–28.';
+    }
+  });
+  activity.loaded = true;
 }

@@ -26,9 +26,11 @@ new Script(app);
 for (const [, id] of app.matchAll(/\$\('([\w-]+)'\)/g)) {
   assert((html + app).includes(`id="${id}"`), `Missing element #${id}`);
 }
-const { activities, tracks, units, grammar, words, emptyAttempt, missingIndex, score, restoreAttempt } =
-  runInContext('({ activities, tracks, units, grammar, words, emptyAttempt, missingIndex, score, restoreAttempt })', context);
-assert.equal(activities.size, 55);
+const { activities, tracks, units, grammar, words, emptyAttempt, missingIndex, score, restoreAttempt, choiceLetters } =
+  runInContext('({ activities, tracks, units, grammar, words, emptyAttempt, missingIndex, score, restoreAttempt, choiceLetters })', context);
+assert.equal(activities.size, 107);
+assert.equal(grammar.length, 30);
+assert.equal(tracks.exams.length, 49);
 assert.equal(new Set(Array.from(activities.values(), a => a.storageKey)).size, activities.size);
 assert.equal(activities.get('practice').storageKey, 'learn-english:hanoi:01:v1');
 assert.deepEqual(Array.from(activities.get('practice').groups, g => g.questions.length), [2,8,2,4,2,6,2,2,2,6,4]);
@@ -46,13 +48,45 @@ for (const [i,u] of units.entries()) {
 }
 for (let i=1; i<=4; i++) assert(activities.get(`review-${i}`).lesson.story);
 for (const t of grammar) assert(t.rule && t.example && t.trap && t.questions.length >= 3);
-const counts = { course: 52, grammar: 48, words: 266, exams: 430 };
+const counts = { course: 52, grammar: 90, words: 266, exams: 1950 };
 for (const [track, list] of Object.entries(tracks)) {
   assert.equal(list.flatMap(a => a.questions).length, counts[track]);
 }
 const imported = tracks.exams.slice(1);
-assert.equal(imported.reduce((n, a) => n + a.written, 0), 8);
-assert.equal(imported.reduce((n, a) => n + a.disputed, 0), 10);
+const series = imported.filter(a => a.paper);
+assert.equal(series.length, 38);
+assert.equal(series.filter(a => a.paper.minutes === 60).length, 35);
+assert.equal(series.filter(a => a.paper.minutes === 90).length, 3);
+assert.equal(imported.reduce((n, a) => n + a.written, 0), 44);
+assert.equal(imported.reduce((n, a) => n + a.disputed, 0), 103);
+for (const item of series) {
+  const { id, questions } = item;
+  assert.match(id, /^hn26-\d\d$/);
+  assert(!item.loaded && !questions[0].prompt, `Expected deferred content: ${id}`);
+  const mixed = item.paper.minutes === 90;
+  assert.equal(item.written, mixed ? 12 : 0);
+  assert.equal(questions.filter(q => choiceLetters(q) === 'TF').length, mixed ? 4 : 0);
+  // Restoring an attempt in the catalog must not depend on the deferred strings.
+  const saved = { part: 1, graded: true, answers: questions.map(q => q.key === null ? 'sample' : q.key === '?' ? null : q.key) };
+  assert(restoreAttempt(item, saved).graded, id);
+  const file = `papers/${id}.js`;
+  runInContext(read(file), context, {filename: file});
+  assert(item.loaded, file);
+  item.groups.forEach((group, i) => {
+    const type = item.paper.plan[i][0];
+    if (['notice', 'cloze', 'fill', 'reading', 'dictionary'].includes(type)) {
+      assert(group.passage?.length > 0, `${id} ${type}: missing text`);
+    }
+    if (['notice', 'cloze', 'fill'].includes(type)) {
+      assert.equal(group.passage.split('___').length - 1, group.questions.length, `${id} ${type}: blank count`);
+    }
+  });
+  assert(restoreAttempt(item, saved).graded, id);
+  if (mixed) {
+    assert.equal(restoreAttempt(item, {...saved, answers: saved.answers.with(22, 'A')}).graded, false);
+    assert.equal(restoreAttempt(item, {...saved, answers: saved.answers.with(28, ' ')}).graded, false);
+  }
+}
 for (const item of activities.values()) {
   const { id, groups, questions } = item;
   assert(item.title && item.label && item.count > 0, id);
@@ -64,12 +98,23 @@ for (const item of activities.values()) {
       const ref = `${id} Q${++n}`;
       assert(q.prompt?.trim() && q.why?.trim(), ref);
       if (q.choices) {
-        assert(/^[A-D?]$/.test(q.key), ref);
-        assert.equal(q.choices.length, 4, ref);
-        assert.equal(new Set(q.choices.map(c => c.trim())).size, 4, ref);
+        assert(/^[A-D?TF]$/.test(q.key), ref);
+        assert.equal(q.choices.length, choiceLetters(q).length, ref);
+        assert.equal(new Set(q.choices.map(c => c.trim())).size, q.choices.length, ref);
+        if (choiceLetters(q) === 'TF') assert.deepEqual(Array.from(q.choices), ['True','False'], ref);
         assert(q.choices.every(c => c.trim()), ref);
       } else {
-        assert(id === '2019-001' && n > 32 && q.key === null, ref);
+        assert(q.key === null && ((id === '2019-001' && n > 32) || (item.paper?.minutes === 90 && n > 28)), ref);
+      }
+      if (item.paper) {
+        assert(q.detail?.skill && q.detail.remember, `Missing review: ${ref}`);
+        if (q.key === '?') assert(q.detail.note && q.detail.reference, ref);
+        if (q.choices?.length === 4) {
+          const answer = q.detail.reference || q.key;
+          assert.equal(Object.keys(q.detail.other).sort().join(''), 'ABCD'.replace(answer, ''), ref);
+          assert(Object.values(q.detail.other).every(text => text.trim().length), ref);
+        }
+        if (q.key === null) assert(q.why.includes(' → '), `Missing model answer: ${ref}`);
       }
       if (/^\(\d+\)$/.test(q.prompt)) assert(group.passage?.includes(`(${n})`), `Missing blank: ${ref}`);
       if (group.title === 'Phát âm') assert(q.choices.every(c => /\[.+?\]/.test(c)), `Missing underline: ${ref}`);
@@ -90,15 +135,19 @@ for (const item of activities.values()) {
   assert.equal(score(item, answers).correct, item.count, id);
   assert.equal(score(item, answers).grade, item.written ? null : 10, id);
   assert.equal(score(item, empty.answers).correct, 0, id);
-  const wrong = answers.map((answer, i) => questions[i].key === '?' ? 'A' : answer === 'A' ? 'B' : 'A');
+  const wrong = answers.map((answer, i) => {
+    const keys = choiceLetters(questions[i]);
+    return questions[i].key === null ? 'sample' : answer === keys[0] ? keys[1] : keys[0];
+  });
   assert.equal(score(item, wrong).correct, 0, id);
   if (item.written) assert.notEqual(missingIndex(item, answers.map((a,i) => questions[i].choices ? a : '   ')), -1);
   assert.equal(restoreAttempt(item, { ...empty, graded: true }).graded, false, id);
   assert.equal(restoreAttempt(item, { ...empty, answers, graded: true }).graded, true, id);
   assert.equal(restoreAttempt(item, { ...empty, part: -1 }).part, 0, id);
-  assert.notEqual(missingIndex(item, answers.map((a,i) => i === answers.length-1 ? null : a)), -1, id);
+  const required = questions.findIndex(q => q.key !== '?');
+  assert.equal(missingIndex(item, answers.map((a,i) => i === required ? null : a)), required, id);
 }
 const weighted = activities.get('2021-119');
 const first = weighted.questions.map((q,i) => i<20 ? q.key : null);
 assert.equal(score(weighted, first).grade, 6);
-console.log('OK: 12 units, 4 reviews, 16 grammar topics, 266 terms, 10 imported papers + 1 original test; 796 prompts.');
+console.log('OK: 12 units, 4 reviews, 30 topics, 266 terms, 49 papers; 2,358 prompts.');
