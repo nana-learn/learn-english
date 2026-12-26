@@ -23,12 +23,15 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Validate practice paper and site assets
-        run: node scripts/check-site.mjs
+      - name: Version assets and validate the Pages build
+        run: |
+          version="${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          node scripts/build-pages.mjs "$RUNNER_TEMP/site" "$version"
+          node scripts/check-site.mjs "$RUNNER_TEMP/site" "$version"
       - uses: actions/upload-pages-artifact@v4
         with:
           name: ${{ env.ARTIFACT }}
-          path: web
+          path: ${{ runner.temp }}/site
 
   deploy:
     needs: check-and-upload

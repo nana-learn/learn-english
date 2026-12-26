@@ -1,13 +1,24 @@
 // No source PDFs or npm install required. Load the same static data as index.html.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { Script, createContext, runInContext } from 'node:vm';
 
-const read = name => readFileSync(new URL(`../web/${name}`, import.meta.url), 'utf8');
+const [root = fileURLToPath(new URL('../web/', import.meta.url)), version] = process.argv.slice(2);
+const read = name => readFileSync(join(root, name), 'utf8');
 const html = read('index.html');
-const scripts = [...html.matchAll(/<script defer src="([\w.-]+)"/g)].map(m => m[1]);
+const suffix = version ? `?v=${version}` : '';
+function asset(url) {
+  const path = url.split('?')[0];
+  assert.equal(url, path + suffix, `Unexpected asset version for ${path}`);
+  assert(read(path).length, `Empty asset: ${path}`);
+  return path;
+}
+const scripts = [...html.matchAll(/<script defer src="([^"]+)"/g)].map(m => asset(m[1]));
 assert.equal(scripts.pop(), 'app.js');
-assert(html.includes('href="style.css"') && read('style.css').length);
+const styles = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(m => asset(m[1]));
+assert(styles.includes('style.css'));
 const context = createContext({});
 for (const file of scripts) runInContext(read(file), context, { filename: file });
 const app = read('app.js');

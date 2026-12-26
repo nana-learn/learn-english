@@ -35,4 +35,4 @@ Các đề được biên tập từ nguồn do Loigiaihay.com tổng hợp, kh�
 
 ## GitHub Pages
 
-[Trang dự án](https://nana-learn.github.io/learn-english/) · **Settings → Pages → Build and deployment → GitHub Actions**. Mỗi lần đẩy lên `main`, [workflow](.github/workflows/pages.yml) kiểm tra rồi chỉ triển khai `web/`. Không đưa tệp PDF, ZIP, ảnh quét hoặc Markdown trích xuất vào thư mục này.
+[Trang dự án](https://nana-learn.github.io/learn-english/) · **Settings → Pages → Build and deployment → GitHub Actions**. Mỗi lần đẩy lên `main`, [workflow](.github/workflows/pages.yml) tạo bản triển khai riêng từ `web/`, gắn cùng mã phiên bản `?v=…` cho mọi tệp JS và CSS trong `index.html`, rồi kiểm tra bản này trước khi đăng. Mã thay đổi theo commit và lần chạy để trình duyệt không dùng nhầm tệp cũ. Không cần sửa phiên bản thủ công hoặc xóa tiến độ. Không đưa tệp PDF, ZIP, ảnh quét hoặc Markdown trích xuất vào `web/`.
