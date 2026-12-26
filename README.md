@@ -1,29 +1,38 @@
 # Học Tiếng Anh 9 · Hà Nội
 
-Ôn tiếng Anh lớp 9 theo *Global Success* và luyện thi vào lớp 10 Hà Nội. Bản đầu tiên có một đề tự biên soạn gồm **40 câu, 11 dạng bài** dựa trên cấu trúc hai mã đề 011 (2025) và 019 (2026). Đây không phải đề chính thức hay khóa học đủ 12 Unit.
+Website tĩnh hỗ trợ học sinh lớp 9 học theo chủ đề *Global Success* và ôn thi vào lớp 10 Hà Nội. Bài học được biên soạn lại, không thay thế toàn văn sách giáo khoa.
 
-## Làm bài
+- **Bài học:** 12 Unit và 4 Review. Từng Unit có giải thích bằng tiếng Việt, ví dụ, phát âm, đoạn nghe đọc, nhiệm vụ nói và viết, câu hỏi và liên kết ôn tập.
+- **Ngữ pháp:** 16 chuyên đề, mỗi chuyên đề có ví dụ, lưu ý lỗi dễ mắc và bài tập vận dụng.
+- **Từ vựng:** 266 mục từ theo Unit. Tra từ tiếng Anh hoặc tiếng Việt không dấu, nghe phát âm và luyện chọn nghĩa.
+- **Thi vào 10:** 10 đề theo tài liệu Hà Nội (390 câu) và 1 đề tự biên soạn (40 câu). Có gợi ý theo dạng bài, giải thích từng câu và lưu riêng tiến độ từng đề.
 
-Địa chỉ GitHub Pages: [nana-learn.github.io/learn-english/](https://nana-learn.github.io/learn-english/)
+## Chạy trên máy
 
-Mở `web/index.html` trong trình duyệt, hoặc chạy từ thư mục gốc:
+Mở `web/index.html` hoặc chạy từ gốc dự án:
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory web
 ```
 
-Truy cập [localhost:8000](http://localhost:8000/). Học sinh có thể chuyển phần, lưu bài trên trình duyệt và nộp khi đã chọn đủ 40 đáp án. Sau khi chấm, mỗi phần hiện số câu đúng, giải thích bằng tiếng Việt và Unit cần ôn. 60 phút là thời gian gợi ý; trang không tự nộp bài.
+Truy cập [localhost:8000](http://localhost:8000/). Có thể mở thẳng `#/unit-1`, `#/review-1`, `#/grammar-7`, `#/words/3`, `#/vocab-3`, `#/exams`, `#/2026-019` hoặc `#/practice`. Âm thanh dùng giọng tiếng Anh tổng hợp của trình duyệt, không phải bản ghi của nhà xuất bản. Nếu máy không có giọng đọc, mở văn bản trong bài.
 
-## Soạn bài và kiểm tra
+## Cách chấm
 
-- [Bản đồ ôn thi Hà Nội](docs/hanoi.md): đối chiếu từng dạng câu giữa hai mã đề, gợi ý cách chữa và các lỗi nguồn cần kiểm tra.
-- [Mục lục tài liệu trên máy](sources/README.md): 12 Unit, 4 bài ôn tập, bảng từ vựng, 16 chuyên đề ngữ pháp và 10 đề Hà Nội. Liên kết tới bản trích xuất chỉ dùng được trên máy có tài liệu.
-- `web/paper.js`: nội dung đề luyện. Mỗi câu có đề bài, bốn lựa chọn, chữ cái đáp án và lời giải. Dùng `[ed]` để gạch chân một phần từ trong lựa chọn.
-- `node scripts/check-site.mjs`: kiểm tra trang và cấu trúc đề, không cần cài gói npm.
-- `python3 scripts/import-hanoi.py`: tạo lại Markdown và ảnh biển báo trong `sources/hanoi/` khi có đủ 10 PDF gốc và PyMuPDF. Không chạy khi chỉ muốn xem trang web.
+Tiến độ và câu trả lời được lưu bằng `localStorage` theo từng bài trên trình duyệt hiện tại. Không cần tài khoản. Đề tự luyện cũ dùng lại khóa lưu trước đây. Khi còn thiếu câu bắt buộc, nút nộp bài đưa người học tới câu trống mà không hiện đáp án. Có thể làm lại sau khi xem kết quả. Thời gian chỉ là gợi ý.
+
+Các đề được biên tập từ nguồn do Loigiaihay.com tổng hợp, không phải bản sao nguyên trang hay đáp án chính thức. Biển báo chuyển thành chữ hoặc kí hiệu; một số ngữ liệu, lỗi gõ, lựa chọn và cách diễn đạt đã được điều chỉnh. Xem [ghi chú đối chiếu](docs/hanoi.md).
+
+- Điểm luyện tập theo tỉ lệ câu đúng trên số câu tính điểm. 10 câu thảo luận không bắt buộc, không chấm máy.
+- Mã 119: 20 câu đầu mỗi câu 0,3 điểm, 10 câu sau mỗi câu 0,4 điểm.
+- Đề 2019–2020 có 8 câu viết. Nhập câu trả lời rồi đối chiếu với câu mẫu. Chỉ báo số câu trắc nghiệm đúng, không quy đổi toàn đề sang thang 10.
+
+## Dữ liệu và kiểm tra
+
+- `web/course.js`, `grammar.js`, `words.js`: nội dung học và ôn. `web/exams.js`: bộ đề đã biên tập. `web/paper.js`: đề tự luyện ban đầu. `web/library.js`: danh mục, sinh lựa chọn từ vựng và quy tắc tính điểm. `web/app.js`: giao diện, điều hướng và lưu tiến độ.
+- `node scripts/check-site.mjs`: kiểm tra dữ liệu, liên kết ôn tập, vị trí chỗ trống, điểm và khôi phục kết quả. Không cần npm hay PDF.
+- [Mục lục nguồn trên máy](sources/README.md): liên kết tới các bản trích xuất chỉ dùng được trên máy có tài liệu. `python3 scripts/import-hanoi.py` cần 10 PDF gốc và PyMuPDF, chỉ tạo lại thư mục tra cứu `sources/hanoi/`, không ghi đè bản biên tập trong `web/`.
 
 ## GitHub Pages
 
-Trong **Settings → Pages → Build and deployment**, chọn nguồn **GitHub Actions**. Mỗi lần đẩy lên `main`, [workflow Pages](.github/workflows/pages.yml) kiểm tra đề rồi triển khai `web/`. Có thể chạy lại từ **Actions → Deploy GitHub Pages → Run workflow**.
-
-**Chỉ phục vụ hoặc triển khai `web/`.** Không đưa PDF, ZIP, ảnh đề hay bản chép sách vào website. Website tĩnh không cần máy chủ ứng dụng, tài khoản hoặc kết nối với dịch vụ ngoài.
+[Trang dự án](https://nana-learn.github.io/learn-english/) · **Settings → Pages → Build and deployment → GitHub Actions**. Mỗi lần đẩy lên `main`, [workflow](.github/workflows/pages.yml) kiểm tra rồi chỉ triển khai `web/`. Không đưa tệp PDF, ZIP, ảnh quét hoặc Markdown trích xuất vào thư mục này.

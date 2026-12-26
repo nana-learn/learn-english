@@ -36,7 +36,20 @@ Các liên kết tài liệu bên dưới cần [bộ nguồn trên máy](../sou
 2. Dùng các đề tham khảo [1](../sources/hanoi/2025-tham-khao-1.md), [2](../sources/hanoi/2025-tham-khao-2.md), [3](../sources/hanoi/2025-tham-khao-3.md) để luyện đúng dạng còn yếu. Đề cũ hữu ích để ôn riêng từng kĩ năng, không phải lúc nào cũng có cùng thời gian hay cách tính điểm.
 3. Làm hai đề gần đây ở hai buổi khác nhau. Đừng học thuộc vị trí đáp án. Với câu không rõ trong bản chép, chữa riêng thay vì tính điểm.
 
-## Lưu ý khi chấm
+## Câu thảo luận trên website
+
+Bài luyện giữ vị trí câu nhưng tách 10 câu sau khỏi điểm số. Có thể bỏ qua hoặc thử chọn đáp án rồi đọc giải thích sau khi nộp. Các mã là phần sau `#/` trong địa chỉ bài luyện.
+
+| Mã bài | Câu | Lí do |
+| --- | --- | --- |
+| `2019-001` | 29 | Bảng chọn B nhưng bài đọc khuyên tận dụng giờ trống để học hoặc làm bài (D). |
+| `2023-001` | 19 | Câu đáp tự nhiên cho lời rủ là “That sounds good” (C), bảng lại ghi B. |
+| `2025-tham-khao-1` | 15, 29 | Đại từ chỉ nơi chốn sau *weekends* dễ gây hiểu sai; lời giải biển báo không khớp nội dung. |
+| `2025-tham-khao-2` | 28, 30 | Cả *where* và *whose people* có thể tạo câu đúng; không lựa chọn nào nêu chính xác điều kiện đi bơi cùng người lớn. |
+| `2025-tham-khao-3` | 15, 29 | Bảng khác lời giải; giờ làm việc của nhân viên là 8–10 giờ sáng, không phải tới 10 giờ tối. |
+| `2026-019` | 2, 33 | Bản luyện hiển thị *emotional* và bỏ *If* bị lặp. Đây là chỉnh sửa biên tập, chưa có bản đối chứng. |
+
+## Lưu ý khi chấm bản PDF
 
 - **019 câu 2, 33:** bản PDF in “emotiona” và lặp *If* nếu điền theo bảng đáp án. Chưa có bản đối chứng để sửa đề.
 - **Tham khảo 1 câu 29:** *Please mind the gap* nhắc hành khách cẩn thận khi lên xuống tàu (C), không khẳng định khe hở rất nhỏ như D trong bảng.

@@ -3,48 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Thi vào 10 Hà Nội · Tiếng Anh 9</title>
+  <meta name="theme-color" content="#084d45">
+  <title>Tiếng Anh 9 · Học và ôn thi vào 10 Hà Nội</title>
   <link rel="stylesheet" href="style.css">
+  <script defer src="course.js"></script>
+  <script defer src="grammar.js"></script>
+  <script defer src="words.js"></script>
   <script defer src="paper.js"></script>
+  <script defer src="exams.js"></script>
+  <script defer src="library.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
-  <header><div class="wrap bar"><strong><span class="brand">Aa</span> Tiếng Anh 9</strong><span>Ôn thi vào 10 · Hà Nội</span></div></header>
+  <header><div class="wrap bar">
+    <a class="logo" href="#/course"><span>Aa</span> Tiếng Anh 9</a>
+    <nav id="tabs" aria-label="Nội dung">
+      <a href="#/course">Bài học</a><a href="#/grammar">Ngữ pháp</a><a href="#/words">Từ vựng</a><a href="#/exams">Thi vào 10</a>
+    </nav>
+  </div></header>
   <main class="wrap">
-    <section class="hero">
-      <div>
-        <small>ĐỀ TỰ LUYỆN 01</small>
-        <h1>Tiếng Anh vào 10</h1>
-        <p>40 câu · 11 dạng bài · Gợi ý 60 phút</p>
-      </div>
-      <svg viewBox="0 0 290 135" aria-hidden="true">
-        <circle cx="196" cy="63" r="52" fill="#ffbd62"/>
-        <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 112h270M36 122h51m22 3h100m19-4h35M15 101q95-63 253 0M15 86q95-63 253 0M22 82v17m22-28v16m24-26v17m24-20v16m25-20v16m25-16v16m25-13v16m25-11v16m25-9v16m25-9v17m21-10v16M20 99v13m58-36v36m78-41v41m75-22v22"/>
-          <path d="m155 24 9-5 9 5m-54 11 9-5 9 5m-73 1h33m-49 8h23"/>
-        </g>
-      </svg>
-    </section>
-    <noscript>Hãy bật JavaScript để làm bài và xem lời giải.</noscript>
+    <noscript>Bật JavaScript để học bài và làm bài tập.</noscript>
     <p id="storage" role="status" hidden>Trình duyệt không cho lưu. Bài làm chỉ giữ trong tab này.</p>
-    <div class="layout">
-      <aside>
-        <strong id="count" aria-live="polite"></strong>
-        <progress max="40" value="0" aria-label="Tiến độ"></progress>
-        <nav aria-label="Dạng bài" id="sections"></nav>
-        <button id="grade" class="primary" type="button">Nộp bài</button>
-        <p id="status" role="status"></p>
-      </aside>
-      <article>
-        <div id="result" aria-live="polite"></div>
-        <div id="lesson"></div>
-        <div class="actions">
-          <button type="button" id="previous">← Phần trước</button>
-          <button type="button" id="next" class="primary">Phần sau →</button>
-        </div>
-      </article>
+    <p id="audio-status" role="status"></p>
+    <div id="catalog">
+      <section class="hero">
+        <div id="welcome"></div>
+        <svg viewBox="0 0 340 202" aria-hidden="true">
+          <circle cx="221" cy="81" r="67" fill="#ffc564"/>
+          <path fill="#8ac6ae" d="M0 152v-25l50-20 23 8 36-17 56 20 20-18 30 8 44-19 31 14 50-18v67Z"/>
+          <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 151h327M23 165h64m22 5h100m26-5h65M66 181h49m86 2h48M21 196h18m131-3h28"/>
+            <path fill="#f7fff6" d="M18 128Q150 64 319 128v14Q150 78 18 142Z"/>
+            <path d="M26 124v27m22-36v13m25-22v45m24-52v15m24-19v14m26-15v57m26-56v15m26-14v15m27-11v51m26-44v14m26-7v16m29-7v28"/>
+            <path d="m177 36 11-6 11 6m-63 12 10-5 10 5m-96 9h35m-53 9h24m199-2h38"/>
+          </g>
+        </svg>
+      </section>
+      <div id="listing"></div>
+    </div>
+    <div id="activity" hidden>
+      <a id="back"></a>
+      <div class="layout">
+        <aside>
+          <small id="category"></small><h1 id="title"></h1>
+          <div id="meta"></div>
+          <strong id="count" aria-live="polite"></strong>
+          <progress aria-label="Tiến độ"></progress>
+          <nav id="sections" aria-label="Phần bài tập"></nav>
+          <button id="grade" class="primary" type="button">Nộp bài</button>
+          <p id="status" role="status"></p>
+          <div id="related"></div>
+        </aside>
+        <article>
+          <div id="result" aria-live="polite"></div>
+          <div id="study"></div>
+          <div id="lesson"></div>
+          <div class="actions">
+            <button type="button" id="previous">← Phần trước</button>
+            <button type="button" id="next" class="primary">Phần sau →</button>
+          </div>
+        </article>
+      </div>
     </div>
   </main>
-  <footer class="wrap">Đề tự biên soạn theo các dạng bài Hà Nội 2025–2026, không phải đề chính thức. Tiến độ lưu trên trình duyệt này.</footer>
+  <footer class="wrap">Tiếng Anh 9 · Hà Nội <span>Tiến độ được lưu riêng trên trình duyệt này.</span></footer>
 </body>
 </html>
