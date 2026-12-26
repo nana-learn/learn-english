@@ -2,6 +2,16 @@
 
 Hai bản đề [011 năm 2025](../sources/hanoi/2025-011.md) và [019 năm 2026](../sources/hanoi/2026-019.md) đều có 40 câu trắc nghiệm trong 60 phút. Số câu theo từng dạng giống nhau, **thứ tự khác nhau**: chẳng hạn, câu 1–2 là phát âm ở mã 011 nhưng là trọng âm ở mã 019. Đây là đối chiếu hai bản đề, không phải dự báo cấu trúc năm tới.
 
+## Luyện có đồng hồ
+
+Mở [Thi thử Hà Nội](https://nana-learn.github.io/learn-english/#/thi-thu). Trong 50 đề, website chỉ chọn những đề đủ 40 câu A–D, đúng số câu của cả 11 dạng bên dưới và không có câu cần thảo luận. Không dùng đề 90 phút hay câu viết để tính điểm mô phỏng. Bản mã 019 trong kho có hai câu cần xác minh, nên dùng **Đề tự luyện 02** để tập thứ tự dạng bài năm 2026 thay vì tự gán đáp án cho hai câu này.
+
+1. Làm một lượt trong 60 phút, không mở gợi ý. Đánh dấu câu còn phân vân và dùng phiếu trả lời để kiểm tra câu trống trước khi nộp.
+2. Đọc bảng lỗi theo dạng bài. Chọn nhóm mất nhiều câu nhất và chỉ ra bằng chứng trong đoạn văn hoặc cấu trúc ngữ pháp giúp loại phương án sai.
+3. Sau một khoảng nghỉ, chọn **Làm lại câu sai và trống**. Không mở lại đáp án cũ trước khi làm. Đổi sang một đề khác ở lần thi thử tiếp theo để kiểm tra khả năng vận dụng.
+
+**Căn cứ:** [Sở GD&ĐT Hà Nội – công bố đề thi và đáp án không chuyên 2026–2027](https://hanoi.edu.vn/phong-quan-ly-thi-va-kdcl/ha-noi-cong-bo-de-thi-va-dap-an-cac-mon-toan-ngu-van-ngoai-ngu-khong-chuyen-ky/ctfull/552/16984) · [Đề tiếng Anh ngày 30/5/2026 trên Báo Tin tức](https://baotintuc.vn/thoi-su/de-thi-chinh-thuc-mon-tieng-anh-vao-lop-10-ha-noi-nam-20260530144148504.htm) · [VTV – nhận xét giáo viên về 40 câu, 60 phút và việc đọc ngữ cảnh](https://vtv.vn/thi-lop-10-ha-noi-de-tieng-anh-vua-suc-khong-danh-do-thi-sinh-100260530162842216.htm). Việc luyện lại sau một khoảng nghỉ tham khảo [hướng dẫn của IES về ôn cách quãng và tự kiểm tra](https://ies.ed.gov/ncee/wwc/PracticeGuide/1). Cách nhóm lỗi, chọn đề phù hợp và thứ tự ôn là gợi ý của website, không phải quy định của Sở.
+
 ## Chọn bài theo lỗi vừa mắc
 
 | Dạng | Số câu | 011 (2025) | 019 (2026) | Cách tự kiểm tra |

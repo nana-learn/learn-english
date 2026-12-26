@@ -49,7 +49,7 @@ const tracks = { course: [], grammar: [], words: [], exams: [] };
 function addActivity(track, id, title, label, parts, lesson = null, paper = null) {
   let start = 0;
   const groups = parts.map(part => {
-    const [heading, instruction] = types[part.type] || [part.title, part.instruction];
+    const [heading, instruction] = types[part.type] || [];
     // A paper's outline is enough to restore progress and scores in the catalog.
     const questions = part.keys
       ? Array.from(part.keys, key => ({ key: key === 'W' ? null : key }))
@@ -57,7 +57,8 @@ function addActivity(track, id, title, label, parts, lesson = null, paper = null
           prompt, key, why,
           choices: typeof options === 'string' ? options.split('|') : options || part.choices,
         }));
-    const group = { title: heading, instruction, start, questions, passage: part.passage, unit: part.unit, tip: studyTips[part.type] };
+    const group = { type: part.type, title: part.title || heading, instruction: part.instruction || instruction,
+      start, questions, passage: part.passage, unit: part.unit, tip: studyTips[part.type] };
     start += questions.length;
     return group;
   });
@@ -140,6 +141,7 @@ words.forEach((list, index) => {
   addActivity('words', `vocab-${index+1}`, units[index].title, `Từ vựng · Unit ${index+1}`, parts);
 });
 addActivity('exams', 'practice', 'Đề tự luyện 01', 'Tự biên soạn', sections);
+addActivity('exams', 'hanoi-02', 'Đề tự luyện 02 · Hà Nội', 'Tự biên soạn', hanoiPaper);
 for (const paper of examBank) {
   const label = paper.id.includes('tham-khao') ? 'Đề tham khảo' : paper.id.includes('minh-hoa') ? 'Đề minh họa' : 'Đề theo năm học';
   addActivity('exams', paper.id, paper.title, label, paper.groups);

@@ -17,20 +17,21 @@ function asset(url) {
 }
 const scripts = [...html.matchAll(/<script defer src="([^"]+)"/g)].map(m => asset(m[1]));
 assert.equal(scripts.pop(), 'app.js');
+assert.equal(scripts.pop(), 'trainer.js');
 const styles = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(m => asset(m[1]));
 assert(styles.includes('style.css'));
 const context = createContext({});
 for (const file of scripts) runInContext(read(file), context, { filename: file });
-const app = read('app.js');
+const app = read('trainer.js') + '\n' + read('app.js');
 new Script(app);
 for (const [, id] of app.matchAll(/\$\('([\w-]+)'\)/g)) {
   assert((html + app).includes(`id="${id}"`), `Missing element #${id}`);
 }
 const { activities, tracks, units, grammar, words, emptyAttempt, missingIndex, score, restoreAttempt, choiceLetters } =
   runInContext('({ activities, tracks, units, grammar, words, emptyAttempt, missingIndex, score, restoreAttempt, choiceLetters })', context);
-assert.equal(activities.size, 107);
+assert.equal(activities.size, 108);
 assert.equal(grammar.length, 30);
-assert.equal(tracks.exams.length, 49);
+assert.equal(tracks.exams.length, 50);
 assert.equal(new Set(Array.from(activities.values(), a => a.storageKey)).size, activities.size);
 assert.equal(activities.get('practice').storageKey, 'learn-english:hanoi:01:v1');
 assert.deepEqual(Array.from(activities.get('practice').groups, g => g.questions.length), [2,8,2,4,2,6,2,2,2,6,4]);
@@ -48,11 +49,11 @@ for (const [i,u] of units.entries()) {
 }
 for (let i=1; i<=4; i++) assert(activities.get(`review-${i}`).lesson.story);
 for (const t of grammar) assert(t.rule && t.example && t.trap && t.questions.length >= 3);
-const counts = { course: 52, grammar: 90, words: 266, exams: 1950 };
+const counts = { course: 52, grammar: 90, words: 266, exams: 1990 };
 for (const [track, list] of Object.entries(tracks)) {
   assert.equal(list.flatMap(a => a.questions).length, counts[track]);
 }
-const imported = tracks.exams.slice(1);
+const imported = tracks.exams.filter(item => item.id !== 'practice' && item.id !== 'hanoi-02');
 const series = imported.filter(a => a.paper);
 assert.equal(series.length, 38);
 assert.equal(series.filter(a => a.paper.minutes === 60).length, 35);
@@ -150,4 +151,42 @@ for (const item of activities.values()) {
 const weighted = activities.get('2021-119');
 const first = weighted.questions.map((q,i) => i<20 ? q.key : null);
 assert.equal(score(weighted, first).grade, 6);
-console.log('OK: 12 units, 4 reviews, 30 topics, 266 terms, 49 papers; 2,358 prompts.');
+const { mockPapers, startMock, closeMock, mockSeconds, restoreMock, mockReport, missedQuestions, formatClock } =
+  runInContext('({ mockPapers, startMock, closeMock, mockSeconds, restoreMock, mockReport, missedQuestions, formatClock })', context);
+const mock = activities.get('hanoi-02');
+assert(mockPapers.includes(mock));
+assert(mockPapers.includes(activities.get('2025-011')));
+assert.deepEqual(Array.from(mock.groups, g => [g.type, g.questions.length]),
+  Array.from(activities.get('2026-019').groups, g => [g.type, g.questions.length]));
+for (const id of ['2026-019', 'hn26-36', '2021-119', '2023-001', 'unit-2']) {
+  assert.throws(() => startMock(activities.get(id), 0));
+}
+for (const paper of mockPapers) {
+  assert.equal(paper.count, 40);
+  assert(paper.questions.every(q => q.choices.length === 4 && /^[A-D]$/.test(q.key)));
+  assert(paper.groups.every(g => activities.has(g.tip[1])));
+}
+const timed = startMock(mock, 1000);
+assert.equal(formatClock(mockSeconds(timed, 1000)), '60:00');
+timed.answers[0] = mock.questions[0].key;
+timed.answers[1] = mock.questions[1].key === 'D' ? 'A' : 'D';
+timed.flags[0] = true;
+const resumed = restoreMock(JSON.parse(JSON.stringify(timed)));
+assert(resumed.flags[0]);
+assert.equal(closeMock(resumed, 3600999), false);
+assert.equal(formatClock(mockSeconds(resumed, 3600999)), '00:01');
+assert.equal(closeMock(resumed, 4000000), true);
+assert.equal(resumed.ended, 3601000);
+assert.equal(closeMock(resumed, 5000000), false);
+const report = mockReport(mock, resumed);
+assert.deepEqual([report.correct,report.wrong,report.blank,report.grade], [1,1,38,0.25]);
+assert.equal(report.groups[0].errors.length, 8);
+assert.equal(closeMock(timed, 61000, true), true);
+assert.equal(mockSeconds(timed, 3620000), 3540);
+assert.equal(restoreMock({...timed, index:40}), null);
+assert.equal(restoreMock({...timed, answers:['B']}), null);
+const mixedPaper = activities.get('hn26-36');
+const errors = missedQuestions(mixedPaper, mixedPaper.questions.map(() => null));
+assert.equal(errors.length, mixedPaper.count);
+assert(errors.every(i => i < 28 && mixedPaper.questions[i].key !== '?'));
+console.log(`OK: 108 activities, 2,398 prompts, 50 papers, ${mockPapers.length} Hanoi mock options; grading and deadline checks passed.`);

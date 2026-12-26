@@ -1,7 +1,7 @@
 // Original practice material. Brackets in a choice indicate the sound to compare.
 const sections = [
   {
-    title: 'Phát âm', unit: 'Unit 1–7 · Pronunciation',
+    type: 'sound', title: 'Phát âm', unit: 'Unit 1–7 · Pronunciation',
     instruction: 'Chọn từ có phần gạch chân được phát âm khác ba từ còn lại.',
     questions: [
       ['Đuôi -ed', 'wash[ed]|laugh[ed]|paint[ed]|look[ed]', 'C', 'Paint kết thúc bằng /t/ nên -ed đọc là /ɪd/. Sau /ʃ/, /f/ và /k/, đuôi này đọc là /t/.'],
@@ -9,7 +9,7 @@ const sections = [
     ],
   },
   {
-    title: 'Ngôn ngữ và giao tiếp', unit: 'Unit 1–6 · A Closer Look 2 & Communication',
+    type: 'language', title: 'Ngôn ngữ và giao tiếp', unit: 'Unit 1–6 · A Closer Look 2 & Communication',
     instruction: 'Chọn phương án phù hợp nhất với mỗi ngữ cảnh.',
     questions: [
       ['Of all the streets in our district, this one is ___.', 'quieter|the quietest|as quiet|quietly', 'B', 'Of all so sánh một đối tượng với cả nhóm. Dùng the + tính từ so sánh nhất: the quietest.'],
@@ -23,7 +23,7 @@ const sections = [
     ],
   },
   {
-    title: 'Trọng âm', unit: 'Unit 8–9 · Pronunciation',
+    type: 'stress', title: 'Trọng âm', unit: 'Unit 8–9 · Pronunciation',
     instruction: 'Chọn từ có vị trí trọng âm chính khác ba từ còn lại.',
     questions: [
       ['Từ có hai âm tiết', 'garden|window|market|reply', 'D', 'Đọc GAR-den, WIN-dow, MAR-ket nhưng re-PLY. Reply nhấn âm tiết thứ hai.'],
@@ -31,7 +31,7 @@ const sections = [
     ],
   },
   {
-    title: 'Điền thông báo', unit: 'Unit 1 · Local Community',
+    type: 'notice', title: 'Điền thông báo', unit: 'Unit 1 · Local Community',
     instruction: 'Đọc thông báo. Chọn từ hoặc cụm từ đúng cho mỗi chỗ trống.',
     passage: `SATURDAY REPAIR CAFÉ\nJoin us at the community centre (13) ___ 8:30 a.m. this Saturday. Bring (14) ___ old toy that needs repairing. We have only (15) ___ places left, so book today. An adult must (16) ___ each child under twelve.`,
     questions: [
@@ -42,7 +42,7 @@ const sections = [
     ],
   },
   {
-    title: 'Liên kết và sắp xếp câu', unit: 'Unit 3 · Skills 2',
+    type: 'order', title: 'Liên kết và sắp xếp câu', unit: 'Unit 3 · Skills 2',
     instruction: 'Hoàn thành đoạn văn theo đúng mạch ý.',
     passage: `(17) ___ First, I put my phone in another room. This stops me from checking messages every minute. (18) ___`,
     questions: [
@@ -51,7 +51,7 @@ const sections = [
     ],
   },
   {
-    title: 'Điền đoạn văn', unit: 'Unit 9 · World Englishes',
+    type: 'cloze', title: 'Điền đoạn văn', unit: 'Unit 9 · World Englishes',
     instruction: 'Chọn phương án hoàn chỉnh cả ngữ pháp lẫn ý nghĩa của đoạn văn.',
     passage: `Last autumn, Linh (19) ___ a club for teenagers (20) ___ wanted to practise English. At first, she knew many words. (21) ___, she was afraid to speak. Her partner suggested (22) ___ short voice messages instead. This gave her time to prepare (23) ___ she pressed the record button. Now she can talk to visitors with much more (24) ___.`,
     questions: [
@@ -64,7 +64,7 @@ const sections = [
     ],
   },
   {
-    title: 'Câu tương đương', unit: 'Unit 4 & 7 · Grammar',
+    type: 'equivalent', title: 'Câu tương đương', unit: 'Unit 4 & 7 · Grammar',
     instruction: 'Chọn câu giữ nguyên ý câu đã cho.',
     questions: [
       ['“Do you live near the museum?” the guide asked me.', 'The guide asked me where I lived.|The guide said he lived near the museum.|The guide asked me if I lived near the museum.|The guide asked if did I live near the museum.', 'C', 'Câu hỏi Yes/No chuyển sang if hoặc whether + chủ ngữ + động từ. You thành I và live lùi thành lived.'],
@@ -72,7 +72,7 @@ const sections = [
     ],
   },
   {
-    title: 'Dựng câu', unit: 'Unit 6 & 10 · Grammar',
+    type: 'cues', title: 'Dựng câu', unit: 'Unit 6 & 10 · Grammar',
     instruction: 'Chọn câu đúng nhất được tạo từ các từ gợi ý.',
     questions: [
       ['My sister / enjoy / take / photos / wild birds.', 'My sister enjoy taking photos of wild birds.|My sister enjoys to take photos of wild birds.|My sister enjoys take photos of wild birds.|My sister enjoys taking photos of wild birds.', 'D', 'My sister là số ít nên dùng enjoys. Sau enjoy dùng V-ing. Take photos of nghĩa là chụp ảnh đối tượng nào đó.'],
@@ -80,7 +80,7 @@ const sections = [
     ],
   },
   {
-    title: 'Biển báo và tin nhắn', unit: 'Unit 2 & 8 · Communication',
+    type: 'signs', title: 'Biển báo và tin nhắn', unit: 'Unit 2 & 8 · Communication',
     instruction: 'Đọc kĩ người nhận và hành động cần thực hiện.',
     questions: [
       ['LIBRARY NOTICE\nReturn books here after 5 p.m. For new loans, come back tomorrow.\n\nWhat can readers do here at 6 p.m.?', 'Borrow a new book.|Renew a library card.|Drop off books they borrowed.|Collect a new loan.', 'C', 'Return và drop off ở đây đều có nghĩa là đem sách trả lại. Mượn sách mới phải chờ ngày mai.'],
@@ -88,7 +88,7 @@ const sections = [
     ],
   },
   {
-    title: 'Đọc hiểu', unit: 'Unit 12 · Career Choices',
+    type: 'reading', title: 'Đọc hiểu', unit: 'Unit 12 · Career Choices',
     instruction: 'Tìm bằng chứng trong bài đọc trước khi chọn đáp án.',
     passage: `At a Hanoi secondary school, a group of students wanted to learn about jobs beyond the classroom. They planned to interview local workers, but many of the workers were too busy to visit the school. So the students went to them instead.\n\nAt a bicycle workshop, Mai expected to spend the morning learning how to fix wheels. Instead, the owner first asked her to listen to a customer describe a strange noise. He explained that a careful question could save an hour of unnecessary work. Mai realised that listening was essential to the job.\n\nBack at school, each student recorded a two-minute report. The teachers put the reports on the school website so that younger pupils could use them when choosing future activities. Some pupils later requested a visit to the workshop. This time, Mai offered to guide them.`,
     questions: [
@@ -101,7 +101,7 @@ const sections = [
     ],
   },
   {
-    title: 'Ghép câu vào đoạn', unit: 'Unit 10 · Planet Earth',
+    type: 'fill', title: 'Ghép câu vào đoạn', unit: 'Unit 10 · Planet Earth',
     instruction: 'Chọn câu phù hợp cho mỗi chỗ trống. Dùng mỗi câu một lần.',
     passage: `Our school garden used to dry out during the summer. (37) ___ To solve this problem, we decided to collect rainwater.\n\nFirst, we placed a large tank under the roof. (38) ___ The water then flowed into the tank whenever it rained.\n\nAt first, we watered the plants at noon. (39) ___ So we changed our routine and started watering them early in the morning.\n\nBy the end of the summer, fewer plants had died. (40) ___ We hope other schools will try our idea too.`,
     choices: ['Next, we connected a pipe to it.', 'Our small project had made a real difference.', 'Some plants died because they had too little water.', 'But in the midday heat, much of the water evaporated.'],

@@ -59,7 +59,8 @@ function catalog(track, selectedUnit) {
   document.title = `${names[track]} · Tiếng Anh 9`;
   $('welcome').innerHTML = `<small>${label}</small><h1 tabindex="-1">${heading}</h1><p>${description}</p>
     <div class="row"><span id="resume">${next ? resumeLink(next) : ''}</span>
-    <strong>Đã xong ${completed}/${list.length}</strong></div>`;
+    <strong>Đã xong ${completed}/${list.length}</strong></div>
+    ${track === 'course' || track === 'exams' ? trainer.shortcut() : ''}`;
   if (track === 'course') {
     $('listing').innerHTML = ['Cộng đồng của chúng ta', 'Di sản của chúng ta', 'Thế giới của chúng ta', 'Tầm nhìn tương lai']
       .map((name, i) => block(`${num(i+1)} · ${name}`, list.slice(i*4, i*4+4))).join('');
@@ -82,12 +83,12 @@ function catalog(track, selectedUnit) {
       const query = normalize($('exam-search').value.trim());
       const collection = $('collection').value;
       const groups = [
-        ['original', 'Đề tự luyện và hai năm gần nhất', original.slice(0, 3)],
+        ['original', 'Đề tự luyện và hai năm gần nhất', original.slice(0, 4)],
         ['school', '2026–2027 · Đề trường và đề mẫu', recent.slice(0, 20)],
         ['practice', '2026–2027 · Practice Tests 1–15', recent.slice(20, 35)],
         ['mixed', '2026–2027 · Practice Tests 16–18 · Có phần viết', recent.slice(35)],
-        ['original', 'Minh họa và tham khảo 2025', original.slice(3, 7)],
-        ['original', 'Luyện thêm theo năm học', original.slice(7)],
+        ['original', 'Minh họa và tham khảo 2025', original.slice(4, 8)],
+        ['original', 'Luyện thêm theo năm học', original.slice(8)],
       ];
       $('exam-list').innerHTML = groups.map(([key, title, exams]) => {
         if (collection !== 'all' && key !== collection) return '';
@@ -176,7 +177,7 @@ function feedback(q, selected) {
   const d = q.detail;
   const correct = q.key === selected;
   const verdict = !q.choices ? 'Câu mẫu' : q.key === '?' ? 'Cùng phân tích · Không tính điểm' :
-    correct ? `Đúng · ${q.key}` : `Bạn chọn ${selected} · Đáp án ${q.key}`;
+    correct ? `Đúng · ${q.key}` : `${selected ? 'Bạn chọn ' + selected : 'Bỏ trống'} · Đáp án ${q.key}`;
   const color = !scored(q) ? 'neutral' : correct ? 'right' : 'wrong';
   const line = (label, value) => value ? `<p><b>${label}:</b> ${escapeText(value)}</p>` : '';
   const other = Object.entries(d?.other || {}).filter(([letter]) => letter !== selected)
@@ -190,20 +191,20 @@ function feedback(q, selected) {
       ${line('Dịch', d.translation)}${line('Dẫn chứng', d.evidence)}${other}
       ${line('Dễ nhầm', d.trap)}${line('Ghi nhớ', d.remember)}</details>` : ''}</div>`;
 }
-function renderQuestion(q, index) {
-  const selected = state.answers[index];
+function renderQuestion(q, index, data, vocabulary = false) {
+  const selected = data.answers[index];
   const manual = !scored(q);
   const note = !q.choices ? 'Tự đối chiếu' : manual ? 'Câu thảo luận · Không tính điểm' : '';
   const inputs = q.choices ? q.choices.map((choice, i) => {
     const letter = choiceLetters(q)[i];
-    const color = !state.graded || manual ? '' : q.key === letter ? 'right' : letter === selected ? 'wrong' : '';
+    const color = !data.graded || manual ? '' : q.key === letter ? 'right' : letter === selected ? 'wrong' : '';
     return `<label class="${color}"><input type="radio" name="${index}" value="${letter}" ${selected === letter ? 'checked' : ''}>
-      <strong>${letter}</strong><span lang="${item.track === 'words' ? 'vi' : 'en'}">${mark(choice)}</span></label>`;
+      <strong>${letter}</strong><span lang="${vocabulary ? 'vi' : 'en'}">${mark(choice)}</span></label>`;
   }).join('') : `<textarea name="${index}" maxlength="1200" aria-label="Bài viết câu ${index+1}" rows="3" placeholder="Viết câu trả lời bằng tiếng Anh…">${escapeText(selected || '')}</textarea>`;
-  return `<fieldset id="q${index}" ${state.graded ? 'disabled' : ''}>
+  return `<fieldset id="q${index}" ${data.graded ? 'disabled' : ''}>
     <legend><b>Câu ${index+1}${note ? ' · '+note : ''}</b><span lang="en">${mark(q.prompt)}</span></legend>
-    ${item.track === 'words' ? speechButton(q.prompt.split(' /')[0].split(' (')[0], 'Nghe từ') : ''}
-    ${inputs}${state.graded ? feedback(q, selected) : ''}
+    ${vocabulary ? speechButton(q.prompt.split(' /')[0].split(' (')[0], 'Nghe từ') : ''}
+    ${inputs}${data.graded ? feedback(q, selected) : ''}
   </fieldset>`;
 }
 function updateProgress() {
@@ -238,7 +239,7 @@ function renderPart() {
     ${state.graded && group.unit ? `<p class="unit">Ôn lại: ${group.unit}</p>` : ''}
     ${help}
     ${group.passage ? `<div class="passage" lang="en">${mark(group.passage)}</div>` : ''}
-    ${group.questions.map((q,j) => renderQuestion(q,group.start+j)).join('')}`;
+    ${group.questions.map((q,j) => renderQuestion(q,group.start+j,state,item.track === 'words')).join('')}`;
   const active = $('sections').children[i];
   $('sections').scrollLeft = active.offsetLeft - $('sections').offsetLeft;
   $('grade').textContent = state.graded ? 'Làm lại từ đầu' : 'Nộp bài';
@@ -250,6 +251,9 @@ function renderPart() {
   if (state.graded) {
     const {correct,grade} = score(item, state.answers);
     $('result').textContent = `Đúng ${correct}/${item.count} câu tính điểm` + (grade === null ? ' · Tự đối chiếu phần viết' : ` · ${grade}/10 điểm luyện tập`);
+    if (item.track === 'exams' && correct < item.count) {
+      $('result').insertAdjacentHTML('beforeend', `<a class="mock-link" href="#/sua-loi/${item.id}">Tự sửa ${item.count-correct} câu sai →</a>`);
+    }
   }
   updateProgress();
 }
@@ -334,13 +338,19 @@ async function route() {
   $('audio-status').textContent = '';
   const [id, n] = location.hash.slice(2).split('/');
   const activity = activities.get(id);
-  const track = activity?.track || (Object.hasOwn(tracks,id) ? id : 'course');
+  const training = id === 'thi-thu' || id === 'sua-loi';
+  const track = training ? 'thi-thu' : activity?.track || (Object.hasOwn(tracks,id) ? id : 'course');
   document.querySelectorAll('#tabs a').forEach(link => link.setAttribute('aria-current', link.hash === '#/'+track ? 'page' : 'false'));
   const notice = $('paper-load');
   notice.hidden = true;
-  $('catalog').hidden = !!activity;
+  trainer.stop();
+  $('catalog').hidden = training || !!activity;
   $('activity').hidden = true;
   window.scrollTo(0,0);
+  if (training) {
+    $('lesson').replaceChildren();
+    return trainer.open();
+  }
   if (!activity) return catalog(track, Number.isInteger(+n) && words[n-1] ? +n : 0);
   if (activity.paper && !activity.loaded) {
     const hash = location.hash;
