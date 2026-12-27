@@ -77,7 +77,7 @@ function checkRecall(book,skip,now) {
 }
 
 const recallPractice = (() => {
-  const key = 'learn-english:hanoi:recall:v1';
+  const key = learningKeys.recall;
   let book, root, timer;
   function read() {
     if (book) return;

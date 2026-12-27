@@ -56,6 +56,16 @@ Mỗi đề chỉ giữ bài làm chi tiết mới nhất. Lịch sử lưu riê
 
 Tham khảo [Harkin và cộng sự (2016)](https://pubmed.ncbi.nlm.nih.gov/26479070/) về theo dõi tiến độ thực hiện mục tiêu. Nghiên cứu không kiểm chứng riêng các mốc điểm của bài thi Hà Nội.
 
+## Sao lưu và chuyển máy
+
+[Tiến độ](https://nana-learn.github.io/learn-english/#/sao-luu) chỉ có trong trình duyệt đang dùng. Trước khi chuyển máy hoặc xoá dữ liệu, hãy lưu tệp JSON ở nơi riêng tư và kiểm tra trên máy mới trước khi bỏ bản cũ. Tệp có thể đọc được, gồm cả bài viết và câu trả lời. Không gửi vào nhóm lớp. Chỉ mở tệp của chính em. Trang xử lý ngay trong trình duyệt, không tải tệp lên máy chủ.
+
+- Nộp bài thi thử trước khi sao lưu. Không thể dùng tệp để bắt đầu lại đồng hồ. Bản sao gồm cả bài luyện chưa nộp, ghi chú, phiếu giấy, lịch ôn, cỡ chữ và kế hoạch nếu còn đúng ngày. Không chứa nội dung bộ đề.
+- Đóng các tab học khác. Chọn tệp để xem trước, chỉ bấm **Khôi phục và tải lại trang** sau khi kiểm tra ngày và số lượng. Nếu trùng, giữ bài làm trên máy đích cho từng chế độ. Giữ mục tiêu, lượt ôn và lịch đã có của từng từ, cụm từ hoặc lỗi; chỉ nhận lỗi còn khớp bài gốc. Lịch sử thi thử gộp theo đề và thời điểm bắt đầu, giữ 30 lượt mới nhất.
+- Nếu có thay đổi sau khi xem trước, chọn lại tệp. Trình duyệt có thể chặn lưu hoặc thiếu dung lượng. Tránh dùng chế độ riêng tư để học lâu dài.
+
+Tham khảo MDN: [phạm vi lưu của localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage), [giới hạn lưu trữ](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria) và [chọn tệp cục bộ](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file).
+
 ## Ôn câu đã đánh dấu
 
 Khi thi thử, đánh dấu ★ các câu em muốn kiểm tra lại. Sau khi nộp, chọn **Thử lại câu đã đánh dấu** để tự làm lại cả những câu đã chọn đúng. Chỉ sau khi bấm **Kiểm tra** em mới thấy lời giải và lựa chọn cũ. Tổng kết phân biệt câu đúng cả hai lượt, câu vừa sửa được và câu còn cần luyện. Điểm gốc không đổi. Một câu đúng có dấu ★ không tự trở thành lỗi trong sổ.

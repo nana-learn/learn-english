@@ -56,6 +56,12 @@ Làm xong, mở [Chấm phiếu giấy](https://nana-learn.github.io/learn-engli
 
 [Sổ lỗi sai](https://nana-learn.github.io/learn-english/#/so-loi) gom câu sai và trống từ các đề đã nộp. Chọn một dạng hoặc trộn tối đa 5 câu, tự trả lời trước khi xem lại đáp án và lời giải. Tạm dừng rồi tiếp tục được ngay cả sau khi tải lại trang. Điểm gốc không đổi. [Quy tắc chọn câu và lịch ôn](docs/hanoi.md#sổ-lỗi-sai).
 
+## Sao lưu và chuyển máy
+
+Vào [Sao lưu và chuyển máy](https://nana-learn.github.io/learn-english/#/sao-luu) ở cuối trang. Trên máy cũ, bấm **Tải bản sao JSON**. Trên máy mới, mở lại trang đó, chọn tệp, xem trước rồi mới bấm **Khôi phục và tải lại trang**. Tệp chứa cả câu trả lời, bài viết và điểm; chỉ lưu ở nơi riêng tư. Không cần gửi tệp lên máy chủ.
+
+Máy mới giữ bài làm và lịch ôn đã có, bổ sung mục còn thiếu. Lịch sử gộp tối đa 30 lượt mới nhất. Không chuyển lượt thi đang chạy. [Phạm vi sao lưu và cách xử lý trùng](docs/hanoi.md#sao-lưu-và-chuyển-máy).
+
 ## Cách chấm
 
 Tiến độ và câu trả lời được lưu bằng `localStorage` theo từng bài trên trình duyệt hiện tại. Không cần tài khoản. Đề tự luyện cũ dùng lại khóa lưu trước đây. Khi còn thiếu câu bắt buộc, nút nộp bài đưa người học tới câu trống mà không hiện đáp án. Có thể làm lại sau khi xem kết quả. Trong kho **Thi vào 10**, thời gian chỉ là gợi ý.
@@ -79,6 +85,7 @@ Nguồn đề tham khảo: Loigiaihay.com và *Bộ đề luyện thi vào lớp
 ## Dữ liệu và kiểm tra
 
 - `web/course.js`, `grammar.js`, `words.js`: nội dung học và ôn. `web/exams.js`: bộ đề đã biên tập. `web/paper.js`, `web/hanoi-paper.js` và `web/diagnostic.js`: ba đề tự luyện. `web/training.js` và `web/trainer.js`: quy tắc thi thử, đồng hồ, phiếu trả lời và sửa lỗi. `web/library.js`: danh mục, sinh lựa chọn từ vựng và quy tắc tính điểm. `web/app.js`: giao diện, điều hướng và lưu tiến độ.
+- `web/backup.js`: chỉ đọc các khoá học tập đã đăng ký, kiểm tra bản sao bằng cùng quy tắc khôi phục của từng bài, xem trước và ghi cục bộ. `scripts/check-backup.mjs` kiểm tra nhập lặp, dữ liệu trùng, thay đổi ở tab khác và tình huống hết dung lượng.
 - `web/recall.js`: ghép nghĩa tiếng Việt với câu tiếng Anh khuyết từ, hỗ trợ một số biến thể Anh–Mỹ, lưu lượt đang làm và lịch ở `learn-english:hanoi:recall:v1` theo Unit và từ. Không ảnh hưởng điểm trắc nghiệm từ vựng.
 - `web/word-examples.js`: 266 câu ví dụ, mỗi câu đánh dấu mục từ bằng ngoặc vuông. Giữ cùng thứ tự với `web/words.js` để không đổi các lựa chọn đã lưu. Có ghi chú khi dạng trong câu khác dạng ở mục từ.
 - `web/review.js`: lịch ôn dùng chung cho cụm từ và sổ lỗi sai, lập danh sách lỗi từ đáp án mà không cần tải nội dung các đề. `web/notebook.js`: giao diện, lưu phiên ôn và lịch riêng ở `learn-english:hanoi:notebook:v1`. Lượt ôn chỉ tải nội dung đề khi cần hiển thị câu hỏi.

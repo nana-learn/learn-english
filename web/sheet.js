@@ -23,7 +23,7 @@ function sheetResult(paper,sheet) {
 function sheetPath(paper) { return `#/cham-phieu/${practiceCode(paper)}`; }
 
 function createSheetChecker(root,ready,question,correction) {
-  const prefix = 'learn-english:hanoi:sheet:v1:';
+  const prefix = learningKeys.sheet;
   const sheets = new Map();
   function read(paper) {
     if (!sheets.has(paper.id)) {

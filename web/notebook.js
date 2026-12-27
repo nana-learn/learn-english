@@ -1,7 +1,7 @@
 // Reuse the exam renderer, including passage context and post-check feedback.
 // This view owns only short review sessions and dates, never an exam answer.
 function createNotebook(root, ready, question) {
-  const storageKey = 'learn-english:hanoi:notebook:v1';
+  const storageKey = learningKeys.notebook;
   let book, entries, refreshTimer;
   function save() {
     try { localStorage.setItem(storageKey,JSON.stringify(book)); }

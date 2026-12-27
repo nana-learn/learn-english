@@ -30,7 +30,7 @@ function restoreDay(raw,now) {
   const steps = [];
   let total = 0;
   for (const step of raw.steps) {
-    if (!step || !taskMinutes(step.id) || !Object.hasOwn(dayReasons,step.reason)) return null;
+    if (!step || !taskMinutes(step.id) || typeof step.reason !== 'string' || !Object.hasOwn(dayReasons,step.reason)) return null;
     total += taskMinutes(step.id);
     steps.push({id:step.id,reason:step.reason,done:step.done === true});
   }
@@ -92,7 +92,7 @@ function dailyPlan({now,minutes,rows,phrases,recall = {},errors,guides,getAttemp
 }
 
 const today = (() => {
-  const key = 'learn-english:hanoi:today:v1';
+  const key = learningKeys.today;
   let memory;
   function read(now) {
     let raw = memory;

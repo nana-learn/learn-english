@@ -174,6 +174,8 @@ async function studentFlows() {
   check(find('#mock-clock') && !find('#mistake-step'),'Notebook interrupted the mock');
   await go('tien-do');
   check(find('#mock-clock') && !find('#progress-view'),'History interrupted a mock');
+  await go('sao-luu');
+  check(find('#mock-clock') && !find('#backup-file'),'Backup interrupted a mock');
   await go('sua-loi/hanoi-02/sao');
   check(find('#mock-clock') && !find('#retry-step'),'Starred route revealed questions during the mock');
   click('#answer-sheet [data-jump="14"]');
@@ -212,6 +214,43 @@ async function studentFlows() {
   check(find('#progress-goal').value === '8' && find('.progress-detail').textContent.includes('+0.25 điểm'),'Retake comparison');
   click('[data-run="1"]');
   check(!find('.progress-detail [href*="thi-thu/"]'),'Older summary links to a different attempt');
+  frame.width = 320;
+  await go('sao-luu');
+  check(find('#backup-counts').textContent.includes('2 lượt trong lịch sử'),'Backup history');
+  // Read the actual downloadable blob instead of saving test files to Downloads.
+  let download;
+  doc().addEventListener('click',event => {
+    if (!event.target.download) return;
+    event.preventDefault();
+    download = fetch(event.target.href).then(response => response.json());
+  });
+  click('#backup-save');
+  const file = await download;
+  const selectBackup = async data => {
+    const transfer = new DataTransfer();
+    transfer.items.add(new File([JSON.stringify(data)],'tieng-anh-9.json',{type:'application/json'}));
+    const input = find('#backup-file');
+    input.files = transfer.files;
+    input.dispatchEvent(new Event('change'));
+    await waitFor(()=>!find('#backup-preview').textContent.includes('Đang kiểm tra'),'backup preview');
+    layout();
+  };
+  await selectBackup({});
+  check(find('#backup-apply').hidden && find('#backup-preview').textContent.includes('không hợp lệ'),'Invalid file accepted');
+  await selectBackup(file);
+  check(find('#backup-apply').hidden && find('#backup-preview').textContent.includes('Không có gì'),'Duplicate copy');
+  // A second device has a partial grammar lesson not yet on this one.
+  file.data['learn-english:v1:grammar-1'] = {part:0,answers:['B',null,null],graded:false};
+  await selectBackup(file);
+  check(find('#backup-preview').textContent.includes('1 mục lưu'),'Backup preview count');
+  const restored = new Promise(resolve => frame.addEventListener('load',resolve,{once:true}));
+  click('#backup-apply');
+  await restored;
+  check(find('#backup-status').textContent.includes('Đã khôi phục'),'Missing restore confirmation');
+  await go('grammar-1');
+  check(find('#q0 input:checked').value === 'B','Lost lesson after restore');
+  await go('tien-do');
+  check(count('[data-run]') === 2 && find('#progress-goal').value === '8','Restore changed existing mock history');
   layout();
 }
 studentFlows().then(()=>'ok',error=>`${step}: ${error.stack || error}`).then(body=>fetch('/result',{method:'POST',body}));

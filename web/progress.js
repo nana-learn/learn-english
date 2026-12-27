@@ -61,7 +61,7 @@ function compareSnapshot(history,row) {
 }
 
 function createProgress(root) {
-  const key = 'learn-english:hanoi:progress:v1';
+  const key = learningKeys.progress;
   let book;
   function read() {
     if (!book) {
@@ -85,7 +85,8 @@ function createProgress(root) {
     const ids = [...new Set(history.rows.map(r=>r.id))];
     root.innerHTML = `<section class="mock-start"><div><small>Thi thử Hà Nội · 60 phút</small>
       <h1>Tiến độ thi thử</h1><p>Giữ tối đa ${progressLimit} lượt thi đã nộp trên trình duyệt này. Không cộng bài luyện, phiếu giấy hay lần sửa lỗi.</p>
-      <a class="mock-link" href="#/thi-thu">← Chọn đề thi thử</a></div>
+      <a class="mock-link" href="#/thi-thu">← Chọn đề thi thử</a>
+      <a class="mock-link" href="#/sao-luu">Sao lưu và chuyển máy →</a></div>
       <div class="mock-picker"><label for="progress-goal">Mục tiêu luyện tập</label>
         <select id="progress-goal">${progressGoals.map(n=>`<option value="${n}">${n ? `${n}/10 · ${n*4} câu đúng` : 'Chưa đặt mục tiêu'}</option>`).join('')}</select>
         <label for="progress-filter">Xem theo đề</label><select id="progress-filter"><option value="">Tất cả đề đã thi</option>

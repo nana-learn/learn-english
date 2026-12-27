@@ -33,7 +33,7 @@ const headings = {
   pronunciation: ['Luyện dạng · Hà Nội', 'Phát âm và trọng âm', 'Đọc thử từng từ, đánh dấu âm hoặc âm tiết nhấn rồi chọn từ khác nhóm. Có thể nghe giọng máy để đối chiếu. Chỉ đáp án A–D tính điểm.'],
   exams: ['Tiếng Anh · Hà Nội', 'Ôn thi vào lớp 10', `${tracks.exams.length} đề luyện tập, gồm ${series2026.length} đề từ bộ tài liệu 2026–2027. Nộp bài để xem lời giải và phân tích từng lựa chọn.`],
 };
-const sizeKey = 'learn-english:large-text:v1';
+const sizeKey = learningKeys.size;
 function textSize(enabled) {
   document.documentElement.classList.toggle('large-text',enabled);
   $('large-text').setAttribute('aria-pressed',String(enabled));
@@ -593,7 +593,7 @@ async function route() {
   $('audio-status').textContent = '';
   const [id, n, source] = location.hash.slice(2).split('/');
   const activity = activities.get(id);
-  const training = ['thi-thu','sua-loi','so-loi','in-de','cham-phieu','tien-do'].includes(id);
+  const training = ['thi-thu','sua-loi','so-loi','in-de','cham-phieu','tien-do','sao-luu'].includes(id);
   const vocabularyMode = id === 'phrases' || id === 'recall';
   const track = vocabularyMode ? 'words' : training ? 'thi-thu' : activity?.track || (Object.hasOwn(tracks,id) ? id : 'course');
   const tab = id === 'today' || guidedTracks.includes(track) ? 'drills' : track;
@@ -637,9 +637,9 @@ window.addEventListener('storage', event => {
     recallPractice.refresh();
     if (location.hash.startsWith('#/recall')) route();
   }
-  const changed = tracks.exams.filter(p => event.key === null || p.storageKey === event.key);
+  const changed = [...activities.values()].filter(p => event.key === null || p.storageKey === event.key);
   for (const paper of changed) attempts.delete(paper.id);
-  if (changed.length && location.hash.startsWith('#/so-loi')) route();
+  if (changed.some(p => p.track === 'exams') && location.hash.startsWith('#/so-loi')) route();
 });
 window.addEventListener('hashchange', route);
 route();

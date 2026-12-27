@@ -2,7 +2,7 @@
 const trainer = (() => {
   const root = document.getElementById('trainer');
   const records = new Map();
-  const prefix = 'learn-english:hanoi:timed:v1:';
+  const prefix = learningKeys.timed;
   let interval, stopTracking, barObserver, generation = 0;
   const notebook = createNotebook(root, ready, question);
   const sheets = createSheetChecker(root, ready, question, correction);
@@ -371,6 +371,7 @@ const trainer = (() => {
     const active = activePaper();
     if (!active && mode === 'so-loi') return notebook.open(id === 'luot');
     if (!active && mode === 'tien-do') return progress.open(id,getRun);
+    if (!active && mode === 'sao-luu') return showBackup(root);
     if (!active && mode === 'cham-phieu') return sheets.open(id,origin);
     if (!active && mode === 'in-de') {
       const target = mockPapers.find(p => p.id === (id || 'hanoi-02'));

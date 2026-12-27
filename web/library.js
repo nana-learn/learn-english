@@ -50,6 +50,14 @@ function mark(s) {
   return escapeText(s).replace(/\[([^\]]+)\]/g, '<u>$1</u>');
 }
 const letters = 'ABCD';
+// The backup allowlist and each screen use the same local-only keys. Activity
+// keys (including the original practice test) live on the catalog items below.
+const learningKeys = {
+  timed:'learn-english:hanoi:timed:v1:', sheet:'learn-english:hanoi:sheet:v1:',
+  progress:'learn-english:hanoi:progress:v1', notebook:'learn-english:hanoi:notebook:v1',
+  phrases:'learn-english:hanoi:phrases:v1', recall:'learn-english:hanoi:recall:v1',
+  today:'learn-english:hanoi:today:v1', size:'learn-english:large-text:v1',
+};
 const activities = new Map();
 const tracks = { course: [], grammar: [], words: [], drills: [], language: [], signs: [], ordering: [], cloze: [], cohesion: [], sentences: [], reading: [], pronunciation: [], exams: [] };
 

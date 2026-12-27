@@ -1,6 +1,6 @@
 // Two passes: produce the whole phrase from memory, then choose in another context.
 const phrasePractice = (() => {
-  const key = 'learn-english:hanoi:phrases:v1';
+  const key = learningKeys.phrases;
   const root = document.getElementById('phrase-page');
   let book, refreshTimer;
   function readBook() {
