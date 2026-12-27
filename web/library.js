@@ -44,7 +44,7 @@ const studyTips = {
 };
 const letters = 'ABCD';
 const activities = new Map();
-const tracks = { course: [], grammar: [], words: [], drills: [], signs: [], ordering: [], cloze: [], cohesion: [], sentences: [], reading: [], pronunciation: [], exams: [] };
+const tracks = { course: [], grammar: [], words: [], drills: [], language: [], signs: [], ordering: [], cloze: [], cohesion: [], sentences: [], reading: [], pronunciation: [], exams: [] };
 
 function addActivity(track, id, title, label, parts, lesson = null, paper = null) {
   let start = 0;

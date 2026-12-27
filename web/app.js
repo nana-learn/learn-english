@@ -1,7 +1,8 @@
 const $ = id => document.getElementById(id);
-const names = { course: 'Bài học', grammar: 'Ngữ pháp', words: 'Từ vựng', drills: 'Luyện dạng', signs: 'Biển và tin nhắn', ordering: 'Xếp câu', cloze: 'Điền từ', cohesion: 'Ghép đoạn', sentences: 'Luyện câu', reading: 'Luyện đọc', pronunciation: 'Ngữ âm', exams: 'Thi vào 10' };
+const names = { course: 'Bài học', grammar: 'Ngữ pháp', words: 'Từ vựng', drills: 'Luyện dạng', language: 'Cặp ngữ cảnh', signs: 'Biển và tin nhắn', ordering: 'Xếp câu', cloze: 'Điền từ', cohesion: 'Ghép đoạn', sentences: 'Luyện câu', reading: 'Luyện đọc', pronunciation: 'Ngữ âm', exams: 'Thi vào 10' };
 // Use the same destinations in the catalogs, practice results and mock review.
 const guides = {
+  language: {types:['language','response'], intro:'Thử cùng bốn phương án trong hai ngữ cảnh khác nhau.', report:'Xem kết quả theo cặp', catalog:languageCatalog},
   signs: {types:['signs'], intro:'Đọc biển và tin nhắn, gạch phương án sai rồi tìm chi tiết bị thay đổi.', report:'Xem các chi tiết dễ bỏ sót', catalog:signsCatalog},
   ordering: {types:['order'], intro:'Đổi thứ tự thẻ và đọc lại đoạn văn vừa xếp.', report:'Ôn theo cách hỏi', catalog:orderCatalog},
   cloze: {types:['notice','cloze'], intro:'Đoán trước, thử từng từ trong câu rồi đọc lại cả đoạn.', report:'Xem kết quả theo nhóm lỗi', catalog:clozeCatalog},
@@ -22,6 +23,7 @@ const headings = {
   grammar: ['Ngữ pháp · Lớp 9', 'Hiểu cách dùng', `${grammar.length} chuyên đề với ví dụ, lỗi dễ mắc và câu hỏi vận dụng.`],
   words: ['Từ vựng · 12 Unit', 'Học từ theo chủ đề', `266 mục từ có phiên âm và nghĩa tiếng Việt. Luyện thêm ${phrases.size} cụm từ trong ngữ cảnh thi vào 10.`],
   drills: ['Hà Nội · 11 dạng bài', 'Luyện theo dạng', 'Mỗi dạng có hai bài ngắn với ngữ cảnh khác nhau. Làm một bài hôm nay, rồi quay lại thử bài còn lại.'],
+  language: ['Luyện dạng · Hà Nội', 'Ngôn ngữ và giao tiếp', 'Mỗi bài có hai lượt, mỗi lượt 4 câu. Cùng bốn phương án nhưng dấu hiệu thay đổi. Thử cả hai rồi đối chiếu cách dùng.'],
   signs: ['Luyện dạng · Hà Nội', 'Biển báo và tin nhắn', 'Ai cần làm gì, vào lúc nào? Đọc đề trước, thử gạch các phương án không khớp rồi chọn A–D. Nộp bài để tìm chi tiết em đã bỏ sót.'],
   ordering: ['Luyện dạng · Hà Nội', 'Xếp câu theo mạch ý', 'Chọn câu còn thiếu và xếp các thẻ thành đoạn văn. Tìm mối liên hệ giữa các câu rồi đọc lại cả đoạn trước khi nộp.'],
   cloze: ['Luyện dạng · Hà Nội', 'Điền từ theo ngữ cảnh', 'Đọc cả bài và thử đoán từ trước khi xem A–D. Chọn một phương án để đọc lại câu với từ vừa điền. Bật manh mối khi cần.'],
@@ -293,7 +295,7 @@ function study() {
   if (lesson.grammar) {
     const n = Number(item.id.split('-')[1]);
     $('related').innerHTML = `<small>Học cùng bài này</small><a href="#/words/${n}">Tra ${words[n-1].length} từ · Unit ${n}</a>
-      <a href="#/vocab-${n}">Luyện từ vựng</a><a href="#/phrases/${n}">Cụm từ · Unit ${n}</a><a href="#/bien-${n}">Biển và tin nhắn · Unit ${n}</a><a href="#/xep-${n}">Xếp câu · Unit ${n}</a><a href="#/dien-${n}">Điền từ · Unit ${n}</a><a href="#/doc-${n}">Luyện đọc · Unit ${n}</a><a href="#/ghep-${n}">Ghép đoạn · Unit ${n}</a><a href="#/cau-${n}">Luyện câu · Unit ${n}</a>${lesson.grammar.map(g => `<a href="#/grammar-${g}">${grammar[g-1].title}</a>`).join('')}`;
+      <a href="#/vocab-${n}">Luyện từ vựng</a><a href="#/phrases/${n}">Cụm từ · Unit ${n}</a><a href="#/cap-${n}">Cặp ngữ cảnh · Unit ${n}</a><a href="#/bien-${n}">Biển và tin nhắn · Unit ${n}</a><a href="#/xep-${n}">Xếp câu · Unit ${n}</a><a href="#/dien-${n}">Điền từ · Unit ${n}</a><a href="#/doc-${n}">Luyện đọc · Unit ${n}</a><a href="#/ghep-${n}">Ghép đoạn · Unit ${n}</a><a href="#/cau-${n}">Luyện câu · Unit ${n}</a>${lesson.grammar.map(g => `<a href="#/grammar-${g}">${grammar[g-1].title}</a>`).join('')}`;
   }
   $('study').innerHTML = `${lesson.rule ? `<h2>${lesson.focus}</h2><p>${lesson.rule}</p>
     <div class="example"><p lang="en">${lesson.example}</p>${speechButton(lesson.example, 'Nghe ví dụ')}</div>` : ''}
@@ -432,7 +434,8 @@ function renderActivity(activity, reviewNumber) {
   item = activity;
   state = attempt(item);
   const target = Number(reviewNumber) - 1;
-  const review = guidedTracks.includes(item.track) && item.track !== 'cohesion' && state.graded && !!item.questions[target];
+  const review = guidedTracks.includes(item.track) && item.track !== 'cohesion' &&
+    (state.graded || item.track === 'language') && !!item.questions[target];
   if (review) {
     state.part = item.groups.findLastIndex(g => g.start <= target);
     if (item.reader) state.reader.cursor = target - item.reader.start;
@@ -462,6 +465,11 @@ function renderActivity(activity, reviewNumber) {
   }
 }
 function go(part, showMissing = false) {
+  // A question link is an entry point, not a permanent override of a later
+  // section change or the first unanswered question after a partial submission.
+  if (guidedTracks.includes(item.track) && location.hash.startsWith(`#/${item.id}/`)) {
+    history.replaceState(history.state,'',`#/${item.id}`);
+  }
   state.part = part;
   save();
   renderPart(showMissing);
