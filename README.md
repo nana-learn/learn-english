@@ -5,6 +5,7 @@ Website tĩnh hỗ trợ học sinh lớp 9 học theo chủ đề *Global Succe
 - **Bài học:** 12 Unit và 4 Review. Từng Unit có giải thích bằng tiếng Việt, ví dụ, phát âm, đoạn nghe đọc, nhiệm vụ nói và viết, câu hỏi và liên kết ôn tập.
 - **Ngữ pháp và kĩ năng:** 30 chuyên đề, 90 câu vận dụng. Mỗi bài có giải thích, ví dụ, lưu ý lỗi dễ mắc và cách chữa.
 - **Từ vựng:** 266 mục từ theo Unit. Tra từ tiếng Anh hoặc tiếng Việt không dấu, nghe phát âm và luyện chọn nghĩa.
+- **Ôn cụm từ vào 10** (`#/phrases`): 48 cụm theo 12 Unit, mỗi cụm có một câu gõ từ trí nhớ và một câu trắc nghiệm trong ngữ cảnh khác. Có thể ôn theo Unit hoặc từ câu đã làm sai.
 - **[Luyện dạng](https://nana-learn.github.io/learn-english/#/drills):** 22 bài ngắn, 80 câu mới cho 11 dạng trong đề Hà Nội. Mỗi dạng có bài A và B với ngữ liệu khác nhau. Bài đọc chỉ ra bằng chứng, bài điền từ cho xem lại đoạn hoàn chỉnh sau khi nộp.
 - **Thi vào 10:** 50 đề, 1.990 câu. Gồm 10 đề Hà Nội (390 câu), 2 đề tự soạn (80 câu) và 38 đề luyện 2026–2027 (1.520 câu). Tìm theo trường, mã đề hoặc lọc theo bộ. Sau khi nộp đề mới, mở **Phân tích chi tiết** để xem từng lựa chọn, lỗi dễ mắc và kiến thức cần nhớ.
 
@@ -19,6 +20,12 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory web
 ```
 
 Truy cập [localhost:8000](http://localhost:8000/). Có thể mở thẳng `#/unit-1`, `#/review-1`, `#/grammar-7`, `#/words/3`, `#/vocab-3`, `#/drills`, `#/drill-reading-a`, `#/exams`, `#/2026-019` hoặc `#/practice`. Âm thanh dùng giọng tiếng Anh tổng hợp của trình duyệt, không phải bản ghi của nhà xuất bản. Nếu máy không có giọng đọc, mở văn bản trong bài.
+
+## Ôn cụm từ
+
+Trong **Từ vựng**, chọn **Mở sổ cụm từ**. Lượt gợi ý gồm tối đa 5 cụm. Gõ cả cụm khớp nghĩa và chữ cái đầu; có thể bấm **Chưa nhớ** để xem mẫu. Ở lượt thứ hai, chọn A–D trong câu mới. Sau khi kiểm tra, em có thể nghe câu hoàn chỉnh và xem giải thích. Thử `#/phrases/3` để ôn theo Unit 3.
+
+Lịch ôn và lượt làm dở được lưu riêng trên trình duyệt. Làm đúng cả hai câu khi đến hạn sẽ giãn khoảng ôn lên 1, 3, 7 và tối đa 14 ngày. Nếu sai hoặc bỏ qua, cụm từ được hẹn lại sau 10 phút. Luyện đúng trước hạn không làm mất lần ôn đã hẹn. Đây là quy ước luyện tập, không phải quy định thi. [Cách chọn cụm và tài liệu tham khảo](docs/hanoi.md#ôn-cụm-từ-trong-ngữ-cảnh).
 
 ## Cách chấm
 
@@ -40,8 +47,9 @@ Nguồn đề tham khảo: Loigiaihay.com và *Bộ đề luyện thi vào lớp
 
 - `web/course.js`, `grammar.js`, `words.js`: nội dung học và ôn. `web/exams.js`: bộ đề đã biên tập. `web/paper.js` và `web/hanoi-paper.js`: hai đề tự luyện. `web/training.js` và `web/trainer.js`: quy tắc thi thử, đồng hồ, phiếu trả lời và sửa lỗi. `web/library.js`: danh mục, sinh lựa chọn từ vựng và quy tắc tính điểm. `web/app.js`: giao diện, điều hướng và lưu tiến độ.
 - `web/drills.js`: hai bộ bài tự soạn cho từng dạng. `web/skills.js`: tạo bài theo mã dạng, tổng hợp kết quả đã nộp và xếp thứ tự ôn tập. Giữ nguyên thứ tự A/B khi biên tập để không đổi khóa tiến độ.
+- `web/phrase-bank.js`: câu tự soạn và giải thích. `web/phrases.js`: liên kết với câu trong kho đề, so khớp và lịch ôn. `web/phrase-practice.js`: giao diện. Mỗi cụm có mã lấy từ cách viết tiếng Anh; không thay đổi mã nếu cần giữ tiến độ cũ.
 - `web/series.js`: mã đề, thời gian, thứ tự phần và đáp án của `#/hn26-01` đến `#/hn26-38`. Mỗi kí tự ứng với một câu: `A–D`, `T/F`, `W` tự đối chiếu, `?` thảo luận. Nội dung từng đề trong `web/papers/` chỉ được tải khi mở đề, với cùng mã phiên bản như `app.js`. Giữ đúng thứ tự câu và phần khi biên tập.
-- `node scripts/check-site.mjs`: kiểm tra 130 hoạt động, 2.478 câu, các cặp bài luyện, bằng chứng trong đoạn đọc, thứ tự gợi ý ôn, dữ liệu tải theo đề, lời giải, liên kết ôn tập, chỗ trống, điểm, thời hạn và khôi phục kết quả. Không cần npm hay PDF.
+- `node scripts/check-site.mjs`: kiểm tra 130 hoạt động và 48 cặp câu ôn cụm từ (tổng 2.574 câu), lịch ôn từng cụm, các cặp bài luyện, bằng chứng trong đoạn đọc, thứ tự gợi ý ôn, dữ liệu tải theo đề, lời giải, liên kết ôn tập, chỗ trống, điểm, thời hạn và khôi phục kết quả. Không cần npm hay PDF.
 - [Mục lục nguồn trên máy](sources/README.md): liên kết tới các bản trích xuất chỉ dùng được trên máy có tài liệu. `python3 scripts/import-hanoi.py` cần 10 PDF gốc và PyMuPDF, chỉ tạo lại thư mục tra cứu `sources/hanoi/`, không ghi đè bản biên tập trong `web/`.
 
 ## GitHub Pages

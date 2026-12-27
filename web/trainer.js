@@ -121,6 +121,7 @@ const trainer = (() => {
         return `<div class="weak-skill"><button data-jump="${errors[0]}">${group.title} · ${errors.length} câu cần xem</button>
           <div>${link ? `<a href="#/${link}">Ôn ${activities.get(link).title} →</a>` : ''}${drillLink(group.type)}</div></div>`;
       }).join('')}</details>` : '<p>Em đã trả lời đúng cả 40 câu. Hãy thử một đề khác để kiểm tra lại.</p>'}
+      ${phrasePractice.resultLink(paper, run.answers, true)}
       <a href="#/thi-thu">Về danh sách thi thử →</a></section>`;
   }
   function showPaper(paper, run) {

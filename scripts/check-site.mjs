@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Script, createContext, runInContext } from 'node:vm';
+import { checkPhrases } from './check-phrases.mjs';
 
 const [root = fileURLToPath(new URL('../web/', import.meta.url)), version] = process.argv.slice(2);
 const read = name => readFileSync(join(root, name), 'utf8');
@@ -18,11 +19,12 @@ function asset(url) {
 const scripts = [...html.matchAll(/<script defer src="([^"]+)"/g)].map(m => asset(m[1]));
 assert.equal(scripts.pop(), 'app.js');
 assert.equal(scripts.pop(), 'trainer.js');
+assert.equal(scripts.pop(), 'phrase-practice.js');
 const styles = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(m => asset(m[1]));
 assert(styles.includes('style.css'));
 const context = createContext({});
 for (const file of scripts) runInContext(read(file), context, { filename: file });
-const app = read('trainer.js') + '\n' + read('app.js');
+const app = ['phrase-practice.js', 'trainer.js', 'app.js'].map(read).join('\n');
 new Script(app);
 for (const [, id] of app.matchAll(/\$\('([\w-]+)'\)/g)) {
   assert((html + app).includes(`id="${id}"`), `Missing element #${id}`);
@@ -116,6 +118,7 @@ assert.equal(results.stats.get('reading').correct, 6);
 assert.equal(results.stats.get('reading').blank, 6);
 assert.equal(skillReport([baseline], ungraded, () => ({ended:null})).paperCount, 0);
 assert.equal(baseline.loaded, undefined);
+checkPhrases(context);
 const now = 1_800_000_000_000;
 const [readingA, readingB] = drillPairs.get('reading');
 assert.equal(skillPlan(results, emptyAttempt, now)[0].next, readingA);
@@ -260,4 +263,4 @@ const mixedPaper = activities.get('hn26-36');
 const errors = missedQuestions(mixedPaper, mixedPaper.questions.map(() => null));
 assert.equal(errors.length, mixedPaper.count);
 assert(errors.every(i => i < 28 && mixedPaper.questions[i].key !== '?'));
-console.log(`OK: 130 activities, 2,478 prompts, 50 papers, ${mockPapers.length} mock options; grading, deadlines and 11 skill pairs passed.`);
+console.log(`OK: 130 activities + 48 phrase pairs, 2,574 prompts, 50 papers, ${mockPapers.length} mock options; grading, deadlines and review schedules passed.`);

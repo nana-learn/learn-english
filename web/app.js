@@ -3,7 +3,7 @@ const names = { course: 'Bài học', grammar: 'Ngữ pháp', words: 'Từ vựn
 const headings = {
   course: ['Global Success · Lớp 9', 'Học tiếng Anh lớp 9', '12 Unit và 4 bài ôn tập. Nghe, đọc, luyện nói rồi kiểm tra kiến thức.'],
   grammar: ['Ngữ pháp · Lớp 9', 'Hiểu cách dùng', `${grammar.length} chuyên đề với ví dụ, lỗi dễ mắc và câu hỏi vận dụng.`],
-  words: ['Từ vựng · 12 Unit', 'Học từ theo chủ đề', '266 mục từ có phiên âm, nghĩa tiếng Việt và bài luyện theo Unit.'],
+  words: ['Từ vựng · 12 Unit', 'Học từ theo chủ đề', `266 mục từ có phiên âm và nghĩa tiếng Việt. Luyện thêm ${phrases.size} cụm từ trong ngữ cảnh thi vào 10.`],
   drills: ['Hà Nội · 11 dạng bài', 'Luyện theo dạng', 'Mỗi dạng có hai bài ngắn với ngữ cảnh khác nhau. Làm một bài hôm nay, rồi quay lại thử bài còn lại.'],
   exams: ['Tiếng Anh · Hà Nội', 'Ôn thi vào lớp 10', `${tracks.exams.length} đề luyện tập, gồm ${series2026.length} đề mới cho năm học 2026–2027. Nộp bài để xem lời giải và phân tích từng lựa chọn.`],
 };
@@ -61,7 +61,7 @@ function catalog(track, selectedUnit) {
   $('welcome').innerHTML = `<small>${label}</small><h1 tabindex="-1">${heading}</h1><p>${description}</p>
     <div class="row"><span id="resume">${next && track !== 'drills' ? resumeLink(next) : ''}</span>
     <strong>Đã xong ${completed}/${list.length}</strong></div>
-    ${track === 'course' || track === 'exams' ? `<div class="practice-links"><a class="mock-link" href="#/drills">Luyện theo dạng →</a>${trainer.shortcut()}</div>` : ''}`;
+    ${track === 'course' || track === 'exams' ? `<div class="practice-links"><a class="mock-link" href="#/drills">Luyện theo dạng →</a><a class="mock-link" href="#/phrases">Ôn cụm từ →</a>${trainer.shortcut()}</div>` : ''}`;
   if (track === 'course') {
     $('listing').innerHTML = ['Cộng đồng của chúng ta', 'Di sản của chúng ta', 'Thế giới của chúng ta', 'Tầm nhìn tương lai']
       .map((name, i) => block(`${num(i+1)} · ${name}`, list.slice(i*4, i*4+4))).join('');
@@ -163,7 +163,8 @@ function normalize(s) {
   return s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ','d');
 }
 function vocabulary(unit) {
-  $('listing').innerHTML = `<section class="block"><h2>Tra từ</h2>
+  $('listing').innerHTML = `<a class="result-row" href="#/phrases"><span><b>Ôn cụm từ vào 10</b><br>Gõ từ trí nhớ, rồi làm trắc nghiệm trong ngữ cảnh mới.</span><b>Mở sổ cụm từ →</b></a>
+    <section class="block"><h2>Tra từ</h2>
     <div class="filters"><input id="search" type="search" aria-label="Tra từ" placeholder="Tìm bằng tiếng Anh hoặc tiếng Việt…">
     <select id="filter" aria-label="Chủ đề"><option value="0">Tất cả Unit</option>
       ${units.map((u,i) => `<option value="${i+1}">Unit ${i+1} · ${u.title}</option>`).join('')}</select></div>
@@ -181,7 +182,8 @@ function vocabulary(unit) {
       if (!found.length) return '';
       count += found.length;
       return `<section class="word-group"><div class="row"><h3><a href="#/unit-${i+1}">Unit ${i+1} · ${units[i].title}</a></h3>
-        ${badge(tracks.words[i])}<a class="pill" href="#/vocab-${i+1}">Luyện ${list.length} từ →</a></div>
+        ${badge(tracks.words[i])}<a class="pill" href="#/vocab-${i+1}">Luyện ${list.length} từ →</a>
+        <a class="pill" href="#/phrases/${i+1}">Luyện ${phraseBank[i].length} cụm →</a></div>
         ${found.map(([term,ipa,vi]) => `<div class="word"><b lang="en">${term}</b><span>${ipa}</span><span>${vi}</span>
           ${speechButton(term.split(' (')[0], 'Nghe')}</div>`).join('')}</section>`;
     }).join('');
@@ -200,7 +202,7 @@ function study() {
   if (lesson.grammar) {
     const n = Number(item.id.split('-')[1]);
     $('related').innerHTML = `<small>Học cùng bài này</small><a href="#/words/${n}">Tra ${words[n-1].length} từ · Unit ${n}</a>
-      <a href="#/vocab-${n}">Luyện từ vựng</a>${lesson.grammar.map(g => `<a href="#/grammar-${g}">${grammar[g-1].title}</a>`).join('')}`;
+      <a href="#/vocab-${n}">Luyện từ vựng</a><a href="#/phrases/${n}">Cụm từ · Unit ${n}</a>${lesson.grammar.map(g => `<a href="#/grammar-${g}">${grammar[g-1].title}</a>`).join('')}`;
   }
   $('study').innerHTML = `${lesson.rule ? `<h2>${lesson.focus}</h2><p>${lesson.rule}</p>
     <div class="example"><p lang="en">${lesson.example}</p>${speechButton(lesson.example, 'Nghe ví dụ')}</div>` : ''}
@@ -250,7 +252,7 @@ function updateProgress() {
   const count = done(item, state);
   const total = item.questions.length;
   $('count').textContent = `${count}/${total} câu đã làm`;
-  const progress = document.querySelector('progress');
+  const progress = document.querySelector('#activity progress');
   progress.max = total;
   progress.value = count;
   item.groups.forEach((group, i) => {
@@ -301,6 +303,7 @@ function renderPart() {
       const when = plan.dueAt ? `<p>${plan.due ? 'Đã đến lượt ôn.' : `Thử ngữ cảnh khác từ ${reviewTime(plan.dueAt)} hoặc luyện ngay.`}</p>` : '';
       $('result').insertAdjacentHTML('beforeend', when + drillLink(group.type));
     }
+    $('result').insertAdjacentHTML('beforeend', phrasePractice.resultLink(item, state.answers));
   }
   updateProgress();
 }
@@ -386,20 +389,21 @@ function loadPaper(activity) {
 async function route() {
   window.speechSynthesis?.cancel();
   $('audio-status').textContent = '';
-  const [id, n] = location.hash.slice(2).split('/');
+  const [id, n, source] = location.hash.slice(2).split('/');
   const activity = activities.get(id);
   const training = id === 'thi-thu' || id === 'sua-loi';
-  const track = training ? 'thi-thu' : activity?.track || (Object.hasOwn(tracks,id) ? id : 'course');
+  const track = id === 'phrases' ? 'words' : training ? 'thi-thu' : activity?.track || (Object.hasOwn(tracks,id) ? id : 'course');
   document.querySelectorAll('#tabs a').forEach(link => link.setAttribute('aria-current', link.hash === '#/'+track ? 'page' : 'false'));
   const notice = $('paper-load');
   notice.hidden = true;
   trainer.stop();
-  $('catalog').hidden = training || !!activity;
+  phrasePractice.stop();
+  $('catalog').hidden = training || id === 'phrases' || !!activity;
   $('activity').hidden = true;
   window.scrollTo(0,0);
-  if (training) {
+  if (training || id === 'phrases') {
     $('lesson').replaceChildren();
-    return trainer.open();
+    return training ? trainer.open() : phrasePractice.open(n, source);
   }
   if (!activity) return catalog(track, Number.isInteger(+n) && words[n-1] ? +n : 0);
   if (activity.paper && !activity.loaded) {

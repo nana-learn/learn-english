@@ -24,6 +24,15 @@ Sau khi chữa lỗi trong một đề, vào [Luyện dạng](https://nana-learn
 
 **Căn cứ biên soạn:** [Phân tích đề Hà Nội 2026 trên VTV](https://vtv.vn/de-thi-va-dap-an-mon-tieng-anh-vao-lop-10-ha-noi-nam-2026-100260530162032529.htm) nhấn mạnh cụm từ cố định, cụm động từ và việc thay đổi cách hỏi sắp xếp câu. [Pan & Rickard (2018), tổng quan về vận dụng sau luyện tập](https://doi.org/10.1037/bul0000151) cho thấy lợi ích phụ thuộc cách đặt câu hỏi và bối cảnh. Các cặp A/B dùng tình huống khác nhau thay vì chỉ đảo đáp án. Mốc 24 giờ, công thức xếp bài và câu hỏi là lựa chọn của website, không phải quy định thi hay kết luận về khoảng ôn tối ưu.
 
+## Ôn cụm từ trong ngữ cảnh
+
+Vào **Từ vựng → Ôn cụm từ vào 10** (`#/phrases`). Ví dụ, nếu em sai câu 6 hoặc 8 của mã 019, sau khi nộp có thể mở lượt luyện riêng cho *set a goal* hoặc *cut down on*. Câu luyện dùng ngữ liệu mới, không lặp nguyên câu thi. Tự nhớ cả cụm trước, sau đó xử lí câu trắc nghiệm để phân biệt nghĩa, giới từ và dạng từ trong tình huống khác.
+
+- Sổ ưu tiên cụm đến hạn trước, sau đó mới chọn cụm chưa học. Trong các cụm mới, ưu tiên cụm liên quan đến lỗi đã gặp ở bài có liên kết. Chỉ đọc bài đã nộp và lượt thi thử đã kết thúc. Nhiều lỗi cùng một cụm chỉ tạo một mục ôn. Không tải thêm đề để lập lịch.
+- Ôn theo Unit không yêu cầu làm đề trước. Lịch được cập nhật khi kiểm tra câu cuối của lượt ôn; điểm gốc của đề, bài từ vựng và bài ngữ pháp không thay đổi. Lượt gõ kiểm tra cụm đích theo gợi ý, không chấm mọi cách diễn đạt đồng nghĩa. Không phân biệt hoa thường, khoảng trắng thừa và dấu chấm, hỏi, cảm cuối câu.
+- [VTV về đề Hà Nội 2026](https://vtv.vn/de-thi-va-dap-an-mon-tieng-anh-vao-lop-10-ha-noi-nam-2026-100260530162032529.htm) nhấn mạnh việc chọn cụm động từ, kết hợp từ và từ đúng nghĩa trong ngữ cảnh. [Phân tích mã 001 của LangGo](https://langgo.edu.vn/de-thi-tieng-anh-vao-10-ha-noi-2026) nêu ví dụ *set a goal*, *cut down on* và *pursue a dream*. Số câu của mã 001 khác mã 019; liên kết của trang dựa vào số câu trong từng đề lưu ở đây.
+- Tham khảo [British Council: Words that go together](https://learnenglishteens.britishcouncil.org/exams/grammar-vocabulary-exams/words-go-together) và [The role of variable retrieval in effective learning (PNAS, 2024)](https://doi.org/10.1073/pnas.2413511121). Nghiên cứu gợi ý thay đổi câu gợi nhớ và ôn cách quãng, không kiểm chứng riêng lịch 10 phút / 1 / 3 / 7 / 14 ngày của website hay dự đoán kết quả thi ở Hà Nội.
+
 ## Chọn bài theo lỗi vừa mắc
 
 | Dạng | Số câu | 011 (2025) | 019 (2026) | Cách tự kiểm tra |
