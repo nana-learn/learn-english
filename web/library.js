@@ -113,7 +113,7 @@ function restoreAttempt(item, data) {
   if (item.groups.some(isCloze)) saved.cloze = clozeDraft(item, data.cloze);
   if (item.reader) saved.reader = readerProgress(item.reader, data.reader);
   if (item.track === 'pronunciation') saved.notes = pronunciationNotes(item, data.notes);
-  if (item.track === 'drills' && graded && Number.isSafeInteger(data.submittedAt) && data.submittedAt > 0) {
+  if (['drills','exams'].includes(item.track) && graded && Number.isSafeInteger(data.submittedAt) && data.submittedAt > 0) {
     saved.submittedAt = data.submittedAt;
   }
   return saved;

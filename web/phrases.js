@@ -85,7 +85,6 @@ function phrasePriorities(studyAttempt, timedAttempt) {
   return missed;
 }
 
-const phraseIntervals = [10*60*1000, ...[1, 3, 7, 14].map(days => days*86400000)];
 const dailyPhraseCount = 5;
 // A focused session can contain all missed targets from one paper (up to six).
 const maxPhraseCount = Math.max(dailyPhraseCount, ...Object.values(phraseTargets).map(refs => Object.keys(refs).length));
@@ -102,12 +101,6 @@ function planPhrases(records, priority, now) {
   due.sort((a,b) => records[a].due-records[b].due || weakFirst(a,b));
   fresh.sort(weakFirst);
   return {due, fresh, next: [...due, ...fresh].slice(0, dailyPhraseCount)};
-}
-function nextPhraseReview(previous, bothCorrect, now) {
-  // Early extra practice is welcome, but cannot skip a scheduled recall.
-  if (bothCorrect && previous?.due > now) return previous;
-  const level = bothCorrect ? Math.min((previous?.level || 0)+1, phraseIntervals.length-1) : 0;
-  return {level, due: now + phraseIntervals[level]};
 }
 function normalizePhrase(text) {
   return text.normalize('NFKC').toLowerCase().trim().replace(/[.!?]+$/, '').trim().replace(/\s+/g,' ');
@@ -137,7 +130,7 @@ function checkPhrase(book, skip, now) {
   session.draft = '';
   if (index === answers.length-1) {
     for (const {id, recall, exam} of phraseResults(session)) {
-      book.records[id] = nextPhraseReview(book.records[id], recall && exam, now);
+      book.records[id] = scheduleReview(book.records[id], recall && exam, now);
     }
   }
   return true;
@@ -146,8 +139,7 @@ function restorePhraseBook(raw) {
   const book = {records:{}, session:null};
   for (const id of phrases.keys()) {
     const entry = raw?.records?.[id];
-    if (Number.isInteger(entry?.level) && entry.level >= 0 && entry.level < phraseIntervals.length &&
-        Number.isSafeInteger(entry.due) && entry.due > 0 && entry.due <= 8640000000000000) {
+    if (validReview(entry)) {
       book.records[id] = {level:entry.level, due:entry.due};
     }
   }

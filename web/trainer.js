@@ -4,6 +4,7 @@ const trainer = (() => {
   const records = new Map();
   const prefix = 'learn-english:hanoi:timed:v1:';
   let interval, generation = 0;
+  const notebook = createNotebook(root, ready, question);
 
   function saveRun(paper, run) {
     records.set(paper.id, run);
@@ -25,6 +26,7 @@ const trainer = (() => {
     return mockPapers.find(p => getRun(p)?.ended === null);
   }
   function stop() {
+    notebook.stop();
     generation++;
     clearInterval(interval);
     root.hidden = true;
@@ -57,6 +59,7 @@ const trainer = (() => {
         return `<a class="result-row" href="#/thi-thu/${p.id}"><span>${p.title}<br><small>${new Date(run.ended).toLocaleDateString('vi-VN')}</small></span><b>${score(p, run.answers).grade}/10 · Xem lại →</b></a>`;
       }).join('')}</section>` : ''}
       <a class="result-row" href="#/drills"><span>Luyện 11 dạng bài với ngữ liệu mới</span><b>Xem gợi ý ôn tập →</b></a>
+      <a class="result-row" href="#/so-loi"><span><b>Sổ lỗi sai</b><br>Trộn câu sai và trống từ các đề đã nộp, ôn theo lịch.</span><b>Mở sổ →</b></a>
       <section class="block"><h2>Ôn lại lỗi trong kho đề</h2>${mistakes.length ? mistakes.map(({p,errors}) =>
         `<a class="result-row" href="#/sua-loi/${p.id}">${p.title}<b>Luyện lại ${errors.length} câu →</b></a>`).join('') :
         '<p class="note">Khi nộp một bài trong <a href="#/exams">Thi vào 10</a>, em có thể luyện riêng các câu sai tại đây. Điểm gốc được giữ nguyên.</p>'}</section>
@@ -73,14 +76,14 @@ const trainer = (() => {
       else location.hash = hash;
     };
   }
-  async function ready(paper) {
+  async function ready(paper, back) {
     if (!paper.paper || paper.loaded) return true;
     const token = generation;
     root.innerHTML = '<p role="status">Đang tải đề…</p>';
     try { await loadPaper(paper); }
     catch {
       if (token === generation) {
-        root.innerHTML = '<p role="alert">Chưa tải được đề. <button>Quay lại và thử lại</button></p>';
+        root.innerHTML = `<p role="alert">Chưa tải được đề. <button>Thử lại</button> ${back ? `<a href="${back}">Về sổ lỗi sai</a>` : ''}</p>`;
         root.querySelector('button').onclick = route;
       }
       return false;
@@ -123,6 +126,7 @@ const trainer = (() => {
     return `<section class="mock-result"><small>${mockSeconds(run, run.ended) ? 'Đã nộp bài' : 'Hết giờ · Tự động nộp'} · ${spent}</small>
       <div class="row"><h2>${grade}/10 điểm</h2><strong>${correct} đúng · ${wrong} sai · ${blank} trống</strong></div>
       ${missed.length ? `<a class="primary" href="#/sua-loi/${paper.id}/thi">Làm lại ${missed.length} câu sai và trống →</a>
+      <a class="drill-link" href="#/so-loi">Sổ lỗi sai · Ôn từ nhiều đề →</a>
       <details open><summary>Nên ôn gì trước?</summary>${weak.map(({group,errors}) => {
         const link = group.tip?.[1];
         return `<div class="weak-skill"><button data-jump="${errors[0]}">${group.title} · ${errors.length} câu cần xem</button>
@@ -249,6 +253,7 @@ const trainer = (() => {
     root.hidden = false;
     const [,mode,id,origin] = location.hash.split('/');
     const active = activePaper();
+    if (!active && mode === 'so-loi') return notebook.open(id === 'luot');
     const paper = active || tracks.exams.find(p => p.id === id);
     if (!paper) return hub();
     const timed = !!active || mode === 'thi-thu' || origin === 'thi';

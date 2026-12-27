@@ -1,0 +1,82 @@
+import assert from 'node:assert/strict';
+import { runInContext } from 'node:vm';
+
+// Run before loading any paper body. Opening the notebook must be metadata-only.
+export function checkNotebook(context) {
+  const {activities,tracks,emptyAttempt,restoreAttempt,choiceLetters,scored,mistakeIndex,planMistakes,
+    restoreNotebook,startMistakes,checkMistake} = runInContext(`({activities,tracks,emptyAttempt,restoreAttempt,
+      choiceLetters,scored,mistakeIndex,planMistakes,restoreNotebook,startMistakes,checkMistake})`, context);
+  const now = 1_800_000_000_000;
+  const day = 86400000;
+  const none = () => null;
+  const wrong = q => choiceLetters(q).split('').find(letter => letter !== q.key);
+  const missed = a => restoreAttempt(a,{part:0,graded:true,submittedAt:now,
+    answers:a.questions.map(q => scored(q) ? wrong(q) : q.key === null ? 'Sample answer' : null)});
+  const papers = tracks.exams;
+  assert.equal(mistakeIndex(papers,emptyAttempt,none).size,0);
+  const all = mistakeIndex(papers,missed,none);
+  assert.equal(all.size,1843);
+  assert(!all.has('2026-019:1') && !all.has('2026-019:32'));
+  assert(!all.has('hn26-36:28') && all.has('hn26-36:22'));
+  const plan = planMistakes(all,{},now);
+  assert.equal(plan.fresh.length,1843);
+  assert.equal(plan.next.length,5);
+  assert.equal(new Set(plan.next.map(e => e.id)).size,5);
+  assert.equal(new Set(plan.next.map(e => e.group.type)).size,5);
+  assert.equal(new Set(plan.next.map(e => e.paper.id)).size,5);
+  assert(planMistakes(all,{},now,'signs').next.every(e => e.group.type === 'signs'));
+  const paper = activities.get('hn26-03');
+  const study = missed(paper);
+  assert.equal(study.submittedAt,now);
+  const mock = {started:now+5,ended:null,answers:paper.questions.map(q=>q.key)};
+  mock.answers[1] = null;
+  mock.answers[14] = wrong(paper.questions[14]);
+  const source = () => mistakeIndex([paper],() => study,() => mock);
+  assert.equal(source().size,0);
+  mock.ended = now+1000;
+  const original = JSON.stringify([study,mock]);
+  const entries = source();
+  assert.equal(entries.size,2);
+  const {next} = planMistakes(entries,{},now);
+  assert.deepEqual(Array.from(next,e => e.index),[14,1]);
+  assert(next.every(e => e.timed));
+  const book = restoreNotebook(null,entries);
+  book.session = startMistakes(next);
+  assert(!checkMistake(book,entries,now));
+  book.session.items[0].answer = paper.questions[14].key;
+  const roundTrip = (raw,rows=entries) => restoreNotebook(JSON.parse(JSON.stringify(raw)),rows);
+  assert.equal(roundTrip(book).session.items[0].answer,paper.questions[14].key);
+  assert(checkMistake(book,entries,now));
+  assert(!checkMistake(book,entries,now+1));
+  assert(roundTrip(book).session.checked);
+  const id = next[0].id;
+  assert.equal(book.records[id].due,now+day);
+  book.session.index++;
+  book.session.checked = false;
+  book.session.items[1].answer = wrong(paper.questions[1]);
+  assert(checkMistake(book,entries,now));
+  assert.equal(book.records[next[1].id].due,now+600000);
+  assert.equal(planMistakes(entries,book.records,now).waiting.length,2);
+  assert.equal(planMistakes(entries,book.records,now+600000).next.length,1);
+  assert.equal(planMistakes(entries,book.records,now+600000).next[0].index,1);
+  book.session = startMistakes([next[0]]);
+  book.session.items[0].answer = paper.questions[14].key;
+  assert(checkMistake(book,entries,now+50000));
+  assert.equal(book.records[id].due,now+day,'Early success must not delay review');
+  assert.equal(roundTrip({...book,session:{...book.session,index:-1}}).session,null);
+  assert.equal(roundTrip({...book,session:{...book.session,items:[...book.session.items,...book.session.items]}}).session,null);
+  assert.equal(roundTrip({...book,records:{}}).session,null);
+  assert.equal(JSON.stringify([study,mock]),original,'Changed a source result');
+  const retake = mistakeIndex([paper],none,()=>({...mock,started:now+day,ended:now+day+100}));
+  assert.equal(roundTrip(book,retake).session,null);
+  assert.equal(Object.keys(roundTrip(book,retake).records).length,0);
+  const tf = all.get('hn26-36:22');
+  const mixed = {session:startMistakes([tf]),records:{}};
+  mixed.session.items[0].answer = 'C';
+  assert(!checkMistake(mixed,all,now));
+  assert.equal(roundTrip(mixed,all).session,null);
+  mixed.session.items[0].answer = 'F';
+  assert(checkMistake(mixed,all,now));
+  assert.equal(roundTrip(mixed,all).records[tf.id].level,1);
+  assert(papers.filter(a=>a.paper).every(a=>!a.loaded));
+}

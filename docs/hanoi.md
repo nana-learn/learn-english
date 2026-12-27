@@ -12,6 +12,17 @@ Mở [Thi thử Hà Nội](https://nana-learn.github.io/learn-english/#/thi-thu)
 
 **Căn cứ:** [Sở GD&ĐT Hà Nội – công bố đề thi và đáp án không chuyên 2026–2027](https://hanoi.edu.vn/phong-quan-ly-thi-va-kdcl/ha-noi-cong-bo-de-thi-va-dap-an-cac-mon-toan-ngu-van-ngoai-ngu-khong-chuyen-ky/ctfull/552/16984) · [Đề tiếng Anh ngày 30/5/2026 trên Báo Tin tức](https://baotintuc.vn/thoi-su/de-thi-chinh-thuc-mon-tieng-anh-vao-lop-10-ha-noi-nam-20260530144148504.htm) · [VTV – nhận xét giáo viên về 40 câu, 60 phút và việc đọc ngữ cảnh](https://vtv.vn/thi-lop-10-ha-noi-de-tieng-anh-vua-suc-khong-danh-do-thi-sinh-100260530162842216.htm). Việc luyện lại sau một khoảng nghỉ tham khảo [hướng dẫn của IES về ôn cách quãng và tự kiểm tra](https://ies.ed.gov/ncee/wwc/PracticeGuide/1). Cách nhóm lỗi, chọn đề phù hợp và thứ tự ôn là gợi ý của website, không phải quy định của Sở.
 
+## Sổ lỗi sai
+
+Mở [Sổ lỗi sai](https://nana-learn.github.io/learn-english/#/so-loi) sau khi nộp đề. Khác với **Làm lại** toàn bộ lỗi của một đề, mỗi lượt trong sổ có tối đa 5 câu. Có thể ôn riêng một dạng hoặc trộn các dạng. Thử trả lời khi chưa nhìn thấy lựa chọn cũ. Sau khi bấm **Kiểm tra**, đối chiếu lời giải và giải thích vì sao phương án cũ không phù hợp. Mở bài luyện liên quan để kiểm tra xem em có vận dụng được trong câu mới không.
+
+- Chỉ lấy câu trắc nghiệm chấm được trong 50 đề. Không lấy 103 câu thảo luận, 44 câu tự viết hoặc bài chưa nộp. Nếu cùng đề có cả hai chế độ, ưu tiên lần thi thử đã nộp gần nhất. Đang thi thì đường dẫn sổ đưa về bài thi, không hiện lời giải.
+- Ưu tiên câu đến hạn, sau đó câu sai chưa ôn, cuối cùng là câu trống chưa ôn. Trong mỗi nhóm, trộn nhiều dạng và nguồn đề nếu có. Khi hết câu cần ôn, em có thể chọn **Ôn sớm**.
+- Kiểm tra sai thì hẹn lại sau 10 phút. Đúng khi đến hạn thì giãn khoảng ôn lần lượt 1, 3, 7 và tối đa 14 ngày. Đúng trước hạn không làm mất lịch đã hẹn. Mỗi câu chỉ cập nhật lịch một lần khi kiểm tra, kể cả khi tải lại trang xem lời giải.
+- Khi **Tạm dừng**, sổ giữ cả lựa chọn đang làm dở. Chọn **Kết thúc lượt này** để đổi nhóm câu mà vẫn giữ lịch của những câu đã kiểm tra. Nộp lại đề nguồn sẽ thay kết quả cũ của chế độ đó; các câu thuộc kết quả đã thay không mang theo lịch cũ.
+
+Tham khảo [IES, Organizing Instruction and Study to Improve Student Learning](https://ies.ed.gov/ncee/wwc/PracticeGuide/1) về tự kiểm tra và ôn cách quãng. Số câu mỗi lượt và khoảng ôn là quy ước của trang, không phải quy định thi hay mốc tối ưu đã được xác nhận cho từng học sinh.
+
 ## Luyện theo dạng
 
 Sau khi chữa lỗi trong một đề, vào [Luyện dạng](https://nana-learn.github.io/learn-english/#/drills) để thử câu mới cùng dạng. Ví dụ, nếu nhầm câu hỏi từ quy chiếu trong bài đọc, làm [Đọc hiểu A](https://nana-learn.github.io/learn-english/#/drill-reading-a). Tự chỉ ra câu có bằng chứng, rồi nộp và đối chiếu. Lần sau, thử [Đọc hiểu B](https://nana-learn.github.io/learn-english/#/drill-reading-b) trên một văn bản khác. Với bài điền từ, đọc lại cả đoạn đã điền để kiểm tra ngữ pháp và mạch ý.

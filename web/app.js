@@ -95,7 +95,7 @@ function catalog(track, selectedUnit) {
   $('welcome').innerHTML = `<small>${label}</small><h1 tabindex="-1">${heading}</h1><p>${description}</p>
     <div class="row"><span id="resume">${next && track !== 'drills' ? resumeLink(next) : ''}</span>
     <strong>Đã xong ${completed}/${list.length}</strong></div>
-    ${track === 'course' || track === 'exams' ? `<div class="practice-links"><a class="mock-link" href="#/drills">Luyện theo dạng →</a><a class="mock-link" href="#/phrases">Ôn cụm từ →</a>${trainer.shortcut()}</div>` : ''}`;
+    ${track === 'course' || track === 'exams' ? `<div class="practice-links"><a class="mock-link" href="#/drills">Luyện theo dạng →</a><a class="mock-link" href="#/phrases">Ôn cụm từ →</a><a class="mock-link" href="#/so-loi">Sổ lỗi sai →</a>${trainer.shortcut()}</div>` : ''}`;
   if (track === 'course') {
     $('listing').innerHTML = ['Cộng đồng của chúng ta', 'Di sản của chúng ta', 'Thế giới của chúng ta', 'Tầm nhìn tương lai']
       .map((name, i) => block(`${num(i+1)} · ${name}`, list.slice(i*4, i*4+4))).join('');
@@ -415,7 +415,7 @@ function renderPart(showMissing = false) {
     $('result').textContent = `Đúng ${correct}/${item.count} câu tính điểm` + (grade === null ? ' · Tự đối chiếu phần viết' : ` · ${grade}/10 điểm luyện tập`);
     if (item.track === 'exams' && correct < item.count) {
       const weak = errorsByGroup(item, missedQuestions(item, state.answers)).find(g => g.errors.length && drillPairs.has(g.group.type));
-      $('result').insertAdjacentHTML('beforeend', `<a class="mock-link" href="#/sua-loi/${item.id}">Tự sửa ${item.count-correct} câu sai →</a>${weak ? drillLink(weak.group.type) : ''}`);
+      $('result').insertAdjacentHTML('beforeend', `<a class="mock-link" href="#/sua-loi/${item.id}">Tự sửa ${item.count-correct} câu sai →</a>${weak ? drillLink(weak.group.type) : ''}<a class="drill-link" href="#/so-loi">Sổ lỗi sai · Ôn từ nhiều đề →</a>`);
     }
     if (item.track === 'drills') {
       const plan = drillPlan(group.type, attempt, Date.now());
@@ -472,7 +472,7 @@ function submit() {
   const target = missing < 0 ? item.questions.findIndex((q,i) => scored(q) && state.answers[i] !== q.key) : missing;
   state.graded = missing < 0;
   if (item.reader && item.reader.questions[target - item.reader.start]) state.reader.cursor = target - item.reader.start;
-  if (state.graded && item.track === 'drills') state.submittedAt = Date.now();
+  if (state.graded && ['drills','exams'].includes(item.track)) state.submittedAt = Date.now();
   const part = Math.max(0, item.groups.findLastIndex(g => g.start <= target));
   if (isCloze(item.groups[part])) state.cloze.current = Math.max(0,target);
   go(part, missing >= 0);
@@ -529,7 +529,7 @@ async function route() {
   $('audio-status').textContent = '';
   const [id, n, source] = location.hash.slice(2).split('/');
   const activity = activities.get(id);
-  const training = id === 'thi-thu' || id === 'sua-loi';
+  const training = id === 'thi-thu' || id === 'sua-loi' || id === 'so-loi';
   const track = id === 'phrases' ? 'words' : training ? 'thi-thu' : activity?.track || (Object.hasOwn(tracks,id) ? id : 'course');
   const tab = guidedTracks.includes(track) ? 'drills' : track;
   document.querySelectorAll('#tabs a').forEach(link => link.setAttribute('aria-current', link.hash === '#/'+tab ? 'page' : 'false'));
@@ -562,5 +562,11 @@ async function route() {
   $('activity').hidden = false;
   renderActivity(activity, n);
 }
+// A paper retaken in another tab must not keep an obsolete notebook session.
+window.addEventListener('storage', event => {
+  const changed = tracks.exams.filter(p => event.key === null || p.storageKey === event.key);
+  for (const paper of changed) attempts.delete(paper.id);
+  if (changed.length && location.hash.startsWith('#/so-loi')) route();
+});
 window.addEventListener('hashchange', route);
 route();

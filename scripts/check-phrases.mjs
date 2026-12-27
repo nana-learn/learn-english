@@ -3,9 +3,9 @@ import { runInContext } from 'node:vm';
 
 export function checkPhrases(context) {
   const { phraseBank, phrases, phraseTargets, activities, emptyAttempt, phrasePriorities,
-    planPhrases, newPhraseSession, checkPhrase, phraseResults, nextPhraseReview, restorePhraseBook } =
+    planPhrases, newPhraseSession, checkPhrase, phraseResults, scheduleReview, restorePhraseBook } =
     runInContext(`({ phraseBank, phrases, phraseTargets, activities, emptyAttempt, phrasePriorities,
-      planPhrases, newPhraseSession, checkPhrase, phraseResults, nextPhraseReview, restorePhraseBook })`, context);
+      planPhrases, newPhraseSession, checkPhrase, phraseResults, scheduleReview, restorePhraseBook })`, context);
 
   assert.equal(phraseBank.length, 12);
   assert.equal(phrases.size, 48);
@@ -103,16 +103,16 @@ export function checkPhrases(context) {
   assert.equal(new Set(plan.next).size, 5);
   assert(ids.every(id => plan.next.slice(0,2).includes(id)));
   assert(priority.has(plan.next[2]));
-  const record = nextPhraseReview(undefined, true, now);
-  assert.equal(nextPhraseReview(record, true, now+1), record);
-  assert.equal(nextPhraseReview(record, true, now+day).due, now+4*day);
-  const lapse = nextPhraseReview(record, false, now);
+  const record = scheduleReview(undefined, true, now);
+  assert.equal(scheduleReview(record, true, now+1), record);
+  assert.equal(scheduleReview(record, true, now+day).due, now+4*day);
+  const lapse = scheduleReview(record, false, now);
   assert.equal(lapse.level, 0);
-  assert.equal(nextPhraseReview(lapse, true, now+1), lapse);
-  assert.equal(nextPhraseReview(lapse, true, lapse.due).level, 1);
+  assert.equal(scheduleReview(lapse, true, now+1), lapse);
+  assert.equal(scheduleReview(lapse, true, lapse.due).level, 1);
   let current = record;
   for (const delay of [3, 7, 14, 14]) {
-    const next = nextPhraseReview(current, true, current.due);
+    const next = scheduleReview(current, true, current.due);
     assert.equal(next.due - current.due, delay * day);
     current = next;
   }
