@@ -1,0 +1,144 @@
+// Executed only by scripts/check-browser.mjs. Use the site as a student would;
+// do not reach into answer keys, mutate saved attempts or stub paper downloads.
+const frame = document.createElement('iframe');
+frame.width = 350;
+frame.height = 820;
+let step = 'startup';
+const errors = [];
+const doc = () => frame.contentDocument;
+const find = selector => doc().querySelector(selector);
+const count = selector => doc().querySelectorAll(selector).length;
+function check(condition,message) {
+  if (!condition) throw new Error(`${step}: ${message}`);
+}
+function click(selector) {
+  const button = find(selector);
+  check(button && !button.disabled && button.getClientRects().length, `Cannot click ${selector}`);
+  button.click();
+}
+function type(selector,value) {
+  const field = find(selector);
+  check(field,`Missing ${selector}`);
+  field.value = value;
+  field.dispatchEvent(new Event('input',{bubbles:true}));
+}
+async function waitFor(test,description) {
+  const limit = performance.now()+5000;
+  while (!test()) {
+    check(!errors.length,errors.join('; '));
+    check(performance.now()<limit,`Timeout: ${description}`);
+    await new Promise(resolve=>setTimeout(resolve,20));
+  }
+}
+function layout() {
+  check(!errors.length,errors.join('; '));
+  check(doc().documentElement.scrollWidth <= frame.contentWindow.innerWidth,'Horizontal overflow');
+}
+async function load(reload = false) {
+  const loaded = new Promise(resolve => frame.addEventListener('load',resolve,{once:true}));
+  if (reload) frame.contentWindow.location.reload();
+  else {
+    frame.src = '/learn-english/#/course';
+    document.body.append(frame);
+  }
+  await loaded;
+  const page = frame.contentWindow;
+  page.confirm = () => true;
+  page.addEventListener('error',event => errors.push(event.message));
+  page.addEventListener('unhandledrejection',event => errors.push(String(event.reason)));
+}
+async function go(path) {
+  step = path;
+  const page = frame.contentWindow;
+  const changed = new Promise(resolve => page.addEventListener('hashchange',resolve,{once:true}));
+  page.location.hash = '#/'+path;
+  await changed;
+  layout();
+}
+function noFeedback() {
+  check(!find('#lesson .feedback,#trainer .feedback,#trainer .mock-result'),'Answers leaked before submission');
+}
+async function studentFlows() {
+  await load();
+  check(count('#listing .card') === 16,'Course did not initialise');
+  await go('today');
+  click('[data-budget="10"]');
+  const first = find('.today-next').hash;
+  await load(true);
+  check(find('.today-next').hash === first,'Lost the daily plan');
+  await go('drills');
+  check(count('.skill-tile') === 11,'Missing Hanoi skill');
+  for (const id of ['language','ordering','reading','pronunciation','cloze','cohesion','sentences','signs']) {
+    await go(id);
+    check(count('#listing .card') === 12,'Missing Unit sets');
+  }
+  await go('cap-3');
+  click('#q0 [data-cue]'); click('#q0 [data-try=B]');
+  check(find('#q0 u') && !find('#q0 :checked'),'Preview must not answer');
+  await go('ghep-1');
+  click('fieldset:not([hidden]) input[value=B]'); click('[data-action=next]');
+  click('fieldset:not([hidden]) input[value=A]'); click('.gap-slot[data-slot="0"]');
+  click('fieldset:not([hidden]) input[value=A]');
+  check(find('#q1 input:checked').value === 'B','Matching swap failed');
+  await go('doc-1');
+  click('[data-line="2"]'); click('[data-line="3"]');
+  check(count('.read-line.chosen') === 2 && !find('#lesson :checked'),'Evidence changed an answer');
+  await go('am-1');
+  click('#q0 [data-pick="0"]');
+  check(!find('#lesson :checked') && !find('.phone-answer'),'Prediction was graded');
+  await go('cau-1');
+  click('#q0 .compare-bar button:first-of-type'); click('#q0 .compare-bar button:nth-of-type(2)');
+  check(find('#q0 mark').textContent === 'not' && !find('#q0 :checked'),'Word comparison failed');
+  await go('dien-1');
+  type('#guess-word','<guess> & note');
+  check(find('.cloze-context b').textContent === '<guess> & note','Prediction not treated as text');
+  click('#grade'); noFeedback();
+  check(doc().activeElement.name === '0','Missing question was not focused');
+  await go('bien-4');
+  check(find('.sign-graphic svg title').textContent.includes('camera'),'Missing image text');
+  click('#q0 .sign-option button');
+  check(!find('#q0 :checked'),'Elimination became an answer');
+  await go('xep-1');
+  click('#q0 input[value=B]'); click('[data-card=b]'); click('[data-card=c]');
+  await load(true);
+  check(count('[data-card][aria-pressed=true]') === 2,'Card draft was lost');
+  click('[data-card=a]'); click('#grade');
+  check(find('#result').textContent.includes('2/2') && !find('#lesson input:enabled'),'Ordering grade or lock failed');
+  layout();
+  await go('in-de/hn26-03/phieu');
+  check(count('.bubble-row') === 40,'Missing sheet positions');
+  check(!doc().querySelector('script[src*="papers/"]'),'A catalog downloaded paper content');
+  await go('cham-phieu/103');
+  type('#column-0','XXXXXXXXXX');
+  check(find('#grade-sheet').disabled,'Partial sheet can be graded');
+  for (let i=1;i<4;i++) type('#column-'+i,'ABCDABCDAB');
+  click('#grade-sheet');
+  await waitFor(()=>find('#sheet-question .feedback'),'load paper after grading');
+  check(count('.sheet-results button') === 40 && find('#sheet-question .feedback').textContent.includes('Tô nhiều ô'),'Multiple marks were not identified');
+  await go('so-loi'); click('#mistake-start');
+  await waitFor(()=>find('#mistake-step'),'start notebook');
+  noFeedback(); click('#trainer input[value=A]'); click('#mistake-step');
+  await waitFor(()=>find('#trainer .feedback'),'notebook feedback');
+  check(!find('#trainer input:enabled'),'Notebook answer not locked');
+  frame.width = 1150;
+  await go('thi-thu');
+  check(find('#mock-select').options.length === 10,'Wrong mock catalog');
+  click('#mock-start');
+  await waitFor(()=>find('#mock-clock'),'mock startup');
+  click('#trainer input[value=A]'); click('[data-flag]');
+  await load(true);
+  await waitFor(()=>find('#mock-clock'),'mock resume');
+  check(find('#trainer input:checked').value === 'A' && count('.flagged') === 1,'Lost mock state');
+  await go('so-loi');
+  check(find('#mock-clock') && !find('#mistake-step'),'Notebook interrupted the mock');
+  click('#answer-sheet [data-jump="14"]');
+  check(!find('#trainer .language-try,#trainer .hint,#trainer .feedback'),'Hints during a mock');
+  const clock = frame.contentWindow.Date.now;
+  frame.contentWindow.Date.now = () => clock()+3601000;
+  click('#trainer input[value=B]');
+  await waitFor(()=>find('.mock-result'),'automatic submission');
+  check(find('.mock-result').textContent.includes('39 trống'),'Late answer counted');
+  check(count('.pace-row') === 11,'Timing review missing');
+  layout();
+}
+studentFlows().then(()=>'ok',error=>`${step}: ${error.stack || error}`).then(body=>fetch('/result',{method:'POST',body}));

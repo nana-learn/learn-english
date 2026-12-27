@@ -28,6 +28,9 @@ jobs:
           version="${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           node scripts/build-pages.mjs "$RUNNER_TEMP/site" "$version"
           node scripts/check-site.mjs "$RUNNER_TEMP/site" "$version"
+      - name: Test student workflows in headless Chrome
+        timeout-minutes: 2
+        run: node scripts/check-browser.mjs "$RUNNER_TEMP/site" "${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
       - uses: actions/upload-pages-artifact@v4
         with:
           name: ${{ env.ARTIFACT }}
