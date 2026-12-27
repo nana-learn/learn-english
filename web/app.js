@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
-const names = { course: 'Bài học', grammar: 'Ngữ pháp', words: 'Từ vựng', drills: 'Luyện dạng', cohesion: 'Ghép đoạn', sentences: 'Luyện câu', reading: 'Luyện đọc', exams: 'Thi vào 10' };
-const guidedTracks = ['cohesion','sentences','reading'];
+const names = { course: 'Bài học', grammar: 'Ngữ pháp', words: 'Từ vựng', drills: 'Luyện dạng', cohesion: 'Ghép đoạn', sentences: 'Luyện câu', reading: 'Luyện đọc', pronunciation: 'Ngữ âm', exams: 'Thi vào 10' };
+const guidedTracks = ['cohesion','sentences','reading','pronunciation'];
 const headings = {
   course: ['Global Success · Lớp 9', 'Học tiếng Anh lớp 9', '12 Unit và 4 bài ôn tập. Nghe, đọc, luyện nói rồi kiểm tra kiến thức.'],
   grammar: ['Ngữ pháp · Lớp 9', 'Hiểu cách dùng', `${grammar.length} chuyên đề với ví dụ, lỗi dễ mắc và câu hỏi vận dụng.`],
@@ -9,6 +9,7 @@ const headings = {
   cohesion: ['Luyện dạng · Đọc hiểu', 'Ghép đoạn văn', 'Đọc cả đoạn, chọn một ô trống rồi thử ghép A–D. Bật manh mối để tìm từ khóa trước và sau ô đó.'],
   sentences: ['Luyện dạng · Hà Nội', 'Câu tương đương và dựng câu', 'Mỗi bài có 2 câu tương đương và 2 câu dựng từ gợi ý. Bấm hai chữ cái ở hàng So sánh để tìm chỗ khác nhau. Chọn đáp án ở dòng có nút tròn.'],
   reading: ['Luyện dạng · Hà Nội', 'Đọc tìm dẫn chứng', 'Đọc lướt cả bài, rồi thử che A–D. Chọn một hoặc hai dòng làm căn cứ cho từng câu hỏi. Nộp bài để đối chiếu với gợi ý và xem vì sao đáp án đúng.'],
+  pronunciation: ['Luyện dạng · Hà Nội', 'Phát âm và trọng âm', 'Đọc thử từng từ, đánh dấu âm hoặc âm tiết nhấn rồi chọn từ khác nhóm. Có thể nghe giọng máy để đối chiếu. Chỉ đáp án A–D tính điểm.'],
   exams: ['Tiếng Anh · Hà Nội', 'Ôn thi vào lớp 10', `${tracks.exams.length} đề luyện tập, gồm ${series2026.length} đề mới cho năm học 2026–2027. Nộp bài để xem lời giải và phân tích từng lựa chọn.`],
 };
 const attempts = new Map();
@@ -32,7 +33,7 @@ function done(activity, data) {
 }
 function startedActivity(activity) {
   const data = attempt(activity);
-  return !data.graded && (done(activity, data) > 0 || hasReadingMarks(data));
+  return !data.graded && (done(activity, data) > 0 || hasReadingMarks(data) || hasPronunciationNotes(data));
 }
 function num(i) { return String(i).padStart(2, '0'); }
 function escapeText(s) {
@@ -47,6 +48,7 @@ function badge(activity) {
   if (data.graded) return `<span class="pill finished">✓ ${score(activity, data.answers).correct}/${activity.count} đúng</span>`;
   const amount = done(activity, data);
   if (amount) return `<span class="pill">${amount}/${activity.questions.length} đã làm</span>`;
+  if (hasPronunciationNotes(data)) return '<span class="pill">Đã đánh dấu âm</span>';
   return hasReadingMarks(data) ? '<span class="pill">Đã đánh dấu dẫn chứng</span>' : '';
 }
 function card(activity) {
@@ -88,6 +90,8 @@ function catalog(track, selectedUnit) {
     sentenceCatalog(list);
   } else if (track === 'reading') {
     readingCatalog(list);
+  } else if (track === 'pronunciation') {
+    pronunciationCatalog(list);
   } else {
     const recent = list.filter(a => a.paper);
     const original = list.filter(a => !a.paper);
@@ -96,7 +100,8 @@ function catalog(track, selectedUnit) {
       <select id="collection" aria-label="Bộ đề"><option value="all">Tất cả đề</option>
       <option value="school">Đề trường và đề mẫu 2026–2027</option><option value="practice">Practice Tests · 60 phút</option>
       <option value="mixed">Practice Tests · 90 phút</option><option value="original">Đề trước đây và đề tự luyện</option></select></div>
-      <div class="practice-links"><a class="mock-link" href="#/reading">Đọc tìm dẫn chứng →</a>
+      <div class="practice-links"><a class="mock-link" href="#/pronunciation">Phát âm và trọng âm →</a>
+        <a class="mock-link" href="#/reading">Đọc tìm dẫn chứng →</a>
         <a class="mock-link" href="#/cohesion">Luyện ghép đoạn văn →</a>
         <a class="mock-link" href="#/sentences">Luyện câu tương đương và dựng câu →</a></div>
       <div id="exam-list"></div>
@@ -171,6 +176,7 @@ function drillCatalog() {
   const basis = report.paperCount ? `Dựa trên ${report.paperCount} đề đã nộp đúng bố cục Hà Nội. Chỉ tính câu chấm được; bỏ trống khi thi thử tính là sai. Nếu cùng đề, ưu tiên kết quả thi thử.` :
     'Chưa có kết quả đề phù hợp. Em có thể bắt đầu bằng cụm từ trong ngữ cảnh hoặc làm một đề để tìm dạng cần ôn.';
   $('listing').innerHTML = `<div class="guided-links">
+    <a class="result-row" href="#/pronunciation"><b>Phát âm và trọng âm →</b><span>Đánh dấu âm, nghe từng từ và thử lại từ dễ nhầm.</span></a>
     <a class="result-row" href="#/reading"><b>Đọc tìm dẫn chứng →</b><span>Đánh dấu dòng làm căn cứ rồi đối chiếu với lời giải.</span></a>
     <a class="result-row" href="#/cohesion"><b>Ghép đoạn văn →</b><span>Thử ghép trực tiếp và tìm manh mối ở cả hai phía.</span></a>
     <a class="result-row" href="#/sentences"><b>Câu tương đương và dựng câu →</b><span>So sánh từng từ trong hai phương án và xem vì sao một câu sai.</span></a></div>
@@ -200,11 +206,24 @@ function speechButton(text, label) {
   return `<button class="audio" type="button" data-say="${encodeURIComponent(text)}">▷ ${label}</button>`;
 }
 document.addEventListener('click', event => {
+  const pick = event.target.closest('.phone-choice [data-pick]');
+  if (pick) {
+    togglePrediction(pick, state);
+    save();
+    return;
+  }
   const compare = event.target.closest('.compare-bar button');
   if (compare) return toggleComparison(compare);
   const button = event.target.closest('[data-say]');
   if (!button) return;
-  const warning = () => { $('audio-status').textContent = 'Không phát được âm thanh. Hãy bật giọng đọc tiếng Anh trong thiết bị hoặc xem văn bản.'; };
+  const warning = () => {
+    const row = button.closest('.phone-choice,.phone-retry,.phone-guide');
+    if (!row) {
+      $('audio-status').textContent = 'Không phát được âm thanh. Hãy bật giọng đọc tiếng Anh trong thiết bị hoặc xem văn bản.';
+    } else if (!row.querySelector('.voice-note')) {
+      row.insertAdjacentHTML('beforeend', '<p class="note voice-note" role="status">Máy chưa phát được tiếng Anh. Em vẫn có thể làm bài và xem lời giải bằng chữ.</p>');
+    }
+  };
   if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return warning();
   $('audio-status').textContent = '';
   speechSynthesis.cancel();
@@ -254,6 +273,7 @@ function study() {
   $('related').innerHTML = '';
   $('study').innerHTML = '';
   if (!lesson) return;
+  if (item.id === 'grammar-17') $('related').innerHTML = '<a href="#/pronunciation">Luyện phát âm và trọng âm →</a>';
   if (item.id === 'grammar-28') $('related').innerHTML = '<a href="#/reading">Đọc tìm dẫn chứng →</a>';
   if (item.id === 'grammar-29' || item.id === 'grammar-30') {
     $('related').innerHTML = '<a href="#/sentences">Luyện câu tương đương và dựng câu →</a>';
@@ -293,19 +313,22 @@ function feedback(q, selected) {
       ${line('Dịch', d.translation)}${line('Dẫn chứng', d.evidence)}${other}
       ${line('Dễ nhầm', d.trap)}${line('Ghi nhớ', d.remember)}</details>` : ''}</div>`;
 }
-function renderQuestion(q, index, data, {vocabulary = false, sentence = false, reader = false} = {}) {
+function renderQuestion(q, index, data, {vocabulary = false, sentence = false, reader = false, pronunciation = false} = {}) {
   const selected = data.answers[index];
   const manual = !scored(q);
+  // Only the guided sets offer listening before submission. Never cue a live mock.
+  const listen = !!q.models || (pronunciation && data.graded && !manual);
   const note = !q.choices ? 'Tự đối chiếu' : manual ? 'Câu thảo luận · Không tính điểm' : '';
   const pair = sentence ? reviewPair(q, selected, data.graded) : [];
   const choices = sentence ? compareChoices(q.choices, pair) : q.choices?.map(mark);
   const inputs = choices ? choices.map((choice, i) => {
     const letter = choiceLetters(q)[i];
     const color = !data.graded || manual ? '' : q.key === letter ? 'right' : letter === selected ? 'wrong' : '';
-    return `<label class="${color}${pair.includes(letter) ? ' comparing' : ''}"><input type="radio" name="${index}" value="${letter}" ${selected === letter ? 'checked' : ''} ${data.graded ? 'disabled' : ''}>
+    const label = `<label class="${color}${pair.includes(letter) ? ' comparing' : ''}"><input type="radio" name="${index}" value="${letter}" ${selected === letter ? 'checked' : ''} ${data.graded ? 'disabled' : ''}>
       <strong>${letter}</strong><span lang="${vocabulary ? 'vi' : 'en'}">${choice}</span></label>`;
+    return listen ? pronunciationChoice(label, q, index, i, data) : label;
   }).join('') : `<textarea name="${index}" maxlength="1200" aria-label="Bài viết câu ${index+1}" rows="3" placeholder="Viết câu trả lời bằng tiếng Anh…">${escapeText(selected || '')}</textarea>`;
-  return `<fieldset id="q${index}" ${data.graded && !sentence && !reader ? 'disabled' : ''}>
+  return `<fieldset id="q${index}" ${data.graded && !sentence && !reader && !listen ? 'disabled' : ''}>
     <legend><b>Câu ${index+1}${note ? ' · '+note : ''}</b><span lang="en">${mark(q.prompt)}</span></legend>
     ${sentence ? comparisonBar(pair) : ''}
     ${vocabulary ? speechButton(q.prompt.split(' /')[0].split(' (')[0], 'Nghe từ') : ''}
@@ -337,7 +360,7 @@ function renderPart() {
   const multi = item.groups.length > 1;
   const matching = group.type === 'fill';
   const reading = item.reader === group;
-  const options = {vocabulary:item.track === 'words', sentence:isSentenceGroup(group)};
+  const options = {vocabulary:item.track === 'words', sentence:isSentenceGroup(group), pronunciation:isPronunciationGroup(group)};
   const solution = !matching && state.graded && item.track === 'drills' ? completedDrillText(group) : '';
   const related = group.tip && activities.get(group.tip[1]);
   const help = !related ? '' : state.graded
@@ -347,6 +370,8 @@ function renderPart() {
     <h2 tabindex="-1">${group.title}</h2><p class="instruction">${group.instruction}</p>
     ${state.graded && group.unit ? `<p class="unit">Ôn lại: ${group.unit}</p>` : ''}
     ${help}
+    ${item.track === 'pronunciation' ? `${pronunciationGuide(group)}<p class="note">${state.graded ? 'Dấu ˈ đứng trước âm tiết nhấn chính, ˌ chỉ nhấn phụ. Giọng máy có thể khác mẫu Anh–Anh.' :
+      `Với mỗi từ, em có thể bấm ${group.type === 'sound' ? 'kí hiệu âm' : 'âm tiết nhấn chính'} để ghi dự đoán. Bấm lại để bỏ. Chọn nút tròn A–D để trả lời.`}</p>` : ''}
     ${!matching && !reading && group.passage ? `<div class="passage" lang="en">${mark(group.passage)}</div>` : ''}
     ${solution ? `<details class="solution"><summary>Đọc lại đoạn đã điền đúng</summary><div lang="en" class="passage">${mark(solution)}</div></details>` : ''}
     ${reading ? '<div id="reader"></div>' : matching ? '<div id="gap-board"></div>' :
@@ -373,6 +398,9 @@ function renderPart() {
       const when = plan.dueAt ? `<p>${plan.due ? 'Đã đến lượt ôn.' : `Thử ngữ cảnh khác từ ${reviewTime(plan.dueAt)} hoặc luyện ngay.`}</p>` : '';
       $('result').insertAdjacentHTML('beforeend', when + drillLink(group.type));
     }
+    if (options.pronunciation) {
+      $('result').insertAdjacentHTML('beforeend', `<a class="drill-link" href="#/pronunciation">${item.track === 'pronunciation' ? 'Xem kết quả và ôn từ dễ nhầm' : 'Luyện phát âm và trọng âm'} →</a>`);
+    }
     if (group.type === 'reading') {
       $('result').insertAdjacentHTML('beforeend', `<a class="drill-link" href="#/reading">${item.track === 'reading' ? 'Xem kết quả theo kĩ năng đọc' : 'Luyện đọc tìm dẫn chứng'} →</a>`);
     }
@@ -390,7 +418,7 @@ function renderActivity(activity, reviewNumber) {
   item = activity;
   state = attempt(item);
   const target = Number(reviewNumber) - 1;
-  const review = ['sentences','reading'].includes(item.track) && state.graded && !!item.questions[target];
+  const review = ['sentences','reading','pronunciation'].includes(item.track) && state.graded && !!item.questions[target];
   if (review) {
     state.part = item.groups.findLastIndex(g => g.start <= target);
     if (item.reader) state.reader.cursor = target - item.reader.start;
@@ -407,7 +435,8 @@ function renderActivity(activity, reviewNumber) {
   $('sections').hidden = item.groups.length === 1;
   $('sections').innerHTML = item.groups.map((s,i) => `<button data-part="${i}">${i+1}. ${s.title} <span></span></button>`).join('');
   study();
-  if (guidedTracks.includes(item.track)) $('related').innerHTML = `<a href="#/unit-${item.id.split('-')[1]}">Bài học cùng chủ đề →</a><a href="#/drills">Luyện dạng khác →</a>`;
+  if (item.track === 'pronunciation') $('related').innerHTML = '<a href="#/grammar-17">Quy tắc ngữ âm →</a><a href="#/drills">Luyện dạng khác →</a>';
+  else if (guidedTracks.includes(item.track)) $('related').innerHTML = `<a href="#/unit-${item.id.split('-')[1]}">Bài học cùng chủ đề →</a><a href="#/drills">Luyện dạng khác →</a>`;
   if (item.paper) $('related').innerHTML = '<small>Nguồn tài liệu</small><p>Academic English — Thầy Hà</p>';
   renderPart();
   if (review) {

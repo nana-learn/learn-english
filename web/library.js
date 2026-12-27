@@ -44,7 +44,7 @@ const studyTips = {
 };
 const letters = 'ABCD';
 const activities = new Map();
-const tracks = { course: [], grammar: [], words: [], drills: [], cohesion: [], sentences: [], reading: [], exams: [] };
+const tracks = { course: [], grammar: [], words: [], drills: [], cohesion: [], sentences: [], reading: [], pronunciation: [], exams: [] };
 
 function addActivity(track, id, title, label, parts, lesson = null, paper = null) {
   let start = 0;
@@ -54,7 +54,7 @@ function addActivity(track, id, title, label, parts, lesson = null, paper = null
     const questions = part.keys
       ? Array.from(part.keys, key => ({ key: key === 'W' ? null : key }))
       : part.questions.map(([prompt, options, key, why, detail], index) => ({
-          prompt, key, why, detail, evidence: part.evidence?.[index],
+          prompt, key, why, detail, evidence: part.evidence?.[index], models: part.models?.[index],
           choices: typeof options === 'string' ? options.split('|') : options || part.choices,
         }));
     const group = { type: part.type, title: part.title || heading, instruction: part.instruction || instruction,
@@ -97,6 +97,7 @@ function score(item, answers) {
 function emptyAttempt(item) {
   const data = { part: 0, answers: item.questions.map(() => null), graded: false };
   if (item.reader) data.reader = readerProgress(item.reader);
+  if (item.track === 'pronunciation') data.notes = pronunciationNotes(item);
   return data;
 }
 function restoreAttempt(item, data) {
@@ -107,6 +108,7 @@ function restoreAttempt(item, data) {
   const graded = data.graded === true && missingIndex(item, data.answers) < 0;
   const saved = { part: data.part, answers: data.answers, graded };
   if (item.reader) saved.reader = readerProgress(item.reader, data.reader);
+  if (item.track === 'pronunciation') saved.notes = pronunciationNotes(item, data.notes);
   if (item.track === 'drills' && graded && Number.isSafeInteger(data.submittedAt) && data.submittedAt > 0) {
     saved.submittedAt = data.submittedAt;
   }

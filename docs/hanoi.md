@@ -24,6 +24,20 @@ Sau khi chữa lỗi trong một đề, vào [Luyện dạng](https://nana-learn
 
 **Căn cứ biên soạn:** [Phân tích đề Hà Nội 2026 trên VTV](https://vtv.vn/de-thi-va-dap-an-mon-tieng-anh-vao-lop-10-ha-noi-nam-2026-100260530162032529.htm) nhấn mạnh cụm từ cố định, cụm động từ và việc thay đổi cách hỏi sắp xếp câu. [Pan & Rickard (2018), tổng quan về vận dụng sau luyện tập](https://doi.org/10.1037/bul0000151) cho thấy lợi ích phụ thuộc cách đặt câu hỏi và bối cảnh. Các cặp A/B dùng tình huống khác nhau thay vì chỉ đảo đáp án. Mốc 24 giờ, công thức xếp bài và câu hỏi là lựa chọn của website, không phải quy định thi hay kết luận về khoảng ôn tối ưu.
 
+## Phát âm và trọng âm
+
+Trong [mã 011 năm 2025](https://www.izone.edu.vn/blog/de-thi-mon-anh-tuyen-sinh-vao-10-ha-noi-2025/), phát âm ở câu 1–2, trọng âm ở câu 11–12. [Mã 019 năm 2026](https://img.loigiaihay.com/picture/share_img/2026/0601/de-thi-vao-10-mon-anh-ha-noi-2026-co-dap-an-va-loi-giai-chi-tiet-1780308804.pdf) đặt trọng âm ở câu 1–2, phát âm ở câu 27–28. Ngoài đuôi từ, hai mã này còn hỏi cách đọc chữ *a* và chữ *h*. Đây là đối chiếu đề đã có, không phải dự báo. Câu 2 mã 019 vẫn là câu thảo luận do lỗi bản chép.
+
+Vào [Phát âm và trọng âm](https://nana-learn.github.io/learn-english/#/pronunciation) để luyện 12 bài tự soạn. Mỗi bài có hai câu phát âm và hai câu trọng âm, mỗi câu gồm bốn từ. Em có thể ghi dự đoán cho từng từ trước khi chọn đáp án.
+
+1. **Đọc thành tiếng trước.** Ở [bài 1](https://nana-learn.github.io/learn-english/#/am-1), *kick* có âm cuối /k/ nên *kicked* chỉ thêm /t/. Ngược lại, *wait* đã kết thúc bằng /t/ nên *waited* thêm cả âm tiết /ɪd/. Ở [bài 6](https://nana-learn.github.io/learn-english/#/am-6), *potatoes* viết thêm hai chữ nhưng chỉ thêm âm /z/. Bấm kí hiệu âm để ghi dự đoán, bấm lại để bỏ. Nếu chưa quen kí hiệu, mở **Nghe từ mẫu cho từng kí hiệu** để so sánh với một từ khác, ví dụ /ɪ/ trong *ship* và /iː/ trong *sheep*.
+2. **Đếm nhịp từ trái sang.** Với [engineer](https://dictionary.cambridge.org/dictionary/english/engineer) /ˌen.dʒɪˈnɪə/, dấu ˌ chỉ nhấn phụ ở âm một. Dấu ˈ đứng trước âm nhấn chính, nên bấm phần *neer* ở vị trí thứ ba. Các nút chia chữ chỉ để dễ đếm nhịp, không phải quy tắc tách từ khi viết.
+3. **Chọn từ khác nhóm bằng nút tròn A–D.** Chỉ lựa chọn này tính điểm. Sau khi nộp, so sánh dự đoán với mẫu Anh–Anh và đọc giải thích. Trong **Thử từng từ**, trang đưa lại từng từ dự đoán sai, cùng cặp từ chọn nhầm và đáp án đúng của câu sai. Lượt tự kiểm tra này không ghi đè điểm cũ. Bảng chỉ tổng hợp 12 bài ngữ âm đã nộp.
+
+Nút **Nghe** dùng giọng tổng hợp của thiết bị, có thể khác mẫu hoặc không hoạt động nếu thiếu giọng tiếng Anh. Việc chấm không phụ thuộc vào âm thanh. Trong kho đề và bài luyện dạng, chỉ nghe sau khi nộp câu tính điểm; khi sửa lỗi, chỉ nghe sau khi kiểm tra. Không có trợ giúp âm thanh khi đang thi thử.
+
+**Tham khảo:** [British Council: Word stress](https://www.teachingenglish.org.uk/professional-development/teachers/knowing-subject/word-stress) về ghi dấu và phân nhóm theo trọng âm · [British Council: Bảng âm](https://www.teachingenglish.org.uk/teaching-resources/teaching-secondary/teaching-tools/phonemic-chart-english-teachers) · [Cambridge Dictionary: Kí hiệu phiên âm](https://dictionary.cambridge.org/help/phonetics.html) · [British Council: Đuôi -ed](https://learnenglishteens.britishcouncil.org/grammar/a1-a2-grammar/past-simple-regular-verbs) · [Cambridge: Danh từ số nhiều](https://dictionary.cambridge.org/us/grammar/british-grammar/nouns-forming-the-plural).
+
 ## Đọc tìm dẫn chứng
 
 Mã 011 năm 2025 hỏi 6 câu về ngôn ngữ (31–36); mã 019 năm 2026 hỏi 6 câu về nghề nghiệp (9–14). Ví dụ, ở câu 10 mã 019, để biết *It* chỉ gì, đọc cả câu ngay trước đó và thử thay *It* bằng *technology*. Câu 9 lại yêu cầu **OPPOSITE**, còn câu 11 yêu cầu **CLOSEST**. Vị trí và nội dung có thể thay đổi giữa các mã đề; đây không phải dự báo năm tới.
