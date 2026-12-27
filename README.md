@@ -8,6 +8,7 @@ Website tĩnh hỗ trợ học sinh lớp 9 học theo chủ đề *Global Succe
 - **Ôn cụm từ vào 10** (`#/phrases`): 48 cụm theo 12 Unit, mỗi cụm có một câu gõ từ trí nhớ và một câu trắc nghiệm trong ngữ cảnh khác. Có thể ôn theo Unit hoặc từ câu đã làm sai.
 - **[Luyện dạng](https://nana-learn.github.io/learn-english/#/drills):** 22 bài ngắn, 80 câu mới cho 11 dạng trong đề Hà Nội. Mỗi dạng có bài A và B với ngữ liệu khác nhau. Bài đọc chỉ ra bằng chứng, bài điền từ cho xem lại đoạn hoàn chỉnh sau khi nộp.
 - **[Ghép đoạn văn](https://nana-learn.github.io/learn-english/#/cohesion):** 12 đoạn tự soạn (48 câu), có thể bật manh mối hai phía và so sánh bài làm với đoạn đã chữa. Xem [cách luyện](docs/hanoi.md#ghép-đoạn-văn).
+- **[Luyện câu](https://nana-learn.github.io/learn-english/#/sentences):** 12 bài tự soạn (24 câu tương đương và 24 câu dựng từ gợi ý). So sánh từng từ giữa hai phương án mà không đổi đáp án. Sau khi nộp, xem giải thích cho từng lựa chọn và [xem lại theo nhóm lỗi](docs/hanoi.md#câu-tương-đương-và-dựng-câu).
 - **Thi vào 10:** 50 đề, 1.990 câu. Gồm 10 đề Hà Nội (390 câu), 2 đề tự soạn (80 câu) và 38 đề luyện 2026–2027 (1.520 câu). Tìm theo trường, mã đề hoặc lọc theo bộ. Sau khi nộp đề mới, mở **Phân tích chi tiết** để xem từng lựa chọn, lỗi dễ mắc và kiến thức cần nhớ.
 
 - **[Thi thử Hà Nội](https://nana-learn.github.io/learn-english/#/thi-thu):** chọn trong 10 đề đủ 40 câu A–D, 11 dạng bài, không có câu tranh luận. Đề tự luyện 02 dùng thứ tự dạng bài của mã 019 năm 2026 nhưng có nội dung mới.
@@ -20,7 +21,7 @@ Mở `web/index.html` hoặc chạy từ gốc dự án:
 python3 -m http.server 8000 --bind 127.0.0.1 --directory web
 ```
 
-Truy cập [localhost:8000](http://localhost:8000/). Có thể mở thẳng `#/unit-1`, `#/review-1`, `#/grammar-7`, `#/words/3`, `#/vocab-3`, `#/drills`, `#/drill-reading-a`, `#/cohesion`, `#/ghep-1`, `#/exams`, `#/2026-019` hoặc `#/practice`. Âm thanh dùng giọng tiếng Anh tổng hợp của trình duyệt, không phải bản ghi của nhà xuất bản. Nếu máy không có giọng đọc, mở văn bản trong bài.
+Truy cập [localhost:8000](http://localhost:8000/). Có thể mở thẳng `#/unit-1`, `#/review-1`, `#/grammar-7`, `#/words/3`, `#/vocab-3`, `#/drills`, `#/drill-reading-a`, `#/cohesion`, `#/ghep-1`, `#/sentences`, `#/cau-1`, `#/exams`, `#/2026-019` hoặc `#/practice`. Âm thanh dùng giọng tiếng Anh tổng hợp của trình duyệt, không phải bản ghi của nhà xuất bản. Nếu máy không có giọng đọc, mở văn bản trong bài.
 
 ## Ôn cụm từ
 
@@ -49,9 +50,10 @@ Nguồn đề tham khảo: Loigiaihay.com và *Bộ đề luyện thi vào lớp
 - `web/course.js`, `grammar.js`, `words.js`: nội dung học và ôn. `web/exams.js`: bộ đề đã biên tập. `web/paper.js` và `web/hanoi-paper.js`: hai đề tự luyện. `web/training.js` và `web/trainer.js`: quy tắc thi thử, đồng hồ, phiếu trả lời và sửa lỗi. `web/library.js`: danh mục, sinh lựa chọn từ vựng và quy tắc tính điểm. `web/app.js`: giao diện, điều hướng và lưu tiến độ.
 - `web/drills.js`: hai bộ bài tự soạn cho từng dạng. `web/skills.js`: tạo bài theo mã dạng, tổng hợp kết quả đã nộp và xếp thứ tự ôn tập. Giữ nguyên thứ tự A/B khi biên tập để không đổi khóa tiến độ.
 - `web/cohesion.js`: ngữ liệu, đáp án và manh mối trước/sau từng ô. `web/gaps.js`: bảng ghép dùng chung cho 12 bài mới, 2 bài luyện dạng và 43 đề không bấm giờ. Thi thử vẫn dùng phiếu trả lời độc lập, không gợi ý hay tự đổi chỗ.
+- `web/sentence-bank.js`: 48 câu với giải thích riêng cho 192 phương án. `web/sentences.js`: phân nhóm lỗi, đối chiếu từ và dấu câu. Dùng được cả trên 191 câu trong 46 đề và 8 câu trong 4 bài luyện dạng. Khi thi thử, chỉ hiển thị công cụ sau khi nộp.
 - `web/phrase-bank.js`: câu tự soạn và giải thích. `web/phrases.js`: liên kết với câu trong kho đề, so khớp và lịch ôn. `web/phrase-practice.js`: giao diện. Mỗi cụm có mã lấy từ cách viết tiếng Anh; không thay đổi mã nếu cần giữ tiến độ cũ.
 - `web/series.js`: mã đề, thời gian, thứ tự phần và đáp án của `#/hn26-01` đến `#/hn26-38`. Mỗi kí tự ứng với một câu: `A–D`, `T/F`, `W` tự đối chiếu, `?` thảo luận. Nội dung từng đề trong `web/papers/` chỉ được tải khi mở đề, với cùng mã phiên bản như `app.js`. Giữ đúng thứ tự câu và phần khi biên tập.
-- `node scripts/check-site.mjs`: kiểm tra 142 hoạt động và 48 cặp câu ôn cụm từ (tổng 2.622 câu), các vị trí ghép và manh mối, lịch ôn từng cụm, các cặp bài luyện, bằng chứng trong đoạn đọc, thứ tự gợi ý ôn, dữ liệu tải theo đề, lời giải, liên kết ôn tập, chỗ trống, điểm, thời hạn và khôi phục kết quả. Không cần npm hay PDF.
+- `node scripts/check-site.mjs`: kiểm tra 154 hoạt động và 48 cặp câu ôn cụm từ (tổng 2.670 câu), so sánh phương án và phân loại lỗi, các vị trí ghép và manh mối, lịch ôn từng cụm, các cặp bài luyện, bằng chứng trong đoạn đọc, thứ tự gợi ý ôn, dữ liệu tải theo đề, lời giải, liên kết ôn tập, chỗ trống, điểm, thời hạn và khôi phục kết quả. Không cần npm hay PDF.
 - [Mục lục nguồn trên máy](sources/README.md): liên kết tới các bản trích xuất chỉ dùng được trên máy có tài liệu. `python3 scripts/import-hanoi.py` cần 10 PDF gốc và PyMuPDF, chỉ tạo lại thư mục tra cứu `sources/hanoi/`, không ghi đè bản biên tập trong `web/`.
 
 ## GitHub Pages

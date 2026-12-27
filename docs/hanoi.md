@@ -24,6 +24,18 @@ Sau khi chữa lỗi trong một đề, vào [Luyện dạng](https://nana-learn
 
 **Căn cứ biên soạn:** [Phân tích đề Hà Nội 2026 trên VTV](https://vtv.vn/de-thi-va-dap-an-mon-tieng-anh-vao-lop-10-ha-noi-nam-2026-100260530162032529.htm) nhấn mạnh cụm từ cố định, cụm động từ và việc thay đổi cách hỏi sắp xếp câu. [Pan & Rickard (2018), tổng quan về vận dụng sau luyện tập](https://doi.org/10.1037/bul0000151) cho thấy lợi ích phụ thuộc cách đặt câu hỏi và bối cảnh. Các cặp A/B dùng tình huống khác nhau thay vì chỉ đảo đáp án. Mốc 24 giờ, công thức xếp bài và câu hỏi là lựa chọn của website, không phải quy định thi hay kết luận về khoảng ôn tối ưu.
 
+## Câu tương đương và dựng câu
+
+Mã 011 năm 2025 có hai câu tương đương ở vị trí 25–26 và hai câu dựng từ gợi ý ở 27–28. Trong mã 019 năm 2026, hai cặp này ở 3–4 và 23–24. Chẳng hạn, mã 019 yêu cầu nhận ra lời nhắc, giữ đúng chiều so sánh và nối hai ý bằng *whose* hoặc *so*. Đây là đối chiếu hai mã đề, không phải dự báo. [12 bài luyện câu](https://nana-learn.github.io/learn-english/#/sentences) dùng ngữ liệu tự soạn theo chủ đề từng Unit, mỗi bài gồm hai câu mỗi dạng.
+
+1. **Trước khi xem phương án**, tự diễn đạt lại ý hoặc dựng khung chủ ngữ – động từ. Ví dụ, *Don’t forget to call* nhắc người nghe **gọi**, không phải **đừng gọi**. Với *The boy whose parents work here lives nearby*, tạm bỏ *whose parents work here* để kiểm tra *the boy lives*.
+2. **Khi còn phân vân**, bấm hai chữ cái ở hàng **So sánh hai câu**. Màu vàng chỉ những từ hoặc dấu câu khác nhau, không nói câu nào đúng. Bấm lại để bỏ một chữ hoặc chọn chữ thứ ba để thay chữ chọn đầu tiên. Chọn đáp án ở dòng có nút tròn. Thử [bài Unit 1](https://nana-learn.github.io/learn-english/#/cau-1).
+3. **Sau khi nộp**, câu sai được tự động đối chiếu với đáp án đúng. Đọc lí do loại phương án em chọn, rồi mở **Phân tích chi tiết** để xem các phương án còn lại. Trong **Lỗi cần xem lại**, bấm số câu để quay thẳng tới chỗ sai. Báo cáo chia thành 6 nhóm theo phương án đã chọn: nghĩa, thì, hòa hợp chủ ngữ – động từ, dạng từ và cấu trúc, từ nối/đại từ/giới từ và trật tự từ. Chỉ tính kết quả đang lưu của 12 bài đã nộp trong mục này, không cộng điểm thi thử hay bài dở.
+
+Công cụ so sánh cũng có trong hai dạng tương ứng ở **Thi vào 10** và **Luyện dạng**. Trong **Thi thử**, chỉ dùng được khi xem kết quả; khi làm lại câu sai, phải kiểm tra câu đó trước. Câu thảo luận, câu trống và câu đúng không được tự chọn cặp so sánh.
+
+**Tham khảo:** [Đề và lời giải mã 019](https://img.loigiaihay.com/picture/share_img/2026/0601/de-thi-vao-10-mon-anh-ha-noi-2026-co-dap-an-va-loi-giai-chi-tiet-1780308804.pdf) · [British Council: Sentence transformation](https://learnenglishteens.britishcouncil.org/exams/grammar-vocabulary-exams/sentence-transformation) về giữ nghĩa khi đổi cấu trúc · [Cambridge English, Teaching tips, phần 4, tr. 7](https://www.cambridgeenglish.org/images/168044-b2-first-and-b2-first-for-schools-teaching-tips.pdf#page=7) về dấu hiệu thời gian và số ít/số nhiều. Website chỉ vận dụng cách tự kiểm tra, không áp dụng định dạng hoặc quy tắc chấm của bài thi Cambridge.
+
 ## Ghép đoạn văn
 
 Các mã đề 011 (2025) và 019 (2026) có bốn vị trí cần điền câu hoặc cụm từ. [Phân tích mã 001 năm 2026](https://langgo.edu.vn/de-thi-tieng-anh-vao-10-ha-noi-2026) cũng mô tả dạng này. Trong [12 đoạn tự soạn](https://nana-learn.github.io/learn-english/#/cohesion), em có thể luyện theo từng chủ đề cùng với Unit tương ứng.

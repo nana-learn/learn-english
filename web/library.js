@@ -44,7 +44,7 @@ const studyTips = {
 };
 const letters = 'ABCD';
 const activities = new Map();
-const tracks = { course: [], grammar: [], words: [], drills: [], cohesion: [], exams: [] };
+const tracks = { course: [], grammar: [], words: [], drills: [], cohesion: [], sentences: [], exams: [] };
 
 function addActivity(track, id, title, label, parts, lesson = null, paper = null) {
   let start = 0;
@@ -53,8 +53,8 @@ function addActivity(track, id, title, label, parts, lesson = null, paper = null
     // A paper's outline is enough to restore progress and scores in the catalog.
     const questions = part.keys
       ? Array.from(part.keys, key => ({ key: key === 'W' ? null : key }))
-      : part.questions.map(([prompt, options, key, why], index) => ({
-          prompt, key, why, evidence: part.evidence?.[index],
+      : part.questions.map(([prompt, options, key, why, detail], index) => ({
+          prompt, key, why, detail, evidence: part.evidence?.[index],
           choices: typeof options === 'string' ? options.split('|') : options || part.choices,
         }));
     const group = { type: part.type, title: part.title || heading, instruction: part.instruction || instruction,
@@ -72,6 +72,7 @@ function addActivity(track, id, title, label, parts, lesson = null, paper = null
   };
   activities.set(id, item);
   tracks[track].push(item);
+  return item;
 }
 
 function scored(q) { return q.key !== null && q.key !== '?'; }
