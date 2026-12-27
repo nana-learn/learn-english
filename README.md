@@ -38,6 +38,10 @@ Trong **Từ vựng**, chọn **Mở sổ cụm từ**. Lượt gợi ý gồm t
 
 Lịch ôn và lượt làm dở được lưu riêng trên trình duyệt. Làm đúng cả hai câu khi đến hạn sẽ giãn khoảng ôn lên 1, 3, 7 và tối đa 14 ngày. Nếu sai hoặc bỏ qua, cụm từ được hẹn lại sau 10 phút. Luyện đúng trước hạn không làm mất lần ôn đã hẹn. Đây là quy ước luyện tập, không phải quy định thi. [Cách chọn cụm và tài liệu tham khảo](docs/hanoi.md#ôn-cụm-từ-trong-ngữ-cảnh).
 
+## Đọc và điều hướng
+
+Bấm **Chữ lớn** ở đầu trang để tăng cỡ chữ và giãn dòng. Tuỳ chọn được lưu trên thiết bị và không làm đổi bố cục A4 khi in. Trên điện thoại, chọn phần của đề bằng danh sách có số câu đã làm; **Đến câu hỏi** bỏ qua phần thông tin phía trên. Khi dùng bàn phím, nhấn Tab ở đầu trang để hiện **Bỏ qua điều hướng**.
+
 ## Hôm nay học gì?
 
 [Chọn 10, 20 hoặc 30 phút](https://nana-learn.github.io/learn-english/#/today) để lập một buổi học ngắn. Kế hoạch ưu tiên phần đang làm, lượt ôn đến hạn và dạng hay mất điểm. Nộp bài hoặc hoàn thành một lượt ôn để ghi nhận tiến độ. Danh sách giữ nguyên khi tải lại, kể cả khi kết quả mới thay đổi thứ tự gợi ý. [Cách lập kế hoạch](docs/hanoi.md#kế-hoạch-hôm-nay).

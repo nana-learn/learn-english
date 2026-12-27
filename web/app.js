@@ -33,6 +33,26 @@ const headings = {
   pronunciation: ['Luyện dạng · Hà Nội', 'Phát âm và trọng âm', 'Đọc thử từng từ, đánh dấu âm hoặc âm tiết nhấn rồi chọn từ khác nhóm. Có thể nghe giọng máy để đối chiếu. Chỉ đáp án A–D tính điểm.'],
   exams: ['Tiếng Anh · Hà Nội', 'Ôn thi vào lớp 10', `${tracks.exams.length} đề luyện tập, gồm ${series2026.length} đề từ bộ tài liệu 2026–2027. Nộp bài để xem lời giải và phân tích từng lựa chọn.`],
 };
+const sizeKey = 'learn-english:large-text:v1';
+function textSize(enabled) {
+  document.documentElement.classList.toggle('large-text',enabled);
+  $('large-text').setAttribute('aria-pressed',String(enabled));
+}
+try { textSize(localStorage.getItem(sizeKey) === '1'); }
+catch { $('storage').hidden = false; }
+$('large-text').onclick = () => {
+  const enabled = !document.documentElement.classList.contains('large-text');
+  textSize(enabled);
+  try { localStorage.setItem(sizeKey,enabled ? '1' : '0'); }
+  catch { $('storage').hidden = false; }
+};
+function skipNavigation(event) {
+  event.preventDefault();
+  const target = !$('activity').hidden ? $('lesson').querySelector('h2') : $('mock-question') || $('main-content');
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start'});
+}
+$('skip-content').onclick = $('jump-lesson').onclick = skipNavigation;
 const attempts = new Map();
 let item, state;
 function attempt(activity) {
@@ -391,6 +411,9 @@ function updateProgress() {
     const correct = list.filter((q,j) => scored(q) && q.key === state.answers[group.start+j]).length;
     const possible = list.filter(scored).length;
     button.querySelector('span').textContent = state.graded ? (possible ? `${correct}/${possible}` : 'Tự xem') : `${attempted}/${list.length}`;
+    const option = $('part-picker').options[i];
+    option.textContent = `${i+1}. ${group.title} · ${button.querySelector('span').textContent}`;
+    option.selected = i === state.part;
     button.classList.toggle('complete', state.graded ? correct === possible : attempted === list.length);
     button.setAttribute('aria-current', i === state.part ? 'step' : 'false');
   });
@@ -479,6 +502,8 @@ function renderActivity(activity, reviewNumber) {
     (item.disputed ? ` · ${item.disputed} câu thảo luận không tính điểm` : '') +
     (item.written ? ` · ${item.written} câu viết tự đối chiếu` : '') : '';
   $('sections').hidden = item.groups.length === 1;
+  $('part-picker').hidden = item.groups.length <= 2;
+  $('part-picker').innerHTML = item.groups.map((_,i) => `<option value="${i}"></option>`).join('');
   $('sections').innerHTML = item.groups.map((s,i) => `<button data-part="${i}">${i+1}. ${s.title} <span></span></button>`).join('');
   study();
   if (item.track === 'pronunciation') $('related').innerHTML = '<a href="#/grammar-17">Quy tắc ngữ âm →</a><a href="#/drills">Luyện dạng khác →</a>';
@@ -532,6 +557,7 @@ $('sections').onclick = event => {
   const button = event.target.closest('[data-part]');
   if (button) go(Number(button.dataset.part));
 };
+$('part-picker').onchange = event => go(Number(event.target.value));
 $('previous').onclick = () => go(state.part - 1);
 $('next').onclick = () => {
   if (state.part < item.groups.length - 1) return go(state.part + 1);
@@ -606,6 +632,7 @@ async function route() {
 }
 // A paper retaken in another tab must not keep an obsolete notebook session.
 window.addEventListener('storage', event => {
+  if (event.key === sizeKey || event.key === null) textSize(event.newValue === '1');
   if (event.key === recallPractice.storageKey || event.key === null) {
     recallPractice.refresh();
     if (location.hash.startsWith('#/recall')) route();

@@ -52,13 +52,14 @@
   <script defer src="app.js"></script>
 </head>
 <body>
-  <header><div class="wrap bar">
-    <a class="logo" href="#/course"><span>Aa</span> Tiếng Anh 9</a>
+  <header><a id="skip-content" href="#main-content">Bỏ qua điều hướng</a><div class="wrap bar">
+    <div class="site-brand"><a class="logo" href="#/course"><span>Aa</span> Tiếng Anh 9</a>
+      <button id="large-text" type="button" aria-pressed="false" title="Chữ lớn hơn khi học">Chữ lớn</button></div>
     <nav id="tabs" aria-label="Nội dung">
       <a href="#/course">Bài học</a><a href="#/grammar">Ngữ pháp</a><a href="#/words">Từ vựng</a><a href="#/drills">Luyện dạng</a><a href="#/exams">Thi vào 10</a><a href="#/thi-thu">Thi thử</a>
     </nav>
   </div></header>
-  <main class="wrap">
+  <main class="wrap" id="main-content" tabindex="-1">
     <noscript>Bật JavaScript để học bài và làm bài tập.</noscript>
     <p id="storage" role="status" hidden>Trình duyệt không cho lưu. Bài làm chỉ giữ trong tab này.</p>
     <p id="audio-status" role="status"></p>
@@ -91,6 +92,8 @@
           <strong id="count" aria-live="polite"></strong>
           <progress aria-label="Tiến độ"></progress>
           <nav id="sections" aria-label="Phần bài tập"></nav>
+          <select id="part-picker" aria-label="Chọn phần bài tập" hidden></select>
+          <button type="button" id="jump-lesson">Đến câu hỏi ↓</button>
           <button id="grade" class="primary" type="button">Nộp bài</button>
           <p id="status" role="status"></p>
           <div id="related"></div>

@@ -3,7 +3,7 @@ const trainer = (() => {
   const root = document.getElementById('trainer');
   const records = new Map();
   const prefix = 'learn-english:hanoi:timed:v1:';
-  let interval, stopTracking, generation = 0;
+  let interval, stopTracking, barObserver, generation = 0;
   const notebook = createNotebook(root, ready, question);
   const sheets = createSheetChecker(root, ready, question, correction);
   const progress = createProgress(root);
@@ -37,9 +37,25 @@ const trainer = (() => {
     clearInterval(interval);
     stopTracking?.();
     stopTracking = null;
+    barObserver?.disconnect();
+    root.style.removeProperty('--mock-clearance');
     root.hidden = true;
     root.replaceChildren();
     root.onclick = root.oninput = null;
+  }
+  // Zoom, wrapping text and the final reminder all change the sticky clock's
+  // height. Keep the question and keyboard targets just below its actual edge.
+  function measureClockBar() {
+    barObserver?.disconnect();
+    const bar = root.querySelector('.mock-bar');
+    const measure = () => {
+      if (bar.isConnected) root.style.setProperty('--mock-clearance', `${bar.offsetHeight+12}px`);
+    };
+    measure();
+    if (window.ResizeObserver) {
+      barObserver = new ResizeObserver(measure);
+      barObserver.observe(bar);
+    }
   }
   function shortcut() {
     const active = activePaper();
@@ -253,6 +269,7 @@ const trainer = (() => {
           <div class="actions"><button data-jump="${index-1}" ${index===0?'disabled':''}>← Câu trước</button>
           ${index < 39 ? `<button class="primary" data-jump="${index+1}">Câu sau →</button>` : review() ? '<a href="#/thi-thu">Kết thúc</a>' : '<button class="primary" data-submit>Nộp bài</button>'}</div></article></div>`;
       refresh();tick();
+      measureClockBar();
     }
     root.oninput = ({target}) => {
       if (review()) return;
@@ -284,7 +301,7 @@ const trainer = (() => {
         saveRun(paper, run);render();
         if (folded) root.querySelector('.stimulus').open = false;
         $('mock-question').focus({preventScroll:true});
-        if (review()) $('mock-question').scrollIntoView();
+        if (review() || innerWidth <= 720) $('mock-question').scrollIntoView();
         else window.scrollTo(0,0);
       } else if ('flag' in action) {
         const flag = run.flags[run.index] = !run.flags[run.index];

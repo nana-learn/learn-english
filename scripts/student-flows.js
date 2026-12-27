@@ -61,6 +61,21 @@ function noFeedback() {
 async function studentFlows() {
   await load();
   check(count('#listing .card') === 16,'Course did not initialise');
+  frame.width = 320;
+  click('#large-text');
+  await go('hanoi-03');
+  check(find('#part-picker').options.length === 11,'Mobile question section picker');
+  const picker = find('#part-picker');
+  picker.value = '3'; picker.dispatchEvent(new Event('change'));
+  check(find('#reader') && !find('#reader .feedback'),'Reader section navigation');
+  click('#jump-lesson');
+  check(doc().activeElement === find('#lesson h2'),'Jump to question lost keyboard focus');
+  layout();
+  await load(true);
+  check(find('#large-text').getAttribute('aria-pressed') === 'true','Lost text size on reload');
+  check(find('#part-picker').value === '3','Lost selected section');
+  click('#large-text');
+  frame.width = 350;
   await go('today');
   click('[data-budget="10"]');
   const first = find('.today-next').hash;
@@ -162,6 +177,8 @@ async function studentFlows() {
   await go('sua-loi/hanoi-02/sao');
   check(find('#mock-clock') && !find('#retry-step'),'Starred route revealed questions during the mock');
   click('#answer-sheet [data-jump="14"]');
+  click('#skip-content');
+  check(find('#mock-question').getBoundingClientRect().top >= find('.mock-bar').getBoundingClientRect().bottom-1,'Clock obscured the focused question');
   check(!find('#trainer .language-try,#trainer .hint,#trainer .feedback'),'Hints during a mock');
   const clock = frame.contentWindow.Date.now;
   frame.contentWindow.Date.now = () => clock()+3601000;
