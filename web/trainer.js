@@ -90,12 +90,16 @@ const trainer = (() => {
   function question(paper, index, data) {
     const group = paper.groups.findLast(g => g.start <= index);
     const passage = data.graded && isCloze(group) ? completedPassage(group,index) : group.passage;
+    // Never show a paired solution in a one-question retry: the other answer
+    // might still be in the queue. Live mocks keep the original printed layout.
+    const order = data.graded && data.fullReview && orderLayout(group);
     // A second ordering question often refers to sentences printed in the first one.
     const prior = group.type === 'order' && index !== group.start ? group.questions[0] : null;
     const context = prior ? `<details open><summary>Ngữ cảnh câu ${group.start+1}</summary>
       <div class="passage" lang="en">${mark(prior.prompt)}\n${prior.choices.map((x,i) => `${letters[i]}. ${mark(x)}`).join('\n')}</div></details>` : '';
     return `<small>${group.title} · Câu ${group.start+1}–${group.start+group.questions.length}</small><p class="instruction">${group.instruction}</p>
       ${passage ? `<details class="stimulus" open><summary>Ngữ liệu đi kèm</summary><div class="passage" lang="en">${mark(passage)}</div></details>` : ''}${context}
+      ${order ? `<details class="order-preview" open><summary>Đọc đoạn đã chữa</summary><div class="passage" lang="en">${orderParagraph(group,order,data,true,true)}</div></details>` : ''}
       ${renderQuestion(paper.questions[index], index, data, {
         sentence:data.graded && isSentenceGroup(group), pronunciation:isPronunciationGroup(group),
       })}`;
@@ -124,6 +128,7 @@ const trainer = (() => {
         return `<div class="weak-skill"><button data-jump="${errors[0]}">${group.title} · ${errors.length} câu cần xem</button>
           <div>${link ? `<a href="#/${link}">Ôn ${activities.get(link).title} →</a>` : ''}${drillLink(group.type)}
             ${isPronunciationGroup(group) ? '<a href="#/pronunciation">Luyện phát âm và trọng âm →</a>' : ''}
+            ${group.type === 'order' ? '<a href="#/ordering">Xếp câu theo mạch ý →</a>' : ''}
             ${isCloze(group) ? '<a href="#/cloze">Điền từ theo ngữ cảnh →</a>' : ''}
             ${group.type === 'reading' ? '<a href="#/reading">Đọc tìm dẫn chứng →</a>' : ''}
             ${group.type === 'fill' ? '<a href="#/cohesion">Ghép đoạn có manh mối →</a>' : ''}
@@ -169,7 +174,7 @@ const trainer = (() => {
         <div class="layout"><aside class="mock-side"><details ${innerWidth > 900 ? 'open' : ''}><summary>Phiếu trả lời · 40 câu</summary>
           <div id="answer-sheet"></div><div id="mock-skip"></div><p class="note">${review() ? 'Xanh: đúng · Đỏ: sai · Trắng: bỏ trống' : 'Xanh: đã chọn · Trắng: chưa chọn'} · ★ Đánh dấu</p></details></aside>
           <article>${review() ? results(paper, run) : ''}<div id="mock-question" tabindex="-1">
-          ${question(paper, index, {answers:run.answers, graded:review()})}</div>
+          ${question(paper, index, {answers:run.answers, graded:review(), fullReview:true})}</div>
           ${review() ? '' : `<button data-flag aria-pressed="${run.flags[index]}">${run.flags[index] ? '★ Bỏ đánh dấu' : '☆ Đánh dấu xem lại'}</button>`}
           <div class="actions"><button data-jump="${index-1}" ${index===0?'disabled':''}>← Câu trước</button>
           ${index < 39 ? `<button class="primary" data-jump="${index+1}">Câu sau →</button>` : review() ? '<a href="#/thi-thu">Kết thúc</a>' : '<button class="primary" data-submit>Nộp bài</button>'}</div></article></div>`;

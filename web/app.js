@@ -1,11 +1,12 @@
 const $ = id => document.getElementById(id);
-const names = { course: 'Bài học', grammar: 'Ngữ pháp', words: 'Từ vựng', drills: 'Luyện dạng', cloze: 'Điền từ', cohesion: 'Ghép đoạn', sentences: 'Luyện câu', reading: 'Luyện đọc', pronunciation: 'Ngữ âm', exams: 'Thi vào 10' };
-const guidedTracks = ['cloze','cohesion','sentences','reading','pronunciation'];
+const names = { course: 'Bài học', grammar: 'Ngữ pháp', words: 'Từ vựng', drills: 'Luyện dạng', ordering: 'Xếp câu', cloze: 'Điền từ', cohesion: 'Ghép đoạn', sentences: 'Luyện câu', reading: 'Luyện đọc', pronunciation: 'Ngữ âm', exams: 'Thi vào 10' };
+const guidedTracks = ['ordering','cloze','cohesion','sentences','reading','pronunciation'];
 const headings = {
   course: ['Global Success · Lớp 9', 'Học tiếng Anh lớp 9', '12 Unit và 4 bài ôn tập. Nghe, đọc, luyện nói rồi kiểm tra kiến thức.'],
   grammar: ['Ngữ pháp · Lớp 9', 'Hiểu cách dùng', `${grammar.length} chuyên đề với ví dụ, lỗi dễ mắc và câu hỏi vận dụng.`],
   words: ['Từ vựng · 12 Unit', 'Học từ theo chủ đề', `266 mục từ có phiên âm và nghĩa tiếng Việt. Luyện thêm ${phrases.size} cụm từ trong ngữ cảnh thi vào 10.`],
   drills: ['Hà Nội · 11 dạng bài', 'Luyện theo dạng', 'Mỗi dạng có hai bài ngắn với ngữ cảnh khác nhau. Làm một bài hôm nay, rồi quay lại thử bài còn lại.'],
+  ordering: ['Luyện dạng · Hà Nội', 'Xếp câu theo mạch ý', 'Chọn câu còn thiếu và xếp các thẻ thành đoạn văn. Tìm mối liên hệ giữa các câu rồi đọc lại cả đoạn trước khi nộp.'],
   cloze: ['Luyện dạng · Hà Nội', 'Điền từ theo ngữ cảnh', 'Đọc cả bài và thử đoán từ trước khi xem A–D. Chọn một phương án để đọc lại câu với từ vừa điền. Bật manh mối khi cần.'],
   cohesion: ['Luyện dạng · Đọc hiểu', 'Ghép đoạn văn', 'Đọc cả đoạn, chọn một ô trống rồi thử ghép A–D. Bật manh mối để tìm từ khóa trước và sau ô đó.'],
   sentences: ['Luyện dạng · Hà Nội', 'Câu tương đương và dựng câu', 'Mỗi bài có 2 câu tương đương và 2 câu dựng từ gợi ý. Bấm hai chữ cái ở hàng So sánh để tìm chỗ khác nhau. Chọn đáp án ở dòng có nút tròn.'],
@@ -34,7 +35,7 @@ function done(activity, data) {
 }
 function startedActivity(activity) {
   const data = attempt(activity);
-  return !data.graded && (done(activity, data) > 0 || hasClozeDraft(data) || hasReadingMarks(data) || hasPronunciationNotes(data));
+  return !data.graded && (done(activity, data) > 0 || data.orderDraft || hasClozeDraft(data) || hasReadingMarks(data) || hasPronunciationNotes(data));
 }
 function num(i) { return String(i).padStart(2, '0'); }
 function escapeText(s) {
@@ -49,6 +50,7 @@ function badge(activity) {
   if (data.graded) return `<span class="pill finished">✓ ${score(activity, data.answers).correct}/${activity.count} đúng</span>`;
   const amount = done(activity, data);
   if (amount) return `<span class="pill">${amount}/${activity.questions.length} đã làm</span>`;
+  if (data.orderDraft) return '<span class="pill">Đang xếp câu</span>';
   if (hasClozeDraft(data)) return '<span class="pill">Đã ghi dự đoán</span>';
   if (hasPronunciationNotes(data)) return '<span class="pill">Đã đánh dấu âm</span>';
   return hasReadingMarks(data) ? '<span class="pill">Đã đánh dấu dẫn chứng</span>' : '';
@@ -86,6 +88,8 @@ function catalog(track, selectedUnit) {
     vocabulary(selectedUnit);
   } else if (track === 'drills') {
     drillCatalog();
+  } else if (track === 'ordering') {
+    orderCatalog(list);
   } else if (track === 'cloze') {
     clozeCatalog(list);
   } else if (track === 'cohesion') {
@@ -105,6 +109,7 @@ function catalog(track, selectedUnit) {
       <option value="school">Đề trường và đề mẫu 2026–2027</option><option value="practice">Practice Tests · 60 phút</option>
       <option value="mixed">Practice Tests · 90 phút</option><option value="original">Đề trước đây và đề tự luyện</option></select></div>
       <div class="practice-links"><a class="mock-link" href="#/pronunciation">Phát âm và trọng âm →</a>
+        <a class="mock-link" href="#/ordering">Xếp câu theo mạch ý →</a>
         <a class="mock-link" href="#/cloze">Điền từ theo ngữ cảnh →</a>
         <a class="mock-link" href="#/reading">Đọc tìm dẫn chứng →</a>
         <a class="mock-link" href="#/cohesion">Luyện ghép đoạn văn →</a>
@@ -181,6 +186,7 @@ function drillCatalog() {
   const basis = report.paperCount ? `Dựa trên ${report.paperCount} đề đã nộp đúng bố cục Hà Nội. Chỉ tính câu chấm được; bỏ trống khi thi thử tính là sai. Nếu cùng đề, ưu tiên kết quả thi thử.` :
     'Chưa có kết quả đề phù hợp. Em có thể bắt đầu bằng cụm từ trong ngữ cảnh hoặc làm một đề để tìm dạng cần ôn.';
   $('listing').innerHTML = `<div class="guided-links">
+    <a class="result-row" href="#/ordering"><b>Xếp câu theo mạch ý →</b><span>Đổi thứ tự thẻ và đọc lại đoạn văn vừa xếp.</span></a>
     <a class="result-row" href="#/cloze"><b>Điền từ theo ngữ cảnh →</b><span>Đoán trước, thử từng từ trong câu rồi đọc lại cả đoạn.</span></a>
     <a class="result-row" href="#/pronunciation"><b>Phát âm và trọng âm →</b><span>Đánh dấu âm, nghe từng từ và thử lại từ dễ nhầm.</span></a>
     <a class="result-row" href="#/reading"><b>Đọc tìm dẫn chứng →</b><span>Đánh dấu dòng làm căn cứ rồi đối chiếu với lời giải.</span></a>
@@ -280,6 +286,7 @@ function study() {
   $('study').innerHTML = '';
   if (!lesson) return;
   if (item.id === 'grammar-17') $('related').innerHTML = '<a href="#/pronunciation">Luyện phát âm và trọng âm →</a>';
+  if (item.id === 'grammar-18') $('related').innerHTML = '<a href="#/ordering">Xếp câu theo mạch ý →</a>';
   if (item.id === 'grammar-28') $('related').innerHTML = '<a href="#/reading">Đọc tìm dẫn chứng →</a>';
   if (item.id === 'grammar-29' || item.id === 'grammar-30') {
     $('related').innerHTML = '<a href="#/sentences">Luyện câu tương đương và dựng câu →</a>';
@@ -287,7 +294,7 @@ function study() {
   if (lesson.grammar) {
     const n = Number(item.id.split('-')[1]);
     $('related').innerHTML = `<small>Học cùng bài này</small><a href="#/words/${n}">Tra ${words[n-1].length} từ · Unit ${n}</a>
-      <a href="#/vocab-${n}">Luyện từ vựng</a><a href="#/phrases/${n}">Cụm từ · Unit ${n}</a><a href="#/dien-${n}">Điền từ · Unit ${n}</a><a href="#/doc-${n}">Luyện đọc · Unit ${n}</a><a href="#/ghep-${n}">Ghép đoạn · Unit ${n}</a><a href="#/cau-${n}">Luyện câu · Unit ${n}</a>${lesson.grammar.map(g => `<a href="#/grammar-${g}">${grammar[g-1].title}</a>`).join('')}`;
+      <a href="#/vocab-${n}">Luyện từ vựng</a><a href="#/phrases/${n}">Cụm từ · Unit ${n}</a><a href="#/xep-${n}">Xếp câu · Unit ${n}</a><a href="#/dien-${n}">Điền từ · Unit ${n}</a><a href="#/doc-${n}">Luyện đọc · Unit ${n}</a><a href="#/ghep-${n}">Ghép đoạn · Unit ${n}</a><a href="#/cau-${n}">Luyện câu · Unit ${n}</a>${lesson.grammar.map(g => `<a href="#/grammar-${g}">${grammar[g-1].title}</a>`).join('')}`;
   }
   $('study').innerHTML = `${lesson.rule ? `<h2>${lesson.focus}</h2><p>${lesson.rule}</p>
     <div class="example"><p lang="en">${lesson.example}</p>${speechButton(lesson.example, 'Nghe ví dụ')}</div>` : ''}
@@ -367,6 +374,11 @@ function renderPart(showMissing = false) {
   const matching = group.type === 'fill';
   const reading = item.reader === group;
   const cloze = isCloze(group);
+  const order = orderLayout(group);
+  const board = order ? '<div id="order-board"></div>' :
+    reading ? '<div id="reader"></div>' :
+    matching ? '<div id="gap-board"></div>' :
+    cloze ? '<div id="cloze-board"></div>' : '';
   const options = {vocabulary:item.track === 'words', sentence:isSentenceGroup(group), pronunciation:isPronunciationGroup(group)};
   const solution = cloze && state.graded ? completedPassage(group) : '';
   const related = group.tip && activities.get(group.tip[1]);
@@ -379,11 +391,11 @@ function renderPart(showMissing = false) {
     ${help}
     ${item.track === 'pronunciation' ? `${pronunciationGuide(group)}<p class="note">${state.graded ? 'Dấu ˈ đứng trước âm tiết nhấn chính, ˌ chỉ nhấn phụ. Giọng máy có thể khác mẫu Anh–Anh.' :
       `Với mỗi từ, em có thể bấm ${group.type === 'sound' ? 'kí hiệu âm' : 'âm tiết nhấn chính'} để ghi dự đoán. Bấm lại để bỏ. Chọn nút tròn A–D để trả lời.`}</p>` : ''}
-    ${!matching && !reading && !cloze && group.passage ? `<div class="passage" lang="en">${mark(group.passage)}</div>` : ''}
+    ${!board && group.passage ? `<div class="passage" lang="en">${mark(group.passage)}</div>` : ''}
     ${solution ? `<details class="solution"><summary>Đọc lại đoạn đã chữa</summary><div lang="en" class="passage">${mark(solution)}</div></details>` : ''}
-    ${reading ? '<div id="reader"></div>' : matching ? '<div id="gap-board"></div>' : cloze ? '<div id="cloze-board"></div>' :
-      group.questions.map((q,j) => renderQuestion(q,group.start+j,state,options)).join('')}`;
+    ${board || group.questions.map((q,j) => renderQuestion(q,group.start+j,state,options)).join('')}`;
   const changed = () => { save(); updateProgress(); };
+  if (order) mountOrdering($('order-board'), group, order, state, changed);
   if (reading) mountReader($('reader'), group, state, save);
   if (matching) mountGapBoard($('gap-board'), group, state, changed);
   if (cloze) mountCloze($('cloze-board'), group, state, changed, item.track === 'cloze', showMissing);
@@ -406,6 +418,9 @@ function renderPart(showMissing = false) {
       const plan = drillPlan(group.type, attempt, Date.now());
       const when = plan.dueAt ? `<p>${plan.due ? 'Đã đến lượt ôn.' : `Thử ngữ cảnh khác từ ${reviewTime(plan.dueAt)} hoặc luyện ngay.`}</p>` : '';
       $('result').insertAdjacentHTML('beforeend', when + drillLink(group.type));
+    }
+    if (order) {
+      $('result').insertAdjacentHTML('beforeend', `<a class="drill-link" href="#/ordering">${item.track === 'ordering' ? 'Ôn theo cách hỏi' : 'Luyện xếp câu theo mạch ý'} →</a>`);
     }
     if (cloze) {
       $('result').insertAdjacentHTML('beforeend', `<a class="drill-link" href="#/cloze">${item.track === 'cloze' ? 'Xem kết quả theo nhóm lỗi' : 'Luyện điền từ theo ngữ cảnh'} →</a>`);
@@ -430,7 +445,7 @@ function renderActivity(activity, reviewNumber) {
   item = activity;
   state = attempt(item);
   const target = Number(reviewNumber) - 1;
-  const review = ['cloze','sentences','reading','pronunciation'].includes(item.track) && state.graded && !!item.questions[target];
+  const review = ['ordering','cloze','sentences','reading','pronunciation'].includes(item.track) && state.graded && !!item.questions[target];
   if (review) {
     state.part = item.groups.findLastIndex(g => g.start <= target);
     if (item.reader) state.reader.cursor = target - item.reader.start;

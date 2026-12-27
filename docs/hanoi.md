@@ -24,6 +24,22 @@ Sau khi chữa lỗi trong một đề, vào [Luyện dạng](https://nana-learn
 
 **Căn cứ biên soạn:** [Phân tích đề Hà Nội 2026 trên VTV](https://vtv.vn/de-thi-va-dap-an-mon-tieng-anh-vao-lop-10-ha-noi-nam-2026-100260530162032529.htm) nhấn mạnh cụm từ cố định, cụm động từ và việc thay đổi cách hỏi sắp xếp câu. [Pan & Rickard (2018), tổng quan về vận dụng sau luyện tập](https://doi.org/10.1037/bul0000151) cho thấy lợi ích phụ thuộc cách đặt câu hỏi và bối cảnh. Các cặp A/B dùng tình huống khác nhau thay vì chỉ đảo đáp án. Mốc 24 giờ, công thức xếp bài và câu hỏi là lựa chọn của website, không phải quy định thi hay kết luận về khoảng ôn tối ưu.
 
+## Xếp câu theo mạch ý
+
+Ở [mã 011 năm 2025](https://navi.edu.vn/thu-vien/wp-content/uploads/2025/06/de-thi-tuyen-sinh-lop-10-mon-tieng-anh-nam-2025-2026-so-gddt-ha-noi.pdf), câu 17 hỏi câu chủ đề mở đoạn, câu 18 yêu cầu xếp ba câu vào giữa đoạn. *These non-verbal signals* phải có những tín hiệu như ánh mắt, cử chỉ được nêu trước đó. Ở [mã 019 năm 2026](https://img.loigiaihay.com/picture/share_img/2026/0601/de-thi-vao-10-mon-anh-ha-noi-2026-co-dap-an-va-loi-giai-chi-tiet-1780308804.pdf), câu 25 yêu cầu hoàn thành **phần đầu** chứ không chọn câu mở đoạn. Câu 26 xếp ba câu còn lại: *Finally* giới thiệu hành động cuối, nhưng sau đó vẫn còn câu tổng kết. Một số đề luyện lại yêu cầu xếp trước, chọn câu kết sau. Đây là các cách hỏi đã gặp, không phải dự báo.
+
+[12 bài xếp câu](https://nana-learn.github.io/learn-english/#/ordering) có bốn bài mỗi kiểu. Thử [chọn câu mở](https://nana-learn.github.io/learn-english/#/xep-1), [nối tiếp phần đầu](https://nana-learn.github.io/learn-english/#/xep-2) hoặc [chọn câu kết](https://nana-learn.github.io/learn-english/#/xep-3).
+
+1. Đọc phần cố định ở cả hai phía ô trống. Nếu cần, bật **Manh mối** để tìm từ quy chiếu, từ nối và mốc thời gian. Chẳng hạn, phải có lời nhờ giúp thì mới có thể nhắc đến *her request*.
+2. Bấm thẻ theo thứ tự em chọn, bấm lại để bỏ một thẻ. Thứ tự trùng một lựa chọn sẽ tự đánh dấu chữ cái tương ứng, **không có nghĩa là đáp án đúng**. Nếu sửa thành chuỗi còn thiếu hoặc không có trong A–D, trang bỏ lựa chọn đó và giữ bản nháp. Câu còn lại không bị thay đổi. Em cũng có thể chọn A–D trực tiếp.
+3. Bấm **Đọc cả đoạn** để kiểm tra mạch ý. Sau khi nộp, dùng **Xem bài em xếp** để so sánh với đoạn đã chữa. Ở 12 bài mới và hai mã 011, 019, lời giải chỉ ra những cặp em đã đảo thứ tự. Bảng kết quả chỉ tính 12 bài riêng và gợi ý bài khác cùng kiểu.
+
+Thẻ dùng được trong 43 đề luyện và 2 bài luyện dạng. Dấu ? thay cho ô thảo luận, không tự gán đáp án. Khi thi thử, không có thẻ hay gợi ý; chỉ thấy đoạn đã chữa sau khi nộp toàn đề. Lượt sửa từng lỗi không hiển thị đáp án của câu ghép đôi.
+
+**Đối chiếu bản nguồn:** trong `hn26-08` (37–38) và `hn26-09` (39–40), phần về bố bế Emma và phần thầy Park yêu cầu dừng chạy là ngữ liệu cố định sau ô xếp, không thuộc thẻ d. Đã tách lại theo bản PDF của bộ đề luyện, giữ nguyên thứ tự lựa chọn và đáp án.
+
+**Tham khảo:** [VTV nhận xét đề Hà Nội 2026](https://vtv.vn/de-thi-va-dap-an-mon-tieng-anh-vao-lop-10-ha-noi-nam-2026-100260530162032529.htm) · [British Council: Put the paragraphs into the correct order](https://learnenglishteens.britishcouncil.org/exams/reading-exams/put-paragraphs-correct-order) · [Cambridge English, Teaching tips, trang 9](https://www.cambridgeenglish.org/images/168044-b2-first-and-b2-first-for-schools-teaching-tips.pdf#page=9) về nối đại từ với danh từ được nhắc lại. Trang vận dụng cách tìm manh mối, không dùng định dạng chấm của Cambridge.
+
 ## Điền từ theo ngữ cảnh
 
 Ở [mã 011 năm 2025](https://navi.edu.vn/thu-vien/wp-content/uploads/2025/06/de-thi-tuyen-sinh-lop-10-mon-tieng-anh-nam-2025-2026-so-gddt-ha-noi.pdf), thông báo có 4 ô (13–16) và đoạn văn có 6 ô (19–24). Ở [mã 019 năm 2026](https://img.loigiaihay.com/picture/share_img/2026/0601/de-thi-vao-10-mon-anh-ha-noi-2026-co-dap-an-va-loi-giai-chi-tiet-1780308804.pdf), hai phần này ở 5–8 và 29–34. Cả hai bản đều dành 10/40 câu cho hai dạng này. Đây là quan sát từ đề đã có, không phải dự báo. Trong bản luyện mã 019, câu 33 vẫn là câu thảo luận, không tính điểm.

@@ -61,7 +61,7 @@ function drillPlan(type, getAttempt, now) {
   const pending = pair.filter(a => !getAttempt(a).graded);
   const started = pending.find(a => {
     const data = getAttempt(a);
-    return data.answers.some(Boolean) || hasReadingMarks(data) || hasClozeDraft(data);
+    return data.answers.some(Boolean) || data.orderDraft || hasReadingMarks(data) || hasClozeDraft(data);
   });
   const finished = pair.find(a => getAttempt(a).graded);
   const last = finished && getAttempt(finished).submittedAt;

@@ -32,7 +32,7 @@ const studyTips = {
   cloze: ['Đọc tới cuối câu trước khi chọn. Chú ý từ đứng ngay sau chỗ trống và mối liên hệ giữa hai câu.', 'grammar-4'],
   reading: ['Gạch dưới từ khóa trong câu hỏi, tìm câu làm bằng chứng. Với câu hỏi ý chính, đọc lại câu đầu và câu cuối.', 'grammar-28'],
   notice: ['Xác định thời gian, địa điểm, yêu cầu của thông báo rồi đọc lại các cụm từ quanh chỗ trống.', 'grammar-3'],
-  order: ['Tìm ý khái quát trước. Từ như this, these hay they cần có thông tin đứng trước để quy chiếu.', 'unit-3'],
+  order: ['Tìm ý khái quát trước. Từ như this, these hay they cần có thông tin đứng trước để quy chiếu.', 'grammar-18'],
   equivalent: ['Kiểm tra lần lượt chủ thể, thì và ý khẳng định hoặc phủ định. Tránh lựa chọn làm thay đổi một chi tiết.', 'grammar-29'],
   cues: ['Tách chủ ngữ và động từ chính. Kiểm tra số ít, số nhiều rồi mới xét mệnh đề phụ.', 'grammar-30'],
   signs: ['Xác định hành động được yêu cầu hoặc bị cấm. Đừng thêm điều kiện không có trên biển.', 'unit-8'],
@@ -44,7 +44,7 @@ const studyTips = {
 };
 const letters = 'ABCD';
 const activities = new Map();
-const tracks = { course: [], grammar: [], words: [], drills: [], cloze: [], cohesion: [], sentences: [], reading: [], pronunciation: [], exams: [] };
+const tracks = { course: [], grammar: [], words: [], drills: [], ordering: [], cloze: [], cohesion: [], sentences: [], reading: [], pronunciation: [], exams: [] };
 
 function addActivity(track, id, title, label, parts, lesson = null, paper = null) {
   let start = 0;
@@ -108,6 +108,7 @@ function restoreAttempt(item, data) {
         typeof data.answers[i] === 'string' && data.answers[i].length <= 1200))) return emptyAttempt(item);
   const graded = data.graded === true && missingIndex(item, data.answers) < 0;
   const saved = { part: data.part, answers: data.answers, graded };
+  if (data.orderDraft) restoreOrderDraft(item, saved, data.orderDraft);
   if (item.groups.some(isCloze)) saved.cloze = clozeDraft(item, data.cloze);
   if (item.reader) saved.reader = readerProgress(item.reader, data.reader);
   if (item.track === 'pronunciation') saved.notes = pronunciationNotes(item, data.notes);
