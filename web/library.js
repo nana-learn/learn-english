@@ -42,6 +42,13 @@ const studyTips = {
   rewrite: ['Giữ nguyên ý và mốc thời gian khi đổi cấu trúc. Đọc lại câu từ phần mở đầu cho sẵn.', 'grammar-29'],
   combine: ['Giữ nguyên từ trong ngoặc và kiểm tra quan hệ giữa hai ý.', 'unit-12'],
 };
+// Screen, print and review render the same editorial underline notation.
+function escapeText(s) {
+  return s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+}
+function mark(s) {
+  return escapeText(s).replace(/\[([^\]]+)\]/g, '<u>$1</u>');
+}
 const letters = 'ABCD';
 const activities = new Map();
 const tracks = { course: [], grammar: [], words: [], drills: [], language: [], signs: [], ordering: [], cloze: [], cohesion: [], sentences: [], reading: [], pronunciation: [], exams: [] };

@@ -57,12 +57,6 @@ function startedActivity(activity) {
   return !data.graded && (done(activity, data) > 0 || data.orderDraft || data.eliminated || hasClozeDraft(data) || hasReadingMarks(data) || hasPronunciationNotes(data));
 }
 function num(i) { return String(i).padStart(2, '0'); }
-function escapeText(s) {
-  return s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-}
-function mark(s) {
-  return escapeText(s).replace(/\[([^\]]+)\]/g, '<u>$1</u>');
-}
 function duration(activity) { return activity.paper?.minutes ?? (activity.id === '2021-119' ? 45 : 60); }
 function badge(activity) {
   const data = attempt(activity);
@@ -118,7 +112,8 @@ function catalog(track, selectedUnit) {
       <select id="collection" aria-label="Bộ đề"><option value="all">Tất cả đề</option>
       <option value="school">Đề trường và đề mẫu 2026–2027</option><option value="practice">Practice Tests · 60 phút</option>
       <option value="mixed">Practice Tests · 90 phút</option><option value="original">Đề trước đây và đề tự luyện</option></select></div>
-      <div class="practice-links">${guidedTracks.map(id => `<a class="mock-link" href="#/${id}">${headings[id][1]} →</a>`).join('')}</div>
+      <div class="practice-links"><a class="mock-link" href="#/in-de">In đề và phiếu trả lời →</a>
+        ${guidedTracks.map(id => `<a class="mock-link" href="#/${id}">${headings[id][1]} →</a>`).join('')}</div>
       <div id="exam-list"></div>
       <p class="note">Nguồn: bộ đề luyện thi 2026–2027 của Academic English — Thầy Hà và các đề do Loigiaihay.com tổng hợp. Đây là bản luyện tập đã biên tập, không phải đáp án chính thức. Biển báo dùng chữ hoặc hình vẽ lại kèm mô tả. Câu thảo luận không tính điểm.</p>`;
     function showExams() {
@@ -538,7 +533,7 @@ async function route() {
   $('audio-status').textContent = '';
   const [id, n, source] = location.hash.slice(2).split('/');
   const activity = activities.get(id);
-  const training = id === 'thi-thu' || id === 'sua-loi' || id === 'so-loi';
+  const training = ['thi-thu','sua-loi','so-loi','in-de'].includes(id);
   const track = id === 'phrases' ? 'words' : training ? 'thi-thu' : activity?.track || (Object.hasOwn(tracks,id) ? id : 'course');
   const tab = guidedTracks.includes(track) ? 'drills' : track;
   document.querySelectorAll('#tabs a').forEach(link => link.setAttribute('aria-current', link.hash === '#/'+tab ? 'page' : 'false'));

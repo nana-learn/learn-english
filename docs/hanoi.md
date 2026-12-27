@@ -12,6 +12,16 @@ Mở [Thi thử Hà Nội](https://nana-learn.github.io/learn-english/#/thi-thu)
 
 **Căn cứ:** [Sở GD&ĐT Hà Nội – công bố đề thi và đáp án không chuyên 2026–2027](https://hanoi.edu.vn/phong-quan-ly-thi-va-kdcl/ha-noi-cong-bo-de-thi-va-dap-an-cac-mon-toan-ngu-van-ngoai-ngu-khong-chuyen-ky/ctfull/552/16984) · [Đề tiếng Anh ngày 30/5/2026 trên Báo Tin tức](https://baotintuc.vn/thoi-su/de-thi-chinh-thuc-mon-tieng-anh-vao-lop-10-ha-noi-nam-20260530144148504.htm) · [VTV – nhận xét giáo viên về 40 câu, 60 phút và việc đọc ngữ cảnh](https://vtv.vn/thi-lop-10-ha-noi-de-tieng-anh-vua-suc-khong-danh-do-thi-sinh-100260530162842216.htm). Việc luyện lại sau một khoảng nghỉ tham khảo [hướng dẫn của IES về ôn cách quãng và tự kiểm tra](https://ies.ed.gov/ncee/wwc/PracticeGuide/1). Cách nhóm lỗi, chọn đề phù hợp và thứ tự ôn là gợi ý của website, không phải quy định của Sở.
 
+## Luyện trên giấy
+
+Hà Nội tổ chức bài Ngoại ngữ năm 2026 theo hình thức trắc nghiệm trên phiếu trả lời. Để luyện thao tác chuyển đáp án, vào [In đề](https://nana-learn.github.io/learn-english/#/in-de), chọn một trong 10 đề thi thử đủ 40 câu và chọn **In / Lưu PDF**. Dùng A4 dọc, tắt tiêu đề và chân trang tự thêm của trình duyệt nếu có. Có thể [in riêng phiếu](https://nana-learn.github.io/learn-english/#/in-de/hanoi-02/phieu) mà không tải câu hỏi.
+
+1. Đặt đồng hồ 60 phút riêng. Ghi số báo danh giả để luyện, chép mã luyện từ trang đầu và tô mỗi chữ số theo cột. Không cần nhập tên hay số báo danh trên website.
+2. Tô kín một ô A–D cho mỗi câu. Khi đổi đáp án, tẩy sạch ô cũ. Sau mỗi nhóm, kiểm tra lại số thứ tự để phát hiện tô lệch hàng.
+3. Trước khi hết giờ, soát mã, các ô bỏ trống và câu tô hai ô. Sau khi hoàn thành, có thể mở đúng đề trong kho để kiểm tra lời giải. In đề không thay đổi kết quả trên máy.
+
+Đây là phiếu tự soạn để luyện, **không phải mẫu chính thức hoặc phiếu chấm máy**. Mã luyện do trang quy ước. Khi dự thi, làm theo giấy báo thi và hướng dẫn của cán bộ coi thi. Tham khảo [thông báo hình thức thi Ngoại ngữ năm 2026](https://cms.baochinhphu.vn/cong-bo-mon-thi-thu-3-vao-lop-10-tai-ha-noi-10226012917352571.htm) và [hướng dẫn ghi, tô phiếu của Trường Nguyễn Tất Thành](https://ntthnue.edu.vn/huong-dan-cach-ghi-va-to-phieu-tra-loi-trac-nghiem-ki-thi-vao-lop-10-nam-2026-4702).
+
 ## Phân bổ thời gian và soát bài
 
 Trước khi bắt đầu, chọn **Nhắc soát bài khi còn** 3, 5 hoặc 10 phút, hoặc tắt nhắc. Đến mốc đó, dùng **Câu trống** và **Đánh dấu** để đi thẳng tới câu cần xem. Có thể đóng lời nhắc, tiếp tục làm hoặc nộp sớm. Đây là tuỳ chọn luyện tập, không phải mốc thời gian của Sở. Hạn nộp vẫn tính từ lúc bắt đầu và không dừng khi chuyển tab.

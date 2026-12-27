@@ -26,6 +26,7 @@ const trainer = (() => {
     return mockPapers.find(p => getRun(p)?.ended === null);
   }
   function stop() {
+    document.body.classList.remove('paper-mode');
     notebook.stop();
     generation++;
     clearInterval(interval);
@@ -58,6 +59,7 @@ const trainer = (() => {
       <label for="mock-reserve">Nhắc soát bài khi còn</label>
       <select id="mock-reserve">${checkMinutes.map(n => `<option value="${n}" ${n === 5 ? 'selected' : ''}>${n ? `${n} phút` : 'Không nhắc'}</option>`).join('')}</select>
       <button class="primary" id="mock-start">Bắt đầu thi · 60 phút</button>
+      <a id="mock-print" class="mock-link">In đề này và phiếu trả lời →</a>
       <p class="note">Chỉ dùng đề đủ 40 câu A–D, không có câu tranh luận. Điểm thi thử lưu riêng với <a href="#/exams">luyện đề không bấm giờ</a>.</p></div></section>
       ${completed.length ? `<section class="block"><h2>Kết quả thi thử gần nhất theo đề</h2>${completed.map(p => {
         const run = getRun(p);
@@ -71,6 +73,8 @@ const trainer = (() => {
       ${sourceLinks()}`;
     const pick = $('mock-select');
     pick.value = (!getRun(activities.get('hanoi-02')) ? 'hanoi-02' : mockPapers.find(p => !getRun(p))?.id) || 'hanoi-02';
+    pick.onchange = () => $('mock-print').href = printPath(activities.get(pick.value));
+    pick.onchange();
     $('mock-start').onclick = async () => {
       const paper = activities.get(pick.value);
       const minutes = Number($('mock-reserve').value);
@@ -89,7 +93,7 @@ const trainer = (() => {
     try { await loadPaper(paper); }
     catch {
       if (token === generation) {
-        root.innerHTML = `<p role="alert">Chưa tải được đề. <button>Thử lại</button> ${back ? `<a href="${back}">Về sổ lỗi sai</a>` : ''}</p>`;
+        root.innerHTML = `<p role="alert">Chưa tải được đề. <button>Thử lại</button> ${back ? `<a href="${back}">Quay lại</a>` : ''}</p>`;
         root.querySelector('button').onclick = route;
       }
       return false;
@@ -331,6 +335,12 @@ const trainer = (() => {
     const [,mode,id,origin] = location.hash.split('/');
     const active = activePaper();
     if (!active && mode === 'so-loi') return notebook.open(id === 'luot');
+    if (!active && mode === 'in-de') {
+      const target = mockPapers.find(p => p.id === (id || 'hanoi-02'));
+      if (!target || !['','de','phieu'].includes(origin || '')) return hub();
+      if (origin === 'phieu' || await ready(target,'#/thi-thu')) showPrint(root,target,origin || '');
+      return;
+    }
     const paper = active || tracks.exams.find(p => p.id === id);
     if (!paper) return hub();
     const timed = !!active || mode === 'thi-thu' || origin === 'thi';

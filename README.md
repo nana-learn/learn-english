@@ -35,6 +35,10 @@ Trong **Từ vựng**, chọn **Mở sổ cụm từ**. Lượt gợi ý gồm t
 
 Lịch ôn và lượt làm dở được lưu riêng trên trình duyệt. Làm đúng cả hai câu khi đến hạn sẽ giãn khoảng ôn lên 1, 3, 7 và tối đa 14 ngày. Nếu sai hoặc bỏ qua, cụm từ được hẹn lại sau 10 phút. Luyện đúng trước hạn không làm mất lần ôn đã hẹn. Đây là quy ước luyện tập, không phải quy định thi. [Cách chọn cụm và tài liệu tham khảo](docs/hanoi.md#ôn-cụm-từ-trong-ngữ-cảnh).
 
+## Luyện trên giấy
+
+Mở [In đề và phiếu trả lời](https://nana-learn.github.io/learn-english/#/in-de) hoặc chọn đề ở **Thi thử → In đề này và phiếu trả lời**. Có thể in cả bộ, chỉ đề hoặc chỉ phiếu trên khổ A4. Trang in không hiện đáp án, điểm, ghi chú hay lời giải; mở trang không bắt đầu thi thử. [Hướng dẫn luyện tô phiếu](docs/hanoi.md#luyện-trên-giấy).
+
 ## Sổ lỗi sai
 
 [Sổ lỗi sai](https://nana-learn.github.io/learn-english/#/so-loi) gom câu sai và trống từ các đề đã nộp. Chọn một dạng hoặc trộn tối đa 5 câu, tự trả lời trước khi xem lại đáp án và lời giải. Tạm dừng rồi tiếp tục được ngay cả sau khi tải lại trang. Điểm gốc không đổi. [Quy tắc chọn câu và lịch ôn](docs/hanoi.md#sổ-lỗi-sai).
@@ -61,6 +65,7 @@ Nguồn đề tham khảo: Loigiaihay.com và *Bộ đề luyện thi vào lớp
 
 - `web/course.js`, `grammar.js`, `words.js`: nội dung học và ôn. `web/exams.js`: bộ đề đã biên tập. `web/paper.js` và `web/hanoi-paper.js`: hai đề tự luyện. `web/training.js` và `web/trainer.js`: quy tắc thi thử, đồng hồ, phiếu trả lời và sửa lỗi. `web/library.js`: danh mục, sinh lựa chọn từ vựng và quy tắc tính điểm. `web/app.js`: giao diện, điều hướng và lưu tiến độ.
 - `web/review.js`: lịch ôn dùng chung cho cụm từ và sổ lỗi sai, lập danh sách lỗi từ đáp án mà không cần tải nội dung các đề. `web/notebook.js`: giao diện, lưu phiên ôn và lịch riêng ở `learn-english:hanoi:notebook:v1`. Lượt ôn chỉ tải nội dung đề khi cần hiển thị câu hỏi.
+- `web/print.js`, `web/print.css`: bản in 10 đề đủ điều kiện thi thử và phiếu riêng 40 câu, có thể lưu PDF từ trình duyệt. Mã luyện chỉ dùng để ghép đề với phiếu.
 - `web/drills.js`: hai bộ bài tự soạn cho từng dạng. `web/skills.js`: tạo bài theo mã dạng, tổng hợp kết quả đã nộp và xếp thứ tự ôn tập. Giữ nguyên thứ tự A/B khi biên tập để không đổi khóa tiến độ.
 - `web/contrast-bank.js` và `web/contrasts.js`: 48 cặp ngữ cảnh, gợi ý, liên kết từ hai đề Hà Nội và báo cáo theo cặp. Giữ nguyên vị trí câu và cách trộn phương án để bài làm cũ vẫn có nghĩa.
 - `web/language.js`: thử A–D trong cả câu hoặc hội thoại, kể cả câu có hai chỗ trống. Dùng được ở 419 câu trong kho đề và 16 câu luyện dạng. Khi thi thử chỉ xem câu hoàn chỉnh sau khi nộp; không tự điền đáp án cho câu thảo luận.
