@@ -44,6 +44,9 @@ for (const [, id] of app.matchAll(/\$\('([\w-]+)'\)/g)) {
 }
 const { activities, tracks, units, grammar, words, emptyAttempt, missingIndex, score, restoreAttempt, choiceLetters } =
   runInContext('({ activities, tracks, units, grammar, words, emptyAttempt, missingIndex, score, restoreAttempt, choiceLetters })', context);
+const {wordExamples,exampleLines,exampleForms} = runInContext('({wordExamples,exampleLines,exampleForms})',context);
+assert.equal(wordExamples.length,12);
+assert.equal(new Set(wordExamples.flat().map(card=>card.line)).size,266);
 assert.equal(activities.size, 227);
 assert.equal(grammar.length, 30);
 assert.equal(tracks.exams.length, 51);
@@ -56,10 +59,17 @@ for (const [i,u] of units.entries()) {
   assert(u.grammar.length && u.grammar.every(id => grammar[id-1]));
   assert(activities.has(`unit-${i+1}`));
   const quiz = activities.get(`vocab-${i+1}`);
+  assert.equal(exampleLines[i].split('\n').length,words[i].length);
   words[i].forEach(([term,ipa,meaning], j) => {
     const q = quiz.questions[j];
     assert(term && ipa && meaning && q.prompt.includes(term) && q.prompt.includes(ipa));
     assert.equal(q.choices['ABCD'.indexOf(q.key)], meaning);
+    const card = wordExamples[i][j];
+    assert.equal(q.example,card);
+    assert.equal(card.entry,term);
+    assert.equal(card.answer.toLowerCase(),(exampleForms[card.term]?.[0] || card.term).toLowerCase());
+    assert.equal(card.line.split('[').length,2);
+    assert(!/[\[\]]/.test(card.sentence) && card.sentence.includes(card.answer));
   });
 }
 for (let i=1; i<=4; i++) assert(activities.get(`review-${i}`).lesson.story);

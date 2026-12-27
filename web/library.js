@@ -160,7 +160,8 @@ words.forEach((list, index) => {
   for (let i = 0; i < questions.length; i += 6) {
     parts.push({ title: `Nhóm ${parts.length+1}`, instruction: 'Chọn nghĩa tiếng Việt phù hợp.', questions: questions.slice(i, i+6) });
   }
-  addActivity('words', `vocab-${index+1}`, units[index].title, `Từ vựng · Unit ${index+1}`, parts);
+  const quiz = addActivity('words', `vocab-${index+1}`, units[index].title, `Từ vựng · Unit ${index+1}`, parts);
+  quiz.questions.forEach((q,j) => q.example = wordExamples[index][j]);
 });
 for (const [id,title,parts] of [
   ['practice','Đề tự luyện 01',sections],

@@ -187,6 +187,12 @@ Các mã đề 011 (2025) và 019 (2026) có bốn vị trí cần điền câu 
 
 Phương pháp đọc trước và sau chỗ trống, gạch chân từ liên kết và đọc lại toàn đoạn tham khảo [Cambridge English, B1 Preliminary for Schools Reading Part 4, tr. 1–4](https://www.cambridgeenglish.org/images/563304-B1-Preliminary-for-Schools-Reading-Part-4.pdf#page=4). Website áp dụng cách đọc, không dùng số câu hay ngữ liệu của bài thi Cambridge. Đây là hoạt động luyện tập, không phải dự báo cấu trúc thi năm tới.
 
+## Đọc từ trong câu
+
+Trong [Từ vựng](https://nana-learn.github.io/learn-english/#/words), bấm **Ví dụ** để đọc và nghe cách dùng từng từ. Có thể bật **Tìm cả trong câu ví dụ**. Chẳng hạn, tìm *observe* và so sánh *observe the custom* ở Unit 4 với *observe the birds* ở Unit 10. Cùng động từ nhưng một bên là giữ phong tục, một bên là quan sát. Sau khi nộp bài luyện nghĩa, em cũng có thể nghe câu dưới từng lời giải.
+
+Ví dụ được tự viết, không phải câu trích SGK. Trang giữ tên mục từ cũ và chú thích hai trường hợp: thức ăn thừa thường dùng dạng số nhiều [leftovers](https://dictionary.cambridge.org/dictionary/english/leftover), và tên ngành thường gặp là [agricultural engineering](https://dictionary.cambridge.org/dictionary/english/agricultural-engineering). Tham khảo [British Council về dùng thẻ từ](https://learnenglishteens.britishcouncil.org/exams/grammar-vocabulary-exams/word-cards).
+
 ## Ôn cụm từ trong ngữ cảnh
 
 Vào **Từ vựng → Ôn cụm từ vào 10** (`#/phrases`). Ví dụ, nếu em sai câu 6 hoặc 8 của mã 019, sau khi nộp có thể mở lượt luyện riêng cho *set a goal* hoặc *cut down on*. Câu luyện dùng ngữ liệu mới, không lặp nguyên câu thi. Tự nhớ cả cụm trước, sau đó xử lí câu trắc nghiệm để phân biệt nghĩa, giới từ và dạng từ trong tình huống khác.

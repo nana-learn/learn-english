@@ -254,12 +254,17 @@ document.addEventListener('click', event => {
 function normalize(s) {
   return s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ','d');
 }
+function exampleSentence(card) {
+  return `<p lang="en">${mark(card.line)}</p>${card.note ? `<p>${escapeText(card.note)}</p>` : ''}
+    ${speechButton(card.sentence,'Nghe cả câu')}`;
+}
 function vocabulary(unit) {
   $('listing').innerHTML = `<a class="result-row" href="#/phrases"><span><b>Ôn cụm từ vào 10</b><br>Gõ từ trí nhớ, rồi làm trắc nghiệm trong ngữ cảnh mới.</span><b>Mở sổ cụm từ →</b></a>
     <section class="block"><h2>Tra từ</h2>
     <div class="filters"><input id="search" type="search" aria-label="Tra từ" placeholder="Tìm bằng tiếng Anh hoặc tiếng Việt…">
     <select id="filter" aria-label="Chủ đề"><option value="0">Tất cả Unit</option>
       ${units.map((u,i) => `<option value="${i+1}">Unit ${i+1} · ${u.title}</option>`).join('')}</select></div>
+    <label class="search-examples"><input type="checkbox" id="in-examples">Tìm cả trong câu ví dụ</label>
     <div id="matches" aria-live="polite"></div><div id="dictionary"></div></section>`;
   $('filter').value = String(unit);
   const defaultResume = $('resume').innerHTML;
@@ -268,21 +273,34 @@ function vocabulary(unit) {
     const selection = Number($('filter').value);
     $('resume').innerHTML = selection ? resumeLink(tracks.words[selection-1]) : defaultResume;
     let count = 0;
-    $('dictionary').innerHTML = words.map((list,i) => {
+    const includeExamples = $('in-examples').checked;
+    $('dictionary').innerHTML = wordExamples.map((list,i) => {
       if (selection && i+1 !== selection) return '';
-      const found = list.filter(([term,,vi]) => normalize(term+' '+vi).includes(query));
+      const found = list.filter(card => normalize(`${card.entry} ${card.meaning} ${includeExamples ? card.sentence : card.answer}`).includes(query));
       if (!found.length) return '';
       count += found.length;
       return `<section class="word-group"><div class="row"><h3><a href="#/unit-${i+1}">Unit ${i+1} · ${units[i].title}</a></h3>
         ${badge(tracks.words[i])}<a class="pill" href="#/vocab-${i+1}">Luyện ${list.length} từ →</a>
         <a class="pill" href="#/phrases/${i+1}">Luyện ${phraseBank[i].length} cụm →</a></div>
-        ${found.map(([term,ipa,vi]) => `<div class="word"><b lang="en">${term}</b><span>${ipa}</span><span>${vi}</span>
-          ${speechButton(term.split(' (')[0], 'Nghe')}</div>`).join('')}</section>`;
+        ${found.map((card,j) => {
+          const open = !!query && includeExamples;
+          const id = `example-${i}-${j}`;
+          return `<div class="word"><b lang="en">${escapeText(card.entry)}</b><span>${card.ipa}</span><span>${escapeText(card.meaning)}</span>
+            <div class="word-actions">${speechButton(card.term,'Nghe')}<button class="audio" type="button" data-example aria-expanded="${open}" aria-controls="${id}">Ví dụ</button></div>
+            <div id="${id}" class="word-example" ${open?'':'hidden'}>${exampleSentence(card)}</div></div>`;
+        }).join('')}</section>`;
     }).join('');
     $('matches').textContent = count ? `${count} mục từ` : 'Không có từ phù hợp. Thử bỏ bộ lọc hoặc tìm từ ngắn hơn.';
   }
+  $('dictionary').onclick = event => {
+    const button = event.target.closest('[data-example]');
+    if (!button) return;
+    const example = $(button.getAttribute('aria-controls'));
+    example.hidden = !example.hidden;
+    button.setAttribute('aria-expanded',String(!example.hidden));
+  };
   $('search').oninput = search;
-  $('filter').onchange = search;
+  $('filter').onchange = $('in-examples').onchange = search;
   search();
 }
 
@@ -324,6 +342,7 @@ function feedback(q, selected, multiple = false) {
     ${line('Lưu ý về đề', d?.note)}
     ${d?.reference ? line('Đáp án tham khảo', d.reference) : ''}
     <p>${escapeText(q.why)}</p>
+    ${q.example ? `<div class="word-example">${exampleSentence(q.example)}</div>` : ''}
     ${q.evidence ? `<p><b>Dẫn chứng:</b> <q lang="en">${escapeText(q.evidence)}</q></p>` : ''}
     ${line('Lỗi', sentenceErrors[d?.traps?.[selected]] || signTraps[d?.signTraps?.[selected]]?.[0])}
     ${line(`Phương án ${selected}`, d?.other?.[selected])}
@@ -348,7 +367,7 @@ function renderQuestion(q, index, data, {vocabulary = false, sentence = false, r
       <strong>${letter}</strong><span lang="${vocabulary ? 'vi' : 'en'}">${choice}</span></label>`;
     return listen ? pronunciationChoice(label, q, index, i, data) : label;
   }).join('') : `<textarea name="${index}" maxlength="1200" aria-label="Bài viết câu ${index+1}" rows="3" placeholder="Viết câu trả lời bằng tiếng Anh…">${escapeText(selected || '')}</textarea>`;
-  return `<fieldset id="q${index}" ${data.graded && !sentence && !reader && !listen ? 'disabled' : ''}>
+  return `<fieldset id="q${index}" ${data.graded && !sentence && !reader && !listen && !vocabulary ? 'disabled' : ''}>
     <legend><b>Câu ${index+1}${note ? ' · '+note : ''}</b><span lang="en">${mark(sign ? sign.ask : q.prompt)}</span></legend>
     ${sign ? signStimulus(sign, data.graded ? q.detail?.highlights : undefined) : ''}
     ${sentence ? comparisonBar(pair) : ''}

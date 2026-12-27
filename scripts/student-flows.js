@@ -66,6 +66,14 @@ async function studentFlows() {
   const first = find('.today-next').hash;
   await load(true);
   check(find('.today-next').hash === first,'Lost the daily plan');
+  await go('words');
+  check(count('.word-example') === 266,'Missing glossary examples');
+  type('#search','shape the clay');
+  check(!find('.word-example'),'Example search should be optional');
+  click('#in-examples');
+  check(find('.word-example:not([hidden]) u').textContent === 'artisan','Wrong example after filtering');
+  click('[data-example]');
+  check(find('.word-example').hidden,'Example did not collapse');
   await go('drills');
   check(count('.skill-tile') === 11,'Missing Hanoi skill');
   for (const id of ['language','ordering','reading','pronunciation','cloze','cohesion','sentences','signs']) {

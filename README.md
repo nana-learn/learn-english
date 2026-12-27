@@ -6,7 +6,7 @@ Website tĩnh hỗ trợ học sinh lớp 9 học theo chủ đề *Global Succe
 
 - **Bài học:** 12 Unit và 4 Review. Từng Unit có giải thích bằng tiếng Việt, ví dụ, phát âm, đoạn nghe đọc, nhiệm vụ nói và viết, câu hỏi và liên kết ôn tập.
 - **Ngữ pháp và kĩ năng:** 30 chuyên đề, 90 câu vận dụng. Mỗi bài có giải thích, ví dụ, lưu ý lỗi dễ mắc và cách chữa.
-- **Từ vựng:** 266 mục từ theo Unit. Tra từ tiếng Anh hoặc tiếng Việt không dấu, nghe phát âm và luyện chọn nghĩa.
+- **[Từ vựng](https://nana-learn.github.io/learn-english/#/words):** 266 mục từ theo Unit, mỗi mục có ví dụ tự soạn và nút nghe cả câu. Tra từ bằng tiếng Anh hoặc tiếng Việt không dấu, tìm cả trong ví dụ và luyện chọn nghĩa.
 - **Ôn cụm từ vào 10** (`#/phrases`): 48 cụm theo 12 Unit, mỗi cụm có một câu gõ từ trí nhớ và một câu trắc nghiệm trong ngữ cảnh khác. Có thể ôn theo Unit hoặc từ câu đã làm sai.
 - **[Luyện dạng](https://nana-learn.github.io/learn-english/#/drills):** 22 bài ngắn, 80 câu mới cho 11 dạng trong đề Hà Nội. Mỗi dạng có bài A và B với ngữ liệu khác nhau. Bài đọc chỉ ra bằng chứng, bài điền từ cho xem lại đoạn hoàn chỉnh sau khi nộp.
 - **[Ngôn ngữ và giao tiếp](https://nana-learn.github.io/learn-english/#/language):** 96 câu trong 12 bài. Mỗi cặp dùng lại bốn phương án nhưng đổi ngữ cảnh và đáp án. [Đối chiếu dấu hiệu và cách dùng](docs/hanoi.md#ngôn-ngữ-và-giao-tiếp) sau khi nộp cả hai lượt.
@@ -74,6 +74,7 @@ Nguồn đề tham khảo: Loigiaihay.com và *Bộ đề luyện thi vào lớp
 ## Dữ liệu và kiểm tra
 
 - `web/course.js`, `grammar.js`, `words.js`: nội dung học và ôn. `web/exams.js`: bộ đề đã biên tập. `web/paper.js`, `web/hanoi-paper.js` và `web/diagnostic.js`: ba đề tự luyện. `web/training.js` và `web/trainer.js`: quy tắc thi thử, đồng hồ, phiếu trả lời và sửa lỗi. `web/library.js`: danh mục, sinh lựa chọn từ vựng và quy tắc tính điểm. `web/app.js`: giao diện, điều hướng và lưu tiến độ.
+- `web/word-examples.js`: 266 câu ví dụ, mỗi câu đánh dấu mục từ bằng ngoặc vuông. Giữ cùng thứ tự với `web/words.js` để không đổi các lựa chọn đã lưu. Có ghi chú khi dạng trong câu khác dạng ở mục từ.
 - `web/review.js`: lịch ôn dùng chung cho cụm từ và sổ lỗi sai, lập danh sách lỗi từ đáp án mà không cần tải nội dung các đề. `web/notebook.js`: giao diện, lưu phiên ôn và lịch riêng ở `learn-english:hanoi:notebook:v1`. Lượt ôn chỉ tải nội dung đề khi cần hiển thị câu hỏi.
 - `web/sheet.js`: kiểm tra bốn cột phiếu giấy, chấm theo mã luyện và lưu riêng mỗi mã ở `learn-english:hanoi:sheet:v1:<mã bài>`. Không tải nội dung đề cho đến lúc xem lời giải.
 - `web/print.js`, `web/print.css`: bản in 11 đề đủ điều kiện thi thử và phiếu riêng 40 câu, có thể lưu PDF từ trình duyệt. Mã luyện chỉ dùng để ghép đề với phiếu.
