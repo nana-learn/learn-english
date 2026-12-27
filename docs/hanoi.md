@@ -18,7 +18,9 @@ Hà Nội tổ chức bài Ngoại ngữ năm 2026 theo hình thức trắc nghi
 
 1. Đặt đồng hồ 60 phút riêng. Ghi số báo danh giả để luyện, chép mã luyện từ trang đầu và tô mỗi chữ số theo cột. Không cần nhập tên hay số báo danh trên website.
 2. Tô kín một ô A–D cho mỗi câu. Khi đổi đáp án, tẩy sạch ô cũ. Sau mỗi nhóm, kiểm tra lại số thứ tự để phát hiện tô lệch hàng.
-3. Trước khi hết giờ, soát mã, các ô bỏ trống và câu tô hai ô. Sau khi hoàn thành, có thể mở đúng đề trong kho để kiểm tra lời giải. In đề không thay đổi kết quả trên máy.
+3. Trước khi hết giờ, soát mã, các ô bỏ trống và câu tô hai ô. Sau khi hoàn thành, vào [Chấm phiếu giấy](https://nana-learn.github.io/learn-english/#/cham-phieu) và chọn đúng mã luyện ở đầu đề. In đề không thay đổi kết quả trên máy.
+
+Nhập từng cột theo chiều dọc. Ví dụ `ABC-DXABCD` có 10 vị trí: câu thứ 4 bỏ trống, câu thứ 6 tô nhiều ô. Không bỏ qua vị trí nào khi nhập, vì sẽ làm lệch các câu phía sau. Bấm vào số câu để sửa đúng kí tự. Chấm theo đáp án của bản luyện; mỗi câu đúng 0,25 điểm, `-` và `X` đều được 0 nhưng được thống kê riêng. Chọn số câu trong kết quả để đọc lời giải hoặc **Làm lại** để tự sửa trước khi xem đáp án. Mỗi mã lưu một phiếu mới nhất trên trình duyệt, tách khỏi thi thử và kho đề. Không tải ảnh lên và không nhập thông tin cá nhân.
 
 Đây là phiếu tự soạn để luyện, **không phải mẫu chính thức hoặc phiếu chấm máy**. Mã luyện do trang quy ước. Khi dự thi, làm theo giấy báo thi và hướng dẫn của cán bộ coi thi. Tham khảo [thông báo hình thức thi Ngoại ngữ năm 2026](https://cms.baochinhphu.vn/cong-bo-mon-thi-thu-3-vao-lop-10-tai-ha-noi-10226012917352571.htm) và [hướng dẫn ghi, tô phiếu của Trường Nguyễn Tất Thành](https://ntthnue.edu.vn/huong-dan-cach-ghi-va-to-phieu-tra-loi-trac-nghiem-ki-thi-vao-lop-10-nam-2026-4702).
 

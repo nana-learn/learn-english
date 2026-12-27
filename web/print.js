@@ -57,7 +57,7 @@ function answerPage(paper) {
     }).join('')}</div>`).join('')}</div>
     <div class="sheet-score">Đã kiểm tra: □ Số báo danh　□ Mã luyện　□ Câu trống　□ Câu tô hai ô<br>
       Số câu đúng: ........ / 40　 × 0,25 = ........ / 10　 ·　 Thời gian còn lại: ........ phút</div>
-    <p class="sheet-foot">Phiếu tự soạn, không phải mẫu của Sở. Khi đi thi, làm theo hướng dẫn của cán bộ coi thi.</p></section>`;
+    <p class="sheet-foot">Tự chấm: nana-learn.github.io/learn-english/#/cham-phieu<br>Phiếu tự soạn, không phải mẫu của Sở. Khi đi thi, làm theo hướng dẫn của cán bộ coi thi.</p></section>`;
 }
 function showPrint(root,paper,part) {
   document.title = `Mã luyện ${practiceCode(paper)} · ${paper.title}`;
@@ -68,6 +68,7 @@ function showPrint(root,paper,part) {
     <select id="print-select">${mockPapers.map(p => `<option value="${p.id}" ${p===paper?'selected':''}>${practiceCode(p)} · ${escapeText(p.title)}</option>`).join('')}</select>
     <div class="print-links">${modes.map(([value,title]) => `<a href="${printPath(paper,value)}" aria-current="${value===part?'page':'false'}">${title}</a>`).join('')}
       <button type="button" class="primary" id="print-now">In / Lưu PDF</button></div>
+    <a class="drill-link" href="${sheetPath(paper)}">Nhập đáp án sau khi làm trên giấy · Mã ${practiceCode(paper)} →</a>
     <p class="note">Chọn khổ A4 dọc. Nếu có, tắt đầu trang và chân trang của trình duyệt. Không in đáp án, lời giải hay bài làm đã lưu. Không khởi động đồng hồ thi thử.</p></section>
     ${part === 'phieu' ? '' : questionBooklet(paper)}${part === 'de' ? '' : answerPage(paper)}`;
   $('print-now').onclick = () => window.print();

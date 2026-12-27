@@ -112,7 +112,7 @@ function catalog(track, selectedUnit) {
       <select id="collection" aria-label="Bộ đề"><option value="all">Tất cả đề</option>
       <option value="school">Đề trường và đề mẫu 2026–2027</option><option value="practice">Practice Tests · 60 phút</option>
       <option value="mixed">Practice Tests · 90 phút</option><option value="original">Đề trước đây và đề tự luyện</option></select></div>
-      <div class="practice-links"><a class="mock-link" href="#/in-de">In đề và phiếu trả lời →</a>
+      <div class="practice-links"><a class="mock-link" href="#/in-de">In đề và phiếu trả lời →</a><a class="mock-link" href="#/cham-phieu">Chấm phiếu giấy →</a>
         ${guidedTracks.map(id => `<a class="mock-link" href="#/${id}">${headings[id][1]} →</a>`).join('')}</div>
       <div id="exam-list"></div>
       <p class="note">Nguồn: bộ đề luyện thi 2026–2027 của Academic English — Thầy Hà và các đề do Loigiaihay.com tổng hợp. Đây là bản luyện tập đã biên tập, không phải đáp án chính thức. Biển báo dùng chữ hoặc hình vẽ lại kèm mô tả. Câu thảo luận không tính điểm.</p>`;
@@ -301,11 +301,11 @@ function study() {
     ${lesson.speak ? `<p><b>Luyện nói · </b>${lesson.speak}</p><p><b>Luyện viết · </b>${lesson.write}</p>` : ''}`;
 }
 
-function feedback(q, selected) {
+function feedback(q, selected, multiple = false) {
   const d = q.detail;
   const correct = q.key === selected;
   const verdict = !q.choices ? 'Câu mẫu' : q.key === '?' ? 'Cùng phân tích · Không tính điểm' :
-    correct ? `Đúng · ${q.key}` : `${selected ? 'Bạn chọn ' + selected : 'Bỏ trống'} · Đáp án ${q.key}`;
+    correct ? `Đúng · ${q.key}` : `${multiple ? 'Tô nhiều ô' : selected ? 'Bạn chọn ' + selected : 'Bỏ trống'} · Đáp án ${q.key}`;
   const color = !scored(q) ? 'neutral' : correct ? 'right' : 'wrong';
   const line = (label, value) => value ? `<p><b>${label}:</b> ${escapeText(value)}</p>` : '';
   const other = Object.entries(d?.other || {}).filter(([letter]) => letter !== selected)
@@ -343,7 +343,7 @@ function renderQuestion(q, index, data, {vocabulary = false, sentence = false, r
     ${sign ? signStimulus(sign, data.graded ? q.detail?.highlights : undefined) : ''}
     ${sentence ? comparisonBar(pair) : ''}
     ${vocabulary ? speechButton(q.prompt.split(' /')[0].split(' (')[0], 'Nghe từ') : ''}
-    ${inputs}${language && data.graded ? languageReview(q,selected) : ''}${data.graded ? feedback(q, selected) : ''}
+    ${inputs}${language && data.graded ? languageReview(q,selected) : ''}${data.graded ? feedback(q, selected, data.multiple) : ''}
   </fieldset>`;
 }
 function updateProgress() {
@@ -533,7 +533,7 @@ async function route() {
   $('audio-status').textContent = '';
   const [id, n, source] = location.hash.slice(2).split('/');
   const activity = activities.get(id);
-  const training = ['thi-thu','sua-loi','so-loi','in-de'].includes(id);
+  const training = ['thi-thu','sua-loi','so-loi','in-de','cham-phieu'].includes(id);
   const track = id === 'phrases' ? 'words' : training ? 'thi-thu' : activity?.track || (Object.hasOwn(tracks,id) ? id : 'course');
   const tab = guidedTracks.includes(track) ? 'drills' : track;
   document.querySelectorAll('#tabs a').forEach(link => link.setAttribute('aria-current', link.hash === '#/'+tab ? 'page' : 'false'));

@@ -5,6 +5,7 @@ const trainer = (() => {
   const prefix = 'learn-english:hanoi:timed:v1:';
   let interval, stopTracking, generation = 0;
   const notebook = createNotebook(root, ready, question);
+  const sheets = createSheetChecker(root, ready, question, correction);
 
   function saveRun(paper, run) {
     records.set(paper.id, run);
@@ -60,6 +61,7 @@ const trainer = (() => {
       <select id="mock-reserve">${checkMinutes.map(n => `<option value="${n}" ${n === 5 ? 'selected' : ''}>${n ? `${n} phút` : 'Không nhắc'}</option>`).join('')}</select>
       <button class="primary" id="mock-start">Bắt đầu thi · 60 phút</button>
       <a id="mock-print" class="mock-link">In đề này và phiếu trả lời →</a>
+      <a href="#/cham-phieu" class="mock-link">Chấm phiếu đã làm trên giấy →</a>
       <p class="note">Chỉ dùng đề đủ 40 câu A–D, không có câu tranh luận. Điểm thi thử lưu riêng với <a href="#/exams">luyện đề không bấm giờ</a>.</p></div></section>
       ${completed.length ? `<section class="block"><h2>Kết quả thi thử gần nhất theo đề</h2>${completed.map(p => {
         const run = getRun(p);
@@ -299,9 +301,8 @@ const trainer = (() => {
       };
     }
   }
-  function correction(paper, answers, timed) {
+  function correction(paper, answers, back) {
     const queue = missedQuestions(paper, answers);
-    const back = timed ? `#/thi-thu/${paper.id}` : `#/${paper.id}`;
     let cursor = 0, correct = 0;
     const data = emptyAttempt(paper);
     document.title = `Sửa lỗi · ${paper.title}`;
@@ -335,6 +336,7 @@ const trainer = (() => {
     const [,mode,id,origin] = location.hash.split('/');
     const active = activePaper();
     if (!active && mode === 'so-loi') return notebook.open(id === 'luot');
+    if (!active && mode === 'cham-phieu') return sheets.open(id,origin);
     if (!active && mode === 'in-de') {
       const target = mockPapers.find(p => p.id === (id || 'hanoi-02'));
       if (!target || !['','de','phieu'].includes(origin || '')) return hub();
@@ -348,7 +350,7 @@ const trainer = (() => {
     if (!run && (timed || !attempt(paper).graded)) return hub();
     if (!await ready(paper)) return;
     if (active || mode === 'thi-thu') showPaper(paper, run);
-    else correction(paper, (run || attempt(paper)).answers, timed);
+    else correction(paper, (run || attempt(paper)).answers, timed ? `#/thi-thu/${paper.id}` : `#/${paper.id}`);
   }
   window.addEventListener('storage', event => {
     if (event.key !== null && !event.key.startsWith(prefix)) return;
