@@ -8,6 +8,7 @@ const dayReasons = {
   weak:'Dạng cần củng cố theo kết quả đề đã nộp.',
   mix:'Luyện trong tình huống mới, không chỉ nhớ chữ cái.',
   words:'Tự nhớ cụm từ rồi vận dụng trong câu mới.',
+  spelling:'Gõ từ tiếng Anh còn thiếu trong câu ví dụ.',
   basics:'Ôn cấu trúc và kiểm tra bằng ba câu ngắn.',
 };
 function dayKey(now) {
@@ -17,6 +18,7 @@ function dayKey(now) {
 function taskMinutes(id) {
   if (id === 'so-loi') return 10;
   if (id === 'phrases') return 6;
+  if (id === 'recall') return 5;
   const a = activities.get(id);
   if (!a) return 0;
   if (a.track === 'drills') return Math.max(4,a.count+1);
@@ -34,7 +36,7 @@ function restoreDay(raw,now) {
   }
   return total <= raw.minutes ? {day:raw.day,minutes:raw.minutes,steps} : null;
 }
-function dailyPlan({now,minutes,rows,phrases,errors,guides,getAttempt,started}) {
+function dailyPlan({now,minutes,rows,phrases,recall = {},errors,guides,getAttempt,started}) {
   const budget = dayBudgets.includes(minutes) ? minutes : 20;
   const steps = [];
   let remaining = budget;
@@ -47,10 +49,12 @@ function dailyPlan({now,minutes,rows,phrases,errors,guides,getAttempt,started}) 
   const tasks = Object.keys(guides).flatMap(track=>tracks[track]);
   if (errors.active) add('so-loi','resume');
   if (phrases.active) add('phrases','resume');
+  if (recall.active) add('recall','resume');
   for (const row of rows) if (row.started) add(row.next.id,'resume');
   for (const a of tasks) if (started(a)) add(a.id,'resume');
   if (errors.due) add('so-loi','due');
   if (phrases.due) add('phrases','due');
+  if (recall.due) add('recall','due');
   for (const row of rows) if (row.due) add(row.next.id,'due');
   if (errors.fresh) add('so-loi','errors');
 
@@ -67,7 +71,9 @@ function dailyPlan({now,minutes,rows,phrases,errors,guides,getAttempt,started}) 
     if (target) add(target.id,'weak');
     if (steps.some(s => s.reason === 'weak')) break;
   }
+  if (recall.weak) add('recall','spelling');
   if (phrases.fresh) add('phrases','words');
+  if (recall.fresh && !phrases.fresh) add('recall','spelling');
   for (const row of focus) {
     if (row.next && !row.dueAt) add(row.next.id,'mix');
     if (remaining < 4 || steps.length === 4) break;
@@ -119,11 +125,12 @@ const today = (() => {
     }
     const errors = trainer.notebookStatus(now);
     const phrases = phrasePractice.status(now);
+    const recall = recallPractice.status(now);
     const saved = read(now);
     let plan = saved;
     if (!plan || minutes !== undefined) {
       const report = skillReport(tracks.exams,attempt,trainer.timedAttempt,trainer.sheetAttempt);
-      plan = dailyPlan({now,minutes,rows:skillPlan(report,attempt,now),phrases,errors,guides,getAttempt:attempt,started:startedActivity});
+      plan = dailyPlan({now,minutes,rows:skillPlan(report,attempt,now),phrases,recall,errors,guides,getAttempt:attempt,started:startedActivity});
       save(plan);
     }
     const completed = plan.steps.filter(s=>s.done).length;
@@ -136,11 +143,15 @@ const today = (() => {
       <div class="row" role="group" aria-label="Thời gian dành cho buổi học">${dayBudgets.map(n => `<button data-budget="${n}" aria-pressed="${plan.minutes===n}">${n} phút</button>`).join('')}</div>`;
     const steps = plan.steps.map((step,i) => {
       const activity = activities.get(step.id);
-      const retry = step.id === 'so-loi';
-      const title = activity ? (activity.track === 'drills' ? activity.label : activity.title) : retry ? 'Sổ lỗi sai' : 'Ôn cụm từ';
-      const link = activity ? step.id : retry && errors.active ? 'so-loi/luot' : !retry && phrases.active ? 'phrases/session' : step.id;
-      const note = activity ? `${activity.count} câu` : retry ? `Tối đa ${mistakeBatchSize} câu${errors.due ? ` · ${errors.due} đến hạn` : ''}` :
-        phrases.due ? `${phrases.due} cụm đến hạn` : `Tối đa ${dailyPhraseCount} cụm`;
+      const sessions = {
+        'so-loi':['Sổ lỗi sai',errors,'so-loi/luot',mistakeBatchSize,'câu'],
+        phrases:['Ôn cụm từ',phrases,'phrases/session',dailyPhraseCount,'cụm'],
+        recall:['Nhớ từ trong câu',recall,'recall/session',recallSize,'từ'],
+      };
+      const [name,status,resume,size,noun] = sessions[step.id] || [];
+      const title = activity ? (activity.track === 'drills' ? activity.label : activity.title) : name;
+      const link = status?.active ? resume : step.id;
+      const note = activity ? `${activity.count} câu` : `Tối đa ${size} ${noun}${status.due ? ` · ${status.due} đến hạn` : ''}`;
       return `<a class="result-row today-step ${step === next ? 'today-next' : ''}" href="#/${link}"><span>
         <small>${step.done ? '✓ Đã xong' : `Bước ${i+1} · ${taskMinutes(step.id)} phút`}</small>
         <h3>${title}</h3><span class="note">${step.done ? 'Đã hoàn thành trong buổi này.' : `${dayReasons[step.reason]} · ${note}`}</span></span>

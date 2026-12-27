@@ -33,6 +33,8 @@ export function checkDay(context) {
   assert.equal(due.steps[0].reason,'due');
   const missed = dailyPlan({...base,errors:{fresh:3},minutes:10});
   assert.equal(missed.steps[0].id,'so-loi');
+  assert.equal(dailyPlan({...base,recall:{active:true}}).steps[0].id,'recall');
+  assert.equal(dailyPlan({...base,recall:{due:1}}).steps[0].id,'recall');
   const reading = rows.find(row=>row.type==='reading');
   const weak = dailyPlan({...base,rows:[{...reading,priority:5,next:null}],minutes:10});
   assert.equal(weak.steps[0].id,'doc-1');

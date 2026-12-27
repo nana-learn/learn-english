@@ -241,7 +241,7 @@ label.comparing { box-shadow:inset 4px 0 #d89225; }
 .solution summary { font-weight:650; padding:8px 0; }
 .solution .passage { background:var(--mint); }
 .solution u { font-weight:bold; color:var(--green); }
-#phrase-page .mock-start { margin-top:16px; }
+#phrase-page .mock-start,#recall-page .mock-start { margin-top:16px; }
 .mock-picker a.primary { display:block; margin-top:12px; text-align:center; text-decoration:none; }
 #phrase-page .mock-picker .note { margin-top:8px; }
 .phrase-counts { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
@@ -252,10 +252,10 @@ label.comparing { box-shadow:inset 4px 0 #d89225; }
 .phrase-step { overflow-wrap:anywhere; }
 .phrase-step progress { margin-top:16px; }
 .phrase-step .passage { font-size:1.35rem; }
-.phrase-step label[for=phrase-entry] { padding:0; border:0; color:var(--green); margin-top:20px; font-weight:650; }
-#phrase-entry { width:100%; min-width:0; padding:13px; font:inherit; border:1px solid #9cb7ad; border-radius:10px; }
+.phrase-step label[for=phrase-entry],.phrase-step label[for=recall-entry] { padding:0; border:0; color:var(--green); margin-top:20px; font-weight:650; }
+#phrase-entry,#recall-entry { width:100%; min-width:0; padding:13px; font:inherit; border:1px solid #9cb7ad; border-radius:10px; }
 .phrase-step .actions { margin-top:22px; flex-wrap:wrap; }
-#check-phrase { margin-left:auto; }
+#check-phrase,#recall-submit { margin-left:auto; }
 .phrase-step .audio { margin-top:12px; }
 .clue-scores { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px; }
 .clue-scores span { padding:9px 12px; border:1px solid var(--line); background:white; border-radius:12px; font-size:.91rem; }
@@ -420,7 +420,7 @@ label.comparing { box-shadow:inset 4px 0 #d89225; }
   #welcome [data-budget] { padding:10px 8px; }
   .filters { flex-direction:column; }
   .filters input[type=search],.filters select { width:100%; max-width:100%; flex:none; }
-  #phrase-page .mock-start h1 { font-size:1.75rem; }
+  #phrase-page .mock-start h1,#recall-page .mock-start h1 { font-size:1.75rem; }
   .phrase-step .passage { padding:14px; font-size:1.17rem; }
   .card { padding:14px 45px 18px 17px; }
   .card h3 { margin:5px 0; }

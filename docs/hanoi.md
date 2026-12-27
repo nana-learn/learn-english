@@ -191,6 +191,10 @@ Phương pháp đọc trước và sau chỗ trống, gạch chân từ liên k�
 
 Trong [Từ vựng](https://nana-learn.github.io/learn-english/#/words), bấm **Ví dụ** để đọc và nghe cách dùng từng từ. Có thể bật **Tìm cả trong câu ví dụ**. Chẳng hạn, tìm *observe* và so sánh *observe the custom* ở Unit 4 với *observe the birds* ở Unit 10. Cùng động từ nhưng một bên là giữ phong tục, một bên là quan sát. Sau khi nộp bài luyện nghĩa, em cũng có thể nghe câu dưới từng lời giải.
 
+Sau khi luyện chọn nghĩa, mở [Nhớ từ trong câu](https://nana-learn.github.io/learn-english/#/recall) để làm theo chiều ngược lại. Mỗi lượt tối đa 5 từ. Dựa vào nghĩa tiếng Việt, chữ cái đầu và câu có chỗ trống, tự gõ mục từ tiếng Anh. Nếu chưa nhớ, bấm **Chưa nhớ** để xem mẫu. Chỉ sau khi kiểm tra mới có phiên âm và nút nghe cả câu. Có thể chọn riêng một Unit hoặc ôn những từ đã chọn sai nghĩa trong bài đã nộp.
+
+Lịch ưu tiên từ đến hạn trước từ mới. Sai hoặc bỏ qua thì hẹn lại sau 10 phút; trả lời đúng khi đến hạn thì hẹn lại sau 1, 3, 7 rồi 14 ngày. Từ trùng giữa các Unit vẫn giữ ngữ cảnh và lịch riêng. Bài tập kiểm tra mục từ đích chứ không chấm mọi cách dịch. Một số biến thể như *counsellor/counselor* và *aluminium/aluminum* đều được chấp nhận. Đây là hoạt động bổ trợ, không phải phần thi tự luận. Tham khảo [nghiên cứu về nhớ nghĩa và nhớ dạng từ](https://www.jstage.jst.go.jp/article/katejournal/30/0/30_11/_article/-char/en), không dùng các khoảng ôn này để dự đoán kết quả thi.
+
 Ví dụ được tự viết, không phải câu trích SGK. Trang giữ tên mục từ cũ và chú thích hai trường hợp: thức ăn thừa thường dùng dạng số nhiều [leftovers](https://dictionary.cambridge.org/dictionary/english/leftover), và tên ngành thường gặp là [agricultural engineering](https://dictionary.cambridge.org/dictionary/english/agricultural-engineering). Tham khảo [British Council về dùng thẻ từ](https://learnenglishteens.britishcouncil.org/exams/grammar-vocabulary-exams/word-cards).
 
 ## Ôn cụm từ trong ngữ cảnh

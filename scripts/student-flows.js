@@ -74,6 +74,17 @@ async function studentFlows() {
   check(find('.word-example:not([hidden]) u').textContent === 'artisan','Wrong example after filtering');
   click('[data-example]');
   check(find('.word-example').hidden,'Example did not collapse');
+  await go('recall/1'); click('#recall-start');
+  await waitFor(()=>find('#recall-entry'),'word recall session');
+  check(!find('#recall-page .audio,#recall-page .feedback'),'Word leaked before recall');
+  type('#recall-entry','ARTISAN');
+  await load(true);
+  check(find('#recall-entry').value === 'ARTISAN','Recall draft lost');
+  click('#recall-submit');
+  check(find('#recall-page .feedback.right .word-example u').textContent === 'artisan','Wrong recall target');
+  click('#recall-submit'); click('#recall-skip');
+  check(find('#recall-page .feedback.wrong'),'Skipped word not marked for review');
+  layout();
   await go('drills');
   check(count('.skill-tile') === 11,'Missing Hanoi skill');
   for (const id of ['language','ordering','reading','pronunciation','cloze','cohesion','sentences','signs']) {

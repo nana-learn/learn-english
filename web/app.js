@@ -259,7 +259,8 @@ function exampleSentence(card) {
     ${speechButton(card.sentence,'Nghe cả câu')}`;
 }
 function vocabulary(unit) {
-  $('listing').innerHTML = `<a class="result-row" href="#/phrases"><span><b>Ôn cụm từ vào 10</b><br>Gõ từ trí nhớ, rồi làm trắc nghiệm trong ngữ cảnh mới.</span><b>Mở sổ cụm từ →</b></a>
+  $('listing').innerHTML = `<a class="result-row" href="#/recall"><span><b>Nhớ từ trong câu</b><br>Đọc nghĩa và ví dụ, tự gõ từ còn thiếu trước khi xem mẫu.</span><b>Ôn 5 từ →</b></a>
+    <a class="result-row" href="#/phrases"><span><b>Ôn cụm từ vào 10</b><br>Gõ từ trí nhớ, rồi làm trắc nghiệm trong ngữ cảnh mới.</span><b>Mở sổ cụm từ →</b></a>
     <section class="block"><h2>Tra từ</h2>
     <div class="filters"><input id="search" type="search" aria-label="Tra từ" placeholder="Tìm bằng tiếng Anh hoặc tiếng Việt…">
     <select id="filter" aria-label="Chủ đề"><option value="0">Tất cả Unit</option>
@@ -281,6 +282,7 @@ function vocabulary(unit) {
       count += found.length;
       return `<section class="word-group"><div class="row"><h3><a href="#/unit-${i+1}">Unit ${i+1} · ${units[i].title}</a></h3>
         ${badge(tracks.words[i])}<a class="pill" href="#/vocab-${i+1}">Luyện ${list.length} từ →</a>
+        <a class="pill" href="#/recall/${i+1}">Gõ từ trong câu →</a>
         <a class="pill" href="#/phrases/${i+1}">Luyện ${phraseBank[i].length} cụm →</a></div>
         ${found.map((card,j) => {
           const open = !!query && includeExamples;
@@ -318,7 +320,7 @@ function study() {
   if (lesson.grammar) {
     const n = Number(item.id.split('-')[1]);
     $('related').innerHTML = `<small>Học cùng bài này</small><a href="#/words/${n}">Tra ${words[n-1].length} từ · Unit ${n}</a>
-      <a href="#/vocab-${n}">Luyện từ vựng</a><a href="#/phrases/${n}">Cụm từ · Unit ${n}</a><a href="#/cap-${n}">Cặp ngữ cảnh · Unit ${n}</a><a href="#/bien-${n}">Biển và tin nhắn · Unit ${n}</a><a href="#/xep-${n}">Xếp câu · Unit ${n}</a><a href="#/dien-${n}">Điền từ · Unit ${n}</a><a href="#/doc-${n}">Luyện đọc · Unit ${n}</a><a href="#/ghep-${n}">Ghép đoạn · Unit ${n}</a><a href="#/cau-${n}">Luyện câu · Unit ${n}</a>${lesson.grammar.map(g => `<a href="#/grammar-${g}">${grammar[g-1].title}</a>`).join('')}`;
+      <a href="#/vocab-${n}">Luyện từ vựng</a><a href="#/recall/${n}">Gõ từ · Unit ${n}</a><a href="#/phrases/${n}">Cụm từ · Unit ${n}</a><a href="#/cap-${n}">Cặp ngữ cảnh · Unit ${n}</a><a href="#/bien-${n}">Biển và tin nhắn · Unit ${n}</a><a href="#/xep-${n}">Xếp câu · Unit ${n}</a><a href="#/dien-${n}">Điền từ · Unit ${n}</a><a href="#/doc-${n}">Luyện đọc · Unit ${n}</a><a href="#/ghep-${n}">Ghép đoạn · Unit ${n}</a><a href="#/cau-${n}">Luyện câu · Unit ${n}</a>${lesson.grammar.map(g => `<a href="#/grammar-${g}">${grammar[g-1].title}</a>`).join('')}`;
   }
   $('study').innerHTML = `${lesson.rule ? `<h2>${lesson.focus}</h2><p>${lesson.rule}</p>
     <div class="example"><p lang="en">${lesson.example}</p>${speechButton(lesson.example, 'Nghe ví dụ')}</div>` : ''}
@@ -451,6 +453,8 @@ function renderPart(showMissing = false) {
     }
     $('result').insertAdjacentHTML('beforeend', guideLink(group,item.track));
     $('result').insertAdjacentHTML('beforeend', phrasePractice.resultLink(item, state.answers) + today.backLink(item.id));
+    if (item.track === 'words') $('result').insertAdjacentHTML('beforeend',
+      `<a class="drill-link" href="#/recall/${item.id.split('-')[1]}">Thử gõ từ trong câu mới →</a>`);
   }
   updateProgress();
 }
@@ -564,18 +568,21 @@ async function route() {
   const [id, n, source] = location.hash.slice(2).split('/');
   const activity = activities.get(id);
   const training = ['thi-thu','sua-loi','so-loi','in-de','cham-phieu'].includes(id);
-  const track = id === 'phrases' ? 'words' : training ? 'thi-thu' : activity?.track || (Object.hasOwn(tracks,id) ? id : 'course');
+  const vocabularyMode = id === 'phrases' || id === 'recall';
+  const track = vocabularyMode ? 'words' : training ? 'thi-thu' : activity?.track || (Object.hasOwn(tracks,id) ? id : 'course');
   const tab = id === 'today' || guidedTracks.includes(track) ? 'drills' : track;
   document.querySelectorAll('#tabs a').forEach(link => link.setAttribute('aria-current', link.hash === '#/'+tab ? 'page' : 'false'));
   const notice = $('paper-load');
   notice.hidden = true;
   trainer.stop();
   phrasePractice.stop();
-  $('catalog').hidden = training || id === 'phrases' || !!activity;
+  recallPractice.stop();
+  $('catalog').hidden = training || vocabularyMode || !!activity;
   $('activity').hidden = true;
   window.scrollTo(0,0);
-  if (training || id === 'phrases') {
+  if (training || vocabularyMode) {
     $('lesson').replaceChildren();
+    if (id === 'recall') return recallPractice.open(n);
     return training ? trainer.open() : phrasePractice.open(n, source);
   }
   if (id === 'today') return today.open();
@@ -599,6 +606,10 @@ async function route() {
 }
 // A paper retaken in another tab must not keep an obsolete notebook session.
 window.addEventListener('storage', event => {
+  if (event.key === recallPractice.storageKey || event.key === null) {
+    recallPractice.refresh();
+    if (location.hash.startsWith('#/recall')) route();
+  }
   const changed = tracks.exams.filter(p => event.key === null || p.storageKey === event.key);
   for (const paper of changed) attempts.delete(paper.id);
   if (changed.length && location.hash.startsWith('#/so-loi')) route();
