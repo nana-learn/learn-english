@@ -67,7 +67,7 @@ function clozeWord(q, letter) {
   if (!text) return '___';
   // Source papers use several notations for zero article. Never insert the
   // English instruction “no article” as if it were the missing words.
-  return /^(?:ø|no article|[xø]?\s*\(no article\))$/i.test(text) ? '∅' : text;
+  return /^(?:ø|no articles?|[xø🗶]?\s*\(no article\))$/iu.test(text) ? '∅' : text;
 }
 // Show the current sentence rather than stopping at the neighbouring gaps.
 // A connector at the beginning of a sentence also needs the preceding idea.

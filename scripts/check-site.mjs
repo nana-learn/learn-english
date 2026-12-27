@@ -14,6 +14,7 @@ import { checkOrder } from './check-order.mjs';
 import { checkSigns } from './check-signs.mjs';
 import { checkNotebook } from './check-notebook.mjs';
 import { checkPacing } from './check-pacing.mjs';
+import { checkLanguage } from './check-language.mjs';
 
 const [root = fileURLToPath(new URL('../web/', import.meta.url)), version] = process.argv.slice(2);
 const read = name => readFileSync(join(root, name), 'utf8');
@@ -180,6 +181,7 @@ checkPronunciation(context);
 checkCloze(context);
 checkOrder(context);
 checkSigns(context);
+checkLanguage(context);
 for (const item of activities.values()) {
   const { id, groups, questions } = item;
   assert(item.title && item.label && item.count > 0, id);
@@ -281,4 +283,4 @@ const mixedPaper = activities.get('hn26-36');
 const errors = missedQuestions(mixedPaper, mixedPaper.questions.map(() => null));
 assert.equal(errors.length, mixedPaper.count);
 assert(errors.every(i => i < 28 && mixedPaper.questions[i].key !== '?'));
-console.log(`OK: ${activities.size} activities + 48 phrase pairs, 2,958 prompts, 50 papers, ${mockPapers.length} mock options; signs, sentence ordering, context blanks, pronunciation models, reading evidence, sentence comparisons, gap boards, grading, deadlines, pacing, mistake notebook and review schedules passed.`);
+console.log(`OK: ${activities.size} activities + 48 phrase pairs, 2,958 prompts, 50 papers, ${mockPapers.length} mock options; language previews, signs, sentence ordering, context blanks, pronunciation models, reading evidence, sentence comparisons, gap boards, grading, deadlines, pacing, mistake notebook and review schedules passed.`);

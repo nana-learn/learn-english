@@ -110,7 +110,8 @@ const trainer = (() => {
       ${passage ? `<details class="stimulus" open><summary>Ngữ liệu đi kèm</summary><div class="passage" lang="en">${mark(passage)}</div></details>` : ''}${context}
       ${order ? `<details class="order-preview" open><summary>Đọc đoạn đã chữa</summary><div class="passage" lang="en">${orderParagraph(group,order,data,true,true)}</div></details>` : ''}
       ${renderQuestion(paper.questions[index], index, data, {
-        sentence:data.graded && isSentenceGroup(group), pronunciation:isPronunciationGroup(group), signs:group.type === 'signs',
+        sentence:data.graded && isSentenceGroup(group), pronunciation:isPronunciationGroup(group),
+        signs:group.type === 'signs', language:isLanguageGroup(group),
       })}`;
   }
   function answerSheet(paper, run) {

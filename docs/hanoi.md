@@ -43,6 +43,16 @@ Sau khi chữa lỗi trong một đề, vào [Luyện dạng](https://nana-learn
 
 **Căn cứ biên soạn:** [Phân tích đề Hà Nội 2026 trên VTV](https://vtv.vn/de-thi-va-dap-an-mon-tieng-anh-vao-lop-10-ha-noi-nam-2026-100260530162032529.htm) nhấn mạnh cụm từ cố định, cụm động từ và việc thay đổi cách hỏi sắp xếp câu. [Pan & Rickard (2018), tổng quan về vận dụng sau luyện tập](https://doi.org/10.1037/bul0000151) cho thấy lợi ích phụ thuộc cách đặt câu hỏi và bối cảnh. Các cặp A/B dùng tình huống khác nhau thay vì chỉ đảo đáp án. Mốc 24 giờ, công thức xếp bài và câu hỏi là lựa chọn của website, không phải quy định thi hay kết luận về khoảng ôn tối ưu.
 
+## Ngôn ngữ và giao tiếp
+
+Mã 011 năm 2025 có 8 câu ở vị trí 3–10, còn mã 019 năm 2026 có 8 câu ở vị trí 15–22. Ngoài ngữ pháp và từ vựng, hai đề còn yêu cầu nhận biết mục đích giao tiếp. Chẳng hạn ở câu 6 mã 011, người nói vừa thất bại nên cần được động viên; ở câu 18 mã 019, người nói vừa cảm ơn nên cần lời đáp phù hợp.
+
+Trong kho đề và hai bài [Ngôn ngữ A](https://nana-learn.github.io/learn-english/#/drill-language-a), [Ngôn ngữ B](https://nana-learn.github.io/learn-english/#/drill-language-b), bấm chữ cái ở hàng **Thử trong câu** để đọc trọn câu với lựa chọn đó. Bấm lại để xem chỗ trống. Chỉ nút tròn mới ghi đáp án. Với câu 10 mã 011, kiểm tra cả chủ ngữ số ít *the cost* và động từ của mệnh đề sau. Dấu ∅ nghĩa là không thêm mạo từ. Sau khi chấm, đối chiếu câu đã chọn với câu đúng. Không hiện công cụ thử khi đang thi và không tự điền câu thảo luận.
+
+Đã đánh dấu rõ vị trí cần điền ở `hn26-06` câu 12, `hn26-15` câu 5, `hn26-22` câu 5, `hn26-27` câu 9, `hn26-30` câu 5 và 8, `hn26-34` câu 10 và 12, `hn26-38` câu 12. Không thay thứ tự phương án hoặc đáp án.
+
+Tham khảo [VTV về đề Hà Nội 2026](https://vtv.vn/de-thi-va-dap-an-mon-tieng-anh-vao-lop-10-ha-noi-nam-2026-100260530162032529.htm) · [British Council: Choose the correct option](https://learnenglishteens.britishcouncil.org/exams/grammar-vocabulary-exams/choose-correct-option) · [Cambridge English, Learning language in chunks](https://www.cambridgeenglish.org/Images/765399-learning-language-in-chunks.pdf#page=17).
+
 ## Biển báo và tin nhắn
 
 Đối chiếu theo đúng mã đề: ở [011 năm 2025](https://navi.edu.vn/thu-vien/wp-content/uploads/2025/06/de-thi-tuyen-sinh-lop-10-mon-tieng-anh-nam-2025-2026-so-gddt-ha-noi.pdf), câu 29 hỏi về phí túi nhựa, câu 30 về tin nhắn của Emma. Trong [019 năm 2026](https://img.loigiaihay.com/picture/share_img/2026/0601/de-thi-vao-10-mon-anh-ha-noi-2026-co-dap-an-va-loi-giai-chi-tiet-1780308804.pdf), câu 35 yêu cầu hiểu lời nhắc báo cho nhân viên an ninh khi thấy túi không có người trông, câu 36 là thông báo tại sân chơi. Không suy ra rằng mỗi năm bắt buộc có một biển giao thông và một tin nhắn.

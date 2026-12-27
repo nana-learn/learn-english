@@ -223,7 +223,7 @@ document.addEventListener('click', event => {
     save();
     return;
   }
-  const compare = event.target.closest('.compare-bar button');
+  const compare = event.target.closest('.compare-bar[data-pair] button');
   if (compare) return toggleComparison(compare);
   const button = event.target.closest('[data-say]');
   if (!button) return;
@@ -325,7 +325,7 @@ function feedback(q, selected) {
       ${line('Dịch', d.translation)}${line('Dẫn chứng', d.evidence)}${other}
       ${line('Dễ nhầm', d.trap)}${line('Ghi nhớ', d.remember)}</details>` : ''}</div>`;
 }
-function renderQuestion(q, index, data, {vocabulary = false, sentence = false, reader = false, pronunciation = false, signs = false} = {}) {
+function renderQuestion(q, index, data, {vocabulary = false, sentence = false, reader = false, pronunciation = false, signs = false, language = false} = {}) {
   const selected = data.answers[index];
   const sign = signs && signParts(q);
   const manual = !scored(q);
@@ -346,7 +346,7 @@ function renderQuestion(q, index, data, {vocabulary = false, sentence = false, r
     ${sign ? signStimulus(sign, data.graded ? q.detail?.highlights : undefined) : ''}
     ${sentence ? comparisonBar(pair) : ''}
     ${vocabulary ? speechButton(q.prompt.split(' /')[0].split(' (')[0], 'Nghe từ') : ''}
-    ${inputs}${data.graded ? feedback(q, selected) : ''}
+    ${inputs}${language && data.graded ? languageReview(q,selected) : ''}${data.graded ? feedback(q, selected) : ''}
   </fieldset>`;
 }
 function updateProgress() {
@@ -381,7 +381,7 @@ function renderPart(showMissing = false) {
     matching ? '<div id="gap-board"></div>' :
     cloze ? '<div id="cloze-board"></div>' : '';
   const options = {vocabulary:item.track === 'words', sentence:isSentenceGroup(group),
-    pronunciation:isPronunciationGroup(group), signs:group.type === 'signs'};
+    pronunciation:isPronunciationGroup(group), signs:group.type === 'signs', language:isLanguageGroup(group)};
   const solution = cloze && state.graded ? completedPassage(group) : '';
   const related = group.tip && activities.get(group.tip[1]);
   const help = !related ? '' : state.graded
@@ -399,6 +399,7 @@ function renderPart(showMissing = false) {
   const changed = () => { save(); updateProgress(); };
   if (order) mountOrdering($('order-board'), group, order, state, changed);
   if (options.signs) mountSignTools($('lesson'), group, state, save);
+  if (options.language && !state.graded) mountLanguageChecks($('lesson'),group);
   if (reading) mountReader($('reader'), group, state, save);
   if (matching) mountGapBoard($('gap-board'), group, state, changed);
   if (cloze) mountCloze($('cloze-board'), group, state, changed, item.track === 'cloze', showMissing);

@@ -213,6 +213,11 @@ footer { padding-block:30px; flex-wrap:wrap; }
 .compare-bar p:empty { display:none; }
 label.comparing { box-shadow:inset 4px 0 #d89225; }
 .word-change { background:var(--gold); color:var(--ink); border-radius:3px; font-weight:650; }
+.trying mark,.language-review mark { background:var(--gold); border-radius:3px; color:var(--ink); }
+.language-review { padding:13px 16px; background:#f0f7f4; border-left:3px solid var(--green); margin-top:14px; }
+.language-review p { font:1.13rem/1.6 Georgia,serif; white-space:pre-line; margin-top:6px; }
+.language-review > p mark { background:transparent; color:var(--green); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.language-review details[open] p { padding-bottom:6px; }
 .solution summary { font-weight:650; padding:8px 0; }
 .solution .passage { background:var(--mint); }
 .solution u { font-weight:bold; color:var(--green); }
