@@ -44,7 +44,7 @@ const studyTips = {
 };
 const letters = 'ABCD';
 const activities = new Map();
-const tracks = { course: [], grammar: [], words: [], drills: [], cohesion: [], sentences: [], reading: [], pronunciation: [], exams: [] };
+const tracks = { course: [], grammar: [], words: [], drills: [], cloze: [], cohesion: [], sentences: [], reading: [], pronunciation: [], exams: [] };
 
 function addActivity(track, id, title, label, parts, lesson = null, paper = null) {
   let start = 0;
@@ -96,6 +96,7 @@ function score(item, answers) {
 }
 function emptyAttempt(item) {
   const data = { part: 0, answers: item.questions.map(() => null), graded: false };
+  if (item.groups.some(isCloze)) data.cloze = clozeDraft(item);
   if (item.reader) data.reader = readerProgress(item.reader);
   if (item.track === 'pronunciation') data.notes = pronunciationNotes(item);
   return data;
@@ -107,6 +108,7 @@ function restoreAttempt(item, data) {
         typeof data.answers[i] === 'string' && data.answers[i].length <= 1200))) return emptyAttempt(item);
   const graded = data.graded === true && missingIndex(item, data.answers) < 0;
   const saved = { part: data.part, answers: data.answers, graded };
+  if (item.groups.some(isCloze)) saved.cloze = clozeDraft(item, data.cloze);
   if (item.reader) saved.reader = readerProgress(item.reader, data.reader);
   if (item.track === 'pronunciation') saved.notes = pronunciationNotes(item, data.notes);
   if (item.track === 'drills' && graded && Number.isSafeInteger(data.submittedAt) && data.submittedAt > 0) {

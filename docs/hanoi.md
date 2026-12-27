@@ -24,6 +24,22 @@ Sau khi chữa lỗi trong một đề, vào [Luyện dạng](https://nana-learn
 
 **Căn cứ biên soạn:** [Phân tích đề Hà Nội 2026 trên VTV](https://vtv.vn/de-thi-va-dap-an-mon-tieng-anh-vao-lop-10-ha-noi-nam-2026-100260530162032529.htm) nhấn mạnh cụm từ cố định, cụm động từ và việc thay đổi cách hỏi sắp xếp câu. [Pan & Rickard (2018), tổng quan về vận dụng sau luyện tập](https://doi.org/10.1037/bul0000151) cho thấy lợi ích phụ thuộc cách đặt câu hỏi và bối cảnh. Các cặp A/B dùng tình huống khác nhau thay vì chỉ đảo đáp án. Mốc 24 giờ, công thức xếp bài và câu hỏi là lựa chọn của website, không phải quy định thi hay kết luận về khoảng ôn tối ưu.
 
+## Điền từ theo ngữ cảnh
+
+Ở [mã 011 năm 2025](https://navi.edu.vn/thu-vien/wp-content/uploads/2025/06/de-thi-tuyen-sinh-lop-10-mon-tieng-anh-nam-2025-2026-so-gddt-ha-noi.pdf), thông báo có 4 ô (13–16) và đoạn văn có 6 ô (19–24). Ở [mã 019 năm 2026](https://img.loigiaihay.com/picture/share_img/2026/0601/de-thi-vao-10-mon-anh-ha-noi-2026-co-dap-an-va-loi-giai-chi-tiet-1780308804.pdf), hai phần này ở 5–8 và 29–34. Cả hai bản đều dành 10/40 câu cho hai dạng này. Đây là quan sát từ đề đã có, không phải dự báo. Trong bản luyện mã 019, câu 33 vẫn là câu thảo luận, không tính điểm.
+
+Vào [Điền từ theo ngữ cảnh](https://nana-learn.github.io/learn-english/#/cloze), chọn một trong 12 bài tự soạn theo Unit. Ví dụ, mở [bài 1](https://nana-learn.github.io/learn-english/#/dien-1) để phân biệt *on Saturday morning* với *in the morning* hoặc [bài 7](https://nana-learn.github.io/learn-english/#/dien-7) để luyện cặp *from … to* và *between … and*.
+
+1. Đọc lướt toàn văn. Chọn số ô, thử gõ một từ, một cụm hoặc loại từ em nghĩ còn thiếu. Bật **Manh mối** nếu cần. Ví dụ, khi gặp *___ down on plastic waste*, hãy nhìn cả *down on* và nghĩ tới mục tiêu giảm rác. Nhấn Enter hoặc **Xem A–D**; có thể bỏ qua bước gõ.
+2. Thử từng phương án và đọc lại câu. Mỗi ô có một bộ lựa chọn riêng nên có thể dùng cùng chữ cái ở nhiều ô, khác với **Ghép đoạn văn**. Dấu ∅ nghĩa là không thêm mạo từ. Chỉ đáp án A–D tính điểm. Phần dự đoán là ghi chú tự đối chiếu, không bị chấm sai nếu em diễn đạt khác.
+3. Nộp bài, bấm **Xem bài em điền** để đối chiếu với đoạn đã chữa. Dấu ? thay cho ô thảo luận, không tự gán đáp án. Trở về danh mục để xem lỗi theo 9 nhóm: giới từ, mạo từ, lượng từ, từ loại, động từ, cụm từ, quan hệ ý, cấu trúc câu và nghĩa trong ngữ cảnh. Mở ô sai hoặc luyện bài khác còn câu cùng nhóm chưa trả lời. Chỉ 12 bài đã nộp trong mục này được dùng để tổng hợp.
+
+Nếu sai câu có cụm từ đã liên kết, bấm **Ôn cụm liên quan đến câu sai** trong kết quả để tự nhớ lại và dùng cụm trong ngữ cảnh khác. Ví dụ, [bài 3](https://nana-learn.github.io/learn-english/#/dien-3) có *cut down on* ở ô 2 và *pay attention to* ở ô 5. Ghi chú dự đoán không đưa từ vào lịch ôn; trang chỉ xét đáp án A–D đã nộp và không nhân đôi cụm gặp ở nhiều bài. Tham khảo [British Council: Words that go together](https://learnenglishteens.britishcouncil.org/exams/grammar-vocabulary-exams/words-go-together).
+
+Trong 50 đề luyện và 4 bài luyện dạng tương ứng, A–D hiện sẵn khi bắt đầu. Chọn **Che A–D và dự đoán** để thử trước. Riêng mã 011 và 019 có thêm manh mối cho từng ô tính điểm. Khi thi thử, trang giữ nguyên văn bản có ô trống, không đưa dự đoán, manh mối hay lựa chọn từ lượt luyện vào bài thi. Khi xem lại hoặc sửa lỗi, chỉ ô đang được chữa được điền đáp án sau khi kiểm tra, tránh lộ đáp án các ô khác.
+
+**Căn cứ biên soạn:** [Giáo dục và Thời đại nhận xét đề Hà Nội 2026](https://giaoducthoidai.vn/de-tieng-anh-thi-vao-lop-10-ha-noi-on-dinh-cau-truc-nang-cap-do-kho-post779865.html) · [Cambridge English, B1 Preliminary for Schools Reading Part 5, bước 5–6](https://www.cambridgeenglish.org/images/563305-B1-Preliminary-for-Schools-Reading-Part-5.pdf#page=2) về dự đoán trước khi xem các lựa chọn, kiểm tra từ xung quanh và đọc lại văn bản hoàn chỉnh. Trang chỉ vận dụng cách học, không áp dụng định dạng chấm thi Cambridge.
+
 ## Phát âm và trọng âm
 
 Trong [mã 011 năm 2025](https://www.izone.edu.vn/blog/de-thi-mon-anh-tuyen-sinh-vao-10-ha-noi-2025/), phát âm ở câu 1–2, trọng âm ở câu 11–12. [Mã 019 năm 2026](https://img.loigiaihay.com/picture/share_img/2026/0601/de-thi-vao-10-mon-anh-ha-noi-2026-co-dap-an-va-loi-giai-chi-tiet-1780308804.pdf) đặt trọng âm ở câu 1–2, phát âm ở câu 27–28. Ngoài đuôi từ, hai mã này còn hỏi cách đọc chữ *a* và chữ *h*. Đây là đối chiếu đề đã có, không phải dự báo. Câu 2 mã 019 vẫn là câu thảo luận do lỗi bản chép.

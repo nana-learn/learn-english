@@ -17,12 +17,15 @@ for (const [type, sets] of Object.entries(drillSets)) {
   drillPairs.set(type, pair);
 }
 
-// Match a gap by its printed number, not by its position in the paragraph.
-function completedDrillText(group) {
-  if (!['cloze', 'notice', 'fill'].includes(group.type)) return '';
-  return group.passage.replace(/\((\d+)\) ___/g, (_, n) => {
-    const q = group.questions[Number(n)-1];
-    return `[${q.choices[letters.indexOf(q.key)]}]`;
+// Printed numbers are absolute in a full paper. In a one-question retry never
+// disclose any of the other answers, even when the current one is graded.
+function completedPassage(group, onlyIndex) {
+  if (!isCloze(group) && group.type !== 'fill') return '';
+  return group.passage.replace(/\((\d+)\)\s*___/g, (gap,n) => {
+    const index = Number(n)-1;
+    if (onlyIndex !== undefined && onlyIndex !== index) return gap;
+    const q = group.questions[index-group.start];
+    return scored(q) ? `[${clozeWord(q,q.key)}]` : '[?]';
   });
 }
 
@@ -58,7 +61,7 @@ function drillPlan(type, getAttempt, now) {
   const pending = pair.filter(a => !getAttempt(a).graded);
   const started = pending.find(a => {
     const data = getAttempt(a);
-    return data.answers.some(Boolean) || hasReadingMarks(data);
+    return data.answers.some(Boolean) || hasReadingMarks(data) || hasClozeDraft(data);
   });
   const finished = pair.find(a => getAttempt(a).graded);
   const last = finished && getAttempt(finished).submittedAt;

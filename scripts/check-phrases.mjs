@@ -51,6 +51,21 @@ export function checkPhrases(context) {
   vocabRun.answers[4] = vocabRun.answers[4] === 'A' ? 'B' : 'A';
   const vocabMiss = phrasePriorities(a => a === vocab ? vocabRun : emptyAttempt(a), () => null);
   assert.deepEqual([...vocabMiss], ['cut-down-on']);
+  // A prediction is not an exam answer, and two misses on the same phrase
+  // must still result in one item in the review queue.
+  const cloze = activities.get('dien-3');
+  const contextRun = emptyAttempt(cloze);
+  contextRun.cloze.guesses[1] = 'off';
+  const fromCloze = a => a === cloze ? contextRun : emptyAttempt(a);
+  assert.equal(phrasePriorities(fromCloze, () => null).size, 0);
+  contextRun.answers = cloze.questions.map(q => q.key);
+  contextRun.graded = true;
+  assert.equal(phrasePriorities(fromCloze, () => null).size, 0);
+  contextRun.answers[1] = contextRun.answers[4] = 'A';
+  const otherCloze = activities.get('dien-9');
+  const repeated = {...emptyAttempt(otherCloze), graded:true, answers:otherCloze.questions.map(q => q.key).with(9,'A')};
+  const fromBoth = a => a === otherCloze ? repeated : fromCloze(a);
+  assert.deepEqual([...phrasePriorities(fromBoth, () => null)], ['cut-down-on','pay-attention-to']);
   const study = emptyAttempt(activities.get('2026-019'));
   const getStudy = a => a.id === '2026-019' ? study : emptyAttempt(a);
   assert.equal(phrasePriorities(getStudy, () => null).size, 0);

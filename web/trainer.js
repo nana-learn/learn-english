@@ -89,12 +89,13 @@ const trainer = (() => {
   }
   function question(paper, index, data) {
     const group = paper.groups.findLast(g => g.start <= index);
+    const passage = data.graded && isCloze(group) ? completedPassage(group,index) : group.passage;
     // A second ordering question often refers to sentences printed in the first one.
     const prior = group.type === 'order' && index !== group.start ? group.questions[0] : null;
     const context = prior ? `<details open><summary>Ngữ cảnh câu ${group.start+1}</summary>
       <div class="passage" lang="en">${mark(prior.prompt)}\n${prior.choices.map((x,i) => `${letters[i]}. ${mark(x)}`).join('\n')}</div></details>` : '';
     return `<small>${group.title} · Câu ${group.start+1}–${group.start+group.questions.length}</small><p class="instruction">${group.instruction}</p>
-      ${group.passage ? `<details class="stimulus" open><summary>Ngữ liệu đi kèm</summary><div class="passage" lang="en">${mark(group.passage)}</div></details>` : ''}${context}
+      ${passage ? `<details class="stimulus" open><summary>Ngữ liệu đi kèm</summary><div class="passage" lang="en">${mark(passage)}</div></details>` : ''}${context}
       ${renderQuestion(paper.questions[index], index, data, {
         sentence:data.graded && isSentenceGroup(group), pronunciation:isPronunciationGroup(group),
       })}`;
@@ -123,6 +124,7 @@ const trainer = (() => {
         return `<div class="weak-skill"><button data-jump="${errors[0]}">${group.title} · ${errors.length} câu cần xem</button>
           <div>${link ? `<a href="#/${link}">Ôn ${activities.get(link).title} →</a>` : ''}${drillLink(group.type)}
             ${isPronunciationGroup(group) ? '<a href="#/pronunciation">Luyện phát âm và trọng âm →</a>' : ''}
+            ${isCloze(group) ? '<a href="#/cloze">Điền từ theo ngữ cảnh →</a>' : ''}
             ${group.type === 'reading' ? '<a href="#/reading">Đọc tìm dẫn chứng →</a>' : ''}
             ${group.type === 'fill' ? '<a href="#/cohesion">Ghép đoạn có manh mối →</a>' : ''}
             ${isSentenceGroup(group) ? '<a href="#/sentences">Luyện phân biệt câu →</a>' : ''}</div></div>`;

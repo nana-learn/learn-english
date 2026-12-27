@@ -9,6 +9,7 @@ import { checkGaps } from './check-gaps.mjs';
 import { checkSentences } from './check-sentences.mjs';
 import { checkReading } from './check-reading.mjs';
 import { checkPronunciation } from './check-pronunciation.mjs';
+import { checkCloze } from './check-cloze.mjs';
 
 const [root = fileURLToPath(new URL('../web/', import.meta.url)), version] = process.argv.slice(2);
 const read = name => readFileSync(join(root, name), 'utf8');
@@ -35,7 +36,7 @@ for (const [, id] of app.matchAll(/\$\('([\w-]+)'\)/g)) {
 }
 const { activities, tracks, units, grammar, words, emptyAttempt, missingIndex, score, restoreAttempt, choiceLetters } =
   runInContext('({ activities, tracks, units, grammar, words, emptyAttempt, missingIndex, score, restoreAttempt, choiceLetters })', context);
-assert.equal(activities.size, 178);
+assert.equal(activities.size, 190);
 assert.equal(grammar.length, 30);
 assert.equal(tracks.exams.length, 50);
 assert.equal(new Set(Array.from(activities.values(), a => a.storageKey)).size, activities.size);
@@ -55,7 +56,7 @@ for (const [i,u] of units.entries()) {
 }
 for (let i=1; i<=4; i++) assert(activities.get(`review-${i}`).lesson.story);
 for (const t of grammar) assert(t.rule && t.example && t.trap && t.questions.length >= 3);
-const counts = { course: 52, grammar: 90, words: 266, drills: 80, cohesion: 48, sentences: 48, reading: 72, pronunciation: 48, exams: 1990 };
+const counts = { course: 52, grammar: 90, words: 266, drills: 80, cloze: 120, cohesion: 48, sentences: 48, reading: 72, pronunciation: 48, exams: 1990 };
 for (const [track, list] of Object.entries(tracks)) {
   assert.equal(list.flatMap(a => a.questions).length, counts[track]);
 }
@@ -68,8 +69,8 @@ assert.equal(imported.reduce((n, a) => n + a.written, 0), 44);
 assert.equal(imported.reduce((n, a) => n + a.disputed, 0), 103);
 
 // Skill recommendations must not download the lazy papers or disclose unfinished results.
-const { hanoiFormat, drillPairs, skillReport, skillPlan, completedDrillText } = runInContext(
-  '({ hanoiFormat, drillPairs, skillReport, skillPlan, completedDrillText })', context);
+const { hanoiFormat, drillPairs, skillReport, skillPlan, completedPassage } = runInContext(
+  '({ hanoiFormat, drillPairs, skillReport, skillPlan, completedPassage })', context);
 assert.equal(drillPairs.size, 11);
 assert.equal(tracks.drills.length, 22);
 for (const [type, weight] of Object.entries(hanoiFormat)) {
@@ -81,7 +82,7 @@ for (const [type, weight] of Object.entries(hanoiFormat)) {
     assert.equal(group.type, type);
     assert.equal(round.count, weight);
     assert(activities.has(group.tip[1]));
-    const solved = completedDrillText(group);
+    const solved = completedPassage(group);
     if (['notice','cloze','fill'].includes(type)) {
       assert(solved && !solved.includes('___'), round.id);
       for (const q of group.questions) assert(solved.includes(`[${q.choices['ABCD'.indexOf(q.key)]}]`), round.id);
@@ -170,6 +171,7 @@ checkGaps(context);
 checkSentences(context);
 checkReading(context);
 checkPronunciation(context);
+checkCloze(context);
 for (const item of activities.values()) {
   const { id, groups, questions } = item;
   assert(item.title && item.label && item.count > 0, id);
@@ -271,4 +273,4 @@ const mixedPaper = activities.get('hn26-36');
 const errors = missedQuestions(mixedPaper, mixedPaper.questions.map(() => null));
 assert.equal(errors.length, mixedPaper.count);
 assert(errors.every(i => i < 28 && mixedPaper.questions[i].key !== '?'));
-console.log(`OK: ${activities.size} activities + 48 phrase pairs, 2,790 prompts, 50 papers, ${mockPapers.length} mock options; pronunciation models, reading evidence, sentence comparisons, gap boards, grading, deadlines and review schedules passed.`);
+console.log(`OK: ${activities.size} activities + 48 phrase pairs, 2,910 prompts, 50 papers, ${mockPapers.length} mock options; context blanks, pronunciation models, reading evidence, sentence comparisons, gap boards, grading, deadlines and review schedules passed.`);
