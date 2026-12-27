@@ -24,6 +24,21 @@ Sau khi chữa lỗi trong một đề, vào [Luyện dạng](https://nana-learn
 
 **Căn cứ biên soạn:** [Phân tích đề Hà Nội 2026 trên VTV](https://vtv.vn/de-thi-va-dap-an-mon-tieng-anh-vao-lop-10-ha-noi-nam-2026-100260530162032529.htm) nhấn mạnh cụm từ cố định, cụm động từ và việc thay đổi cách hỏi sắp xếp câu. [Pan & Rickard (2018), tổng quan về vận dụng sau luyện tập](https://doi.org/10.1037/bul0000151) cho thấy lợi ích phụ thuộc cách đặt câu hỏi và bối cảnh. Các cặp A/B dùng tình huống khác nhau thay vì chỉ đảo đáp án. Mốc 24 giờ, công thức xếp bài và câu hỏi là lựa chọn của website, không phải quy định thi hay kết luận về khoảng ôn tối ưu.
 
+## Đọc tìm dẫn chứng
+
+Mã 011 năm 2025 hỏi 6 câu về ngôn ngữ (31–36); mã 019 năm 2026 hỏi 6 câu về nghề nghiệp (9–14). Ví dụ, ở câu 10 mã 019, để biết *It* chỉ gì, đọc cả câu ngay trước đó và thử thay *It* bằng *technology*. Câu 9 lại yêu cầu **OPPOSITE**, còn câu 11 yêu cầu **CLOSEST**. Vị trí và nội dung có thể thay đổi giữa các mã đề; đây không phải dự báo năm tới.
+
+Vào [Đọc tìm dẫn chứng](https://nana-learn.github.io/learn-english/#/reading) để luyện 12 bài tự soạn, mỗi bài 6 câu. Có thể bắt đầu với [Unit 1](https://nana-learn.github.io/learn-english/#/doc-1) hoặc thử [Unit 12](https://nana-learn.github.io/learn-english/#/doc-12) về kĩ năng nghề nghiệp.
+
+1. Đọc lướt bằng **Mở rộng bài đọc**. Chọn số câu hỏi, thử **Che A–D** rồi tự nói câu trả lời trước khi xem phương án. **Cách tìm** gợi ý cách đọc theo loại câu hỏi.
+2. Mỗi dòng đánh số là một câu trong bài. Bấm vào tối đa hai dòng làm căn cứ. Bấm lại để bỏ, chọn dòng thứ ba để thay dòng đã chọn đầu tiên. Với ý chính hoặc suy luận, hãy đối chiếu thông tin ở nhiều nơi. Bấm **Hiện A–D** rồi chọn phương án. Tiến độ và các dòng đã chọn được lưu riêng cho từng câu trên trình duyệt.
+3. Nộp bài và bấm số dòng ở **Em chọn** hoặc **Gợi ý** để quay lại ngữ cảnh. Màu vàng chỉ dòng em đánh dấu, màu xanh là dẫn chứng gợi ý. Có thể có dẫn chứng phù hợp khác. **Chỉ đáp án A–D được tính điểm**, kể cả khi em không đánh dấu dòng nào.
+4. Xem lại từng câu sai theo 7 kĩ năng: ý chính, chi tiết, từ quy chiếu, nghĩa gần nhất, nghĩa trái ngược, đúng/sai theo bài và suy luận. Nhóm có tỉ lệ sai cao hơn hiển thị trước. Bảng này chỉ dùng kết quả đã nộp của 12 bài đọc, không gộp điểm thi thử hay bài dở.
+
+Có thể dùng công cụ ở phần đọc hiểu của [bài A](https://nana-learn.github.io/learn-english/#/drill-reading-a), [bài B](https://nana-learn.github.io/learn-english/#/drill-reading-b), hai đề tự luyện và mã [011](https://nana-learn.github.io/learn-english/#/2025-011), [019](https://nana-learn.github.io/learn-english/#/2026-019) trong kho đề. Khi **Thi thử**, không có gợi ý hay dấu đọc từ lượt luyện. Chỉ xem lời giải và dẫn chứng sau khi nộp.
+
+**Tham khảo:** [Lời giải mã 011 năm 2025](https://www.izone.edu.vn/blog/de-thi-mon-anh-tuyen-sinh-vao-10-ha-noi-2025/) · [Bản đề và lời giải mã 019 năm 2026](https://img.loigiaihay.com/picture/share_img/2026/0601/de-thi-vao-10-mon-anh-ha-noi-2026-co-dap-an-va-loi-giai-chi-tiet-1780308804.pdf) · [Cambridge English, B1 Preliminary for Schools Reading Part 3, bước 5–7](https://www.cambridgeenglish.org/images/563303-B1-Preliminary-for-Schools-Reading-Part-3.pdf#page=1) về tìm đoạn liên quan, gạch chân căn cứ và loại phương án sai · [British Council: Multiple choice](https://learnenglishteens.britishcouncil.org/exams/reading-exams/multiple-choice). Số dòng được đánh dấu và cách chia nhóm kĩ năng là lựa chọn luyện tập của trang, không phải quy tắc thi.
+
 ## Câu tương đương và dựng câu
 
 Mã 011 năm 2025 có hai câu tương đương ở vị trí 25–26 và hai câu dựng từ gợi ý ở 27–28. Trong mã 019 năm 2026, hai cặp này ở 3–4 và 23–24. Chẳng hạn, mã 019 yêu cầu nhận ra lời nhắc, giữ đúng chiều so sánh và nối hai ý bằng *whose* hoặc *so*. Đây là đối chiếu hai mã đề, không phải dự báo. [12 bài luyện câu](https://nana-learn.github.io/learn-english/#/sentences) dùng ngữ liệu tự soạn theo chủ đề từng Unit, mỗi bài gồm hai câu mỗi dạng.

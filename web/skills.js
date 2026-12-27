@@ -56,7 +56,10 @@ function skillReport(papers, studyAttempt, timedAttempt) {
 function drillPlan(type, getAttempt, now) {
   const pair = drillPairs.get(type);
   const pending = pair.filter(a => !getAttempt(a).graded);
-  const started = pending.find(a => getAttempt(a).answers.some(Boolean));
+  const started = pending.find(a => {
+    const data = getAttempt(a);
+    return data.answers.some(Boolean) || hasReadingMarks(data);
+  });
   const finished = pair.find(a => getAttempt(a).graded);
   const last = finished && getAttempt(finished).submittedAt;
   // A suggested gap, not a lock: both sets are always accessible.

@@ -120,6 +120,7 @@ const trainer = (() => {
         const link = group.tip?.[1];
         return `<div class="weak-skill"><button data-jump="${errors[0]}">${group.title} · ${errors.length} câu cần xem</button>
           <div>${link ? `<a href="#/${link}">Ôn ${activities.get(link).title} →</a>` : ''}${drillLink(group.type)}
+            ${group.type === 'reading' ? '<a href="#/reading">Đọc tìm dẫn chứng →</a>' : ''}
             ${group.type === 'fill' ? '<a href="#/cohesion">Ghép đoạn có manh mối →</a>' : ''}
             ${isSentenceGroup(group) ? '<a href="#/sentences">Luyện phân biệt câu →</a>' : ''}</div></div>`;
       }).join('')}</details>` : '<p>Em đã trả lời đúng cả 40 câu. Hãy thử một đề khác để kiểm tra lại.</p>'}

@@ -1,5 +1,6 @@
 const $ = id => document.getElementById(id);
-const names = { course: 'Bài học', grammar: 'Ngữ pháp', words: 'Từ vựng', drills: 'Luyện dạng', cohesion: 'Ghép đoạn', sentences: 'Luyện câu', exams: 'Thi vào 10' };
+const names = { course: 'Bài học', grammar: 'Ngữ pháp', words: 'Từ vựng', drills: 'Luyện dạng', cohesion: 'Ghép đoạn', sentences: 'Luyện câu', reading: 'Luyện đọc', exams: 'Thi vào 10' };
+const guidedTracks = ['cohesion','sentences','reading'];
 const headings = {
   course: ['Global Success · Lớp 9', 'Học tiếng Anh lớp 9', '12 Unit và 4 bài ôn tập. Nghe, đọc, luyện nói rồi kiểm tra kiến thức.'],
   grammar: ['Ngữ pháp · Lớp 9', 'Hiểu cách dùng', `${grammar.length} chuyên đề với ví dụ, lỗi dễ mắc và câu hỏi vận dụng.`],
@@ -7,6 +8,7 @@ const headings = {
   drills: ['Hà Nội · 11 dạng bài', 'Luyện theo dạng', 'Mỗi dạng có hai bài ngắn với ngữ cảnh khác nhau. Làm một bài hôm nay, rồi quay lại thử bài còn lại.'],
   cohesion: ['Luyện dạng · Đọc hiểu', 'Ghép đoạn văn', 'Đọc cả đoạn, chọn một ô trống rồi thử ghép A–D. Bật manh mối để tìm từ khóa trước và sau ô đó.'],
   sentences: ['Luyện dạng · Hà Nội', 'Câu tương đương và dựng câu', 'Mỗi bài có 2 câu tương đương và 2 câu dựng từ gợi ý. Bấm hai chữ cái ở hàng So sánh để tìm chỗ khác nhau. Chọn đáp án ở dòng có nút tròn.'],
+  reading: ['Luyện dạng · Hà Nội', 'Đọc tìm dẫn chứng', 'Đọc lướt cả bài, rồi thử che A–D. Chọn một hoặc hai dòng làm căn cứ cho từng câu hỏi. Nộp bài để đối chiếu với gợi ý và xem vì sao đáp án đúng.'],
   exams: ['Tiếng Anh · Hà Nội', 'Ôn thi vào lớp 10', `${tracks.exams.length} đề luyện tập, gồm ${series2026.length} đề mới cho năm học 2026–2027. Nộp bài để xem lời giải và phân tích từng lựa chọn.`],
 };
 const attempts = new Map();
@@ -28,6 +30,10 @@ function save() {
 function done(activity, data) {
   return activity.questions.filter((q, i) => answered(q, data.answers[i])).length;
 }
+function startedActivity(activity) {
+  const data = attempt(activity);
+  return !data.graded && (done(activity, data) > 0 || hasReadingMarks(data));
+}
 function num(i) { return String(i).padStart(2, '0'); }
 function escapeText(s) {
   return s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -40,7 +46,8 @@ function badge(activity) {
   const data = attempt(activity);
   if (data.graded) return `<span class="pill finished">✓ ${score(activity, data.answers).correct}/${activity.count} đúng</span>`;
   const amount = done(activity, data);
-  return amount ? `<span class="pill">${amount}/${activity.questions.length} đã làm</span>` : '';
+  if (amount) return `<span class="pill">${amount}/${activity.questions.length} đã làm</span>`;
+  return hasReadingMarks(data) ? '<span class="pill">Đã đánh dấu dẫn chứng</span>' : '';
 }
 function card(activity) {
   const {id, label, title, questions, lesson, track} = activity;
@@ -59,7 +66,7 @@ function catalog(track, selectedUnit) {
   const list = tracks[track];
   const [label, heading, description] = headings[track];
   const completed = list.filter(a => attempt(a).graded).length;
-  const next = list.find(a => !attempt(a).graded && done(a, attempt(a))) || list.find(a => !attempt(a).graded);
+  const next = list.find(startedActivity) || list.find(a => !attempt(a).graded);
   document.title = `${names[track]} · Tiếng Anh 9`;
   $('welcome').innerHTML = `<small>${label}</small><h1 tabindex="-1">${heading}</h1><p>${description}</p>
     <div class="row"><span id="resume">${next && track !== 'drills' ? resumeLink(next) : ''}</span>
@@ -79,6 +86,8 @@ function catalog(track, selectedUnit) {
     cohesionCatalog(list);
   } else if (track === 'sentences') {
     sentenceCatalog(list);
+  } else if (track === 'reading') {
+    readingCatalog(list);
   } else {
     const recent = list.filter(a => a.paper);
     const original = list.filter(a => !a.paper);
@@ -87,7 +96,8 @@ function catalog(track, selectedUnit) {
       <select id="collection" aria-label="Bộ đề"><option value="all">Tất cả đề</option>
       <option value="school">Đề trường và đề mẫu 2026–2027</option><option value="practice">Practice Tests · 60 phút</option>
       <option value="mixed">Practice Tests · 90 phút</option><option value="original">Đề trước đây và đề tự luyện</option></select></div>
-      <div class="practice-links"><a class="mock-link" href="#/cohesion">Luyện ghép đoạn văn →</a>
+      <div class="practice-links"><a class="mock-link" href="#/reading">Đọc tìm dẫn chứng →</a>
+        <a class="mock-link" href="#/cohesion">Luyện ghép đoạn văn →</a>
         <a class="mock-link" href="#/sentences">Luyện câu tương đương và dựng câu →</a></div>
       <div id="exam-list"></div>
       <p class="note">Nguồn: bộ đề luyện thi 2026–2027 của Academic English — Thầy Hà và các đề do Loigiaihay.com tổng hợp. Đây là bản luyện tập đã biên tập, không phải đáp án chính thức. Biển báo chuyển thành chữ hoặc kí hiệu. Câu thảo luận không tính điểm.</p>`;
@@ -160,8 +170,10 @@ function drillCatalog() {
   else $('resume').innerHTML = '<a class="primary" href="#/thi-thu">Thử sức với đề 60 phút →</a>';
   const basis = report.paperCount ? `Dựa trên ${report.paperCount} đề đã nộp đúng bố cục Hà Nội. Chỉ tính câu chấm được; bỏ trống khi thi thử tính là sai. Nếu cùng đề, ưu tiên kết quả thi thử.` :
     'Chưa có kết quả đề phù hợp. Em có thể bắt đầu bằng cụm từ trong ngữ cảnh hoặc làm một đề để tìm dạng cần ôn.';
-  $('listing').innerHTML = `<a class="result-row" href="#/cohesion"><span><b>Ghép đoạn văn</b><br>Thử ghép trực tiếp và tìm manh mối ở cả hai phía.</span><b>12 đoạn mới →</b></a>
-    <a class="result-row" href="#/sentences"><span><b>Câu tương đương và dựng câu</b><br>So sánh từng từ trong hai phương án và xem vì sao một câu sai.</span><b>12 bài luyện câu →</b></a>
+  $('listing').innerHTML = `<div class="guided-links">
+    <a class="result-row" href="#/reading"><b>Đọc tìm dẫn chứng →</b><span>Đánh dấu dòng làm căn cứ rồi đối chiếu với lời giải.</span></a>
+    <a class="result-row" href="#/cohesion"><b>Ghép đoạn văn →</b><span>Thử ghép trực tiếp và tìm manh mối ở cả hai phía.</span></a>
+    <a class="result-row" href="#/sentences"><b>Câu tương đương và dựng câu →</b><span>So sánh từng từ trong hai phương án và xem vì sao một câu sai.</span></a></div>
     <section class="block"><h2>${first.next ? 'Gợi ý ôn tập' : 'Kết quả luyện theo dạng'}</h2>
     <p class="note">${basis} Ưu tiên bài đang làm, bài đến hạn ôn rồi đến dạng có tỉ lệ sai cao và nhiều câu trong đề.</p>
     <div class="skill-list">${rows.map(row => {
@@ -181,7 +193,7 @@ function drillCatalog() {
 }
 
 function resumeLink(a) {
-  const action = attempt(a).graded ? 'Xem lại' : done(a, attempt(a)) ? 'Tiếp tục' : 'Bắt đầu';
+  const action = attempt(a).graded ? 'Xem lại' : startedActivity(a) ? 'Tiếp tục' : 'Bắt đầu';
   return `<a class="primary" href="#/${a.id}">${action} · ${a.track === 'exams' ? a.title : a.label} →</a>`;
 }
 function speechButton(text, label) {
@@ -242,13 +254,14 @@ function study() {
   $('related').innerHTML = '';
   $('study').innerHTML = '';
   if (!lesson) return;
+  if (item.id === 'grammar-28') $('related').innerHTML = '<a href="#/reading">Đọc tìm dẫn chứng →</a>';
   if (item.id === 'grammar-29' || item.id === 'grammar-30') {
     $('related').innerHTML = '<a href="#/sentences">Luyện câu tương đương và dựng câu →</a>';
   }
   if (lesson.grammar) {
     const n = Number(item.id.split('-')[1]);
     $('related').innerHTML = `<small>Học cùng bài này</small><a href="#/words/${n}">Tra ${words[n-1].length} từ · Unit ${n}</a>
-      <a href="#/vocab-${n}">Luyện từ vựng</a><a href="#/phrases/${n}">Cụm từ · Unit ${n}</a><a href="#/ghep-${n}">Ghép đoạn · Unit ${n}</a><a href="#/cau-${n}">Luyện câu · Unit ${n}</a>${lesson.grammar.map(g => `<a href="#/grammar-${g}">${grammar[g-1].title}</a>`).join('')}`;
+      <a href="#/vocab-${n}">Luyện từ vựng</a><a href="#/phrases/${n}">Cụm từ · Unit ${n}</a><a href="#/doc-${n}">Luyện đọc · Unit ${n}</a><a href="#/ghep-${n}">Ghép đoạn · Unit ${n}</a><a href="#/cau-${n}">Luyện câu · Unit ${n}</a>${lesson.grammar.map(g => `<a href="#/grammar-${g}">${grammar[g-1].title}</a>`).join('')}`;
   }
   $('study').innerHTML = `${lesson.rule ? `<h2>${lesson.focus}</h2><p>${lesson.rule}</p>
     <div class="example"><p lang="en">${lesson.example}</p>${speechButton(lesson.example, 'Nghe ví dụ')}</div>` : ''}
@@ -280,7 +293,7 @@ function feedback(q, selected) {
       ${line('Dịch', d.translation)}${line('Dẫn chứng', d.evidence)}${other}
       ${line('Dễ nhầm', d.trap)}${line('Ghi nhớ', d.remember)}</details>` : ''}</div>`;
 }
-function renderQuestion(q, index, data, {vocabulary = false, sentence = false} = {}) {
+function renderQuestion(q, index, data, {vocabulary = false, sentence = false, reader = false} = {}) {
   const selected = data.answers[index];
   const manual = !scored(q);
   const note = !q.choices ? 'Tự đối chiếu' : manual ? 'Câu thảo luận · Không tính điểm' : '';
@@ -292,7 +305,7 @@ function renderQuestion(q, index, data, {vocabulary = false, sentence = false} =
     return `<label class="${color}${pair.includes(letter) ? ' comparing' : ''}"><input type="radio" name="${index}" value="${letter}" ${selected === letter ? 'checked' : ''} ${data.graded ? 'disabled' : ''}>
       <strong>${letter}</strong><span lang="${vocabulary ? 'vi' : 'en'}">${choice}</span></label>`;
   }).join('') : `<textarea name="${index}" maxlength="1200" aria-label="Bài viết câu ${index+1}" rows="3" placeholder="Viết câu trả lời bằng tiếng Anh…">${escapeText(selected || '')}</textarea>`;
-  return `<fieldset id="q${index}" ${data.graded && !sentence ? 'disabled' : ''}>
+  return `<fieldset id="q${index}" ${data.graded && !sentence && !reader ? 'disabled' : ''}>
     <legend><b>Câu ${index+1}${note ? ' · '+note : ''}</b><span lang="en">${mark(q.prompt)}</span></legend>
     ${sentence ? comparisonBar(pair) : ''}
     ${vocabulary ? speechButton(q.prompt.split(' /')[0].split(' (')[0], 'Nghe từ') : ''}
@@ -323,6 +336,7 @@ function renderPart() {
   const i = state.part, group = item.groups[i];
   const multi = item.groups.length > 1;
   const matching = group.type === 'fill';
+  const reading = item.reader === group;
   const options = {vocabulary:item.track === 'words', sentence:isSentenceGroup(group)};
   const solution = !matching && state.graded && item.track === 'drills' ? completedDrillText(group) : '';
   const related = group.tip && activities.get(group.tip[1]);
@@ -333,9 +347,11 @@ function renderPart() {
     <h2 tabindex="-1">${group.title}</h2><p class="instruction">${group.instruction}</p>
     ${state.graded && group.unit ? `<p class="unit">Ôn lại: ${group.unit}</p>` : ''}
     ${help}
-    ${!matching && group.passage ? `<div class="passage" lang="en">${mark(group.passage)}</div>` : ''}
+    ${!matching && !reading && group.passage ? `<div class="passage" lang="en">${mark(group.passage)}</div>` : ''}
     ${solution ? `<details class="solution"><summary>Đọc lại đoạn đã điền đúng</summary><div lang="en" class="passage">${mark(solution)}</div></details>` : ''}
-    ${matching ? '<div id="gap-board"></div>' : group.questions.map((q,j) => renderQuestion(q,group.start+j,state,options)).join('')}`;
+    ${reading ? '<div id="reader"></div>' : matching ? '<div id="gap-board"></div>' :
+      group.questions.map((q,j) => renderQuestion(q,group.start+j,state,options)).join('')}`;
+  if (reading) mountReader($('reader'), group, state, save);
   if (matching) mountGapBoard($('gap-board'), group, state, () => { save(); updateProgress(); });
   const active = $('sections').children[i];
   $('sections').scrollLeft = active.offsetLeft - $('sections').offsetLeft;
@@ -357,6 +373,9 @@ function renderPart() {
       const when = plan.dueAt ? `<p>${plan.due ? 'Đã đến lượt ôn.' : `Thử ngữ cảnh khác từ ${reviewTime(plan.dueAt)} hoặc luyện ngay.`}</p>` : '';
       $('result').insertAdjacentHTML('beforeend', when + drillLink(group.type));
     }
+    if (group.type === 'reading') {
+      $('result').insertAdjacentHTML('beforeend', `<a class="drill-link" href="#/reading">${item.track === 'reading' ? 'Xem kết quả theo kĩ năng đọc' : 'Luyện đọc tìm dẫn chứng'} →</a>`);
+    }
     if (options.sentence) {
       $('result').insertAdjacentHTML('beforeend', `<a class="drill-link" href="#/sentences">${item.track === 'sentences' ? 'Xem kết quả luyện câu' : 'Luyện câu tương đương và dựng câu'} →</a>`);
     }
@@ -371,21 +390,24 @@ function renderActivity(activity, reviewNumber) {
   item = activity;
   state = attempt(item);
   const target = Number(reviewNumber) - 1;
-  const review = item.track === 'sentences' && state.graded && !!item.questions[target];
-  if (review) state.part = item.groups.findLastIndex(g => g.start <= target);
+  const review = ['sentences','reading'].includes(item.track) && state.graded && !!item.questions[target];
+  if (review) {
+    state.part = item.groups.findLastIndex(g => g.start <= target);
+    if (item.reader) state.reader.cursor = target - item.reader.start;
+  }
   document.title = `${item.title} · Tiếng Anh 9`;
   $('back').textContent = '← ' + names[item.track];
   $('back').href = '#/' + item.track + (item.track === 'words' ? '/' + item.id.split('-')[1] : '');
   $('title').textContent = item.title;
   $('category').textContent = item.label;
-  $('meta').textContent = ['drills','cohesion','sentences'].includes(item.track) ? `${item.count} câu · Không bấm giờ` :
+  $('meta').textContent = item.track === 'drills' || guidedTracks.includes(item.track) ? `${item.count} câu · Không bấm giờ` :
     item.track === 'exams' ? `${item.questions.length} câu · Gợi ý ${duration(item)} phút` +
     (item.disputed ? ` · ${item.disputed} câu thảo luận không tính điểm` : '') +
     (item.written ? ` · ${item.written} câu viết tự đối chiếu` : '') : '';
   $('sections').hidden = item.groups.length === 1;
   $('sections').innerHTML = item.groups.map((s,i) => `<button data-part="${i}">${i+1}. ${s.title} <span></span></button>`).join('');
   study();
-  if (['cohesion','sentences'].includes(item.track)) $('related').innerHTML = `<a href="#/unit-${item.id.split('-')[1]}">Bài học cùng chủ đề →</a><a href="#/drills">Luyện dạng khác →</a>`;
+  if (guidedTracks.includes(item.track)) $('related').innerHTML = `<a href="#/unit-${item.id.split('-')[1]}">Bài học cùng chủ đề →</a><a href="#/drills">Luyện dạng khác →</a>`;
   if (item.paper) $('related').innerHTML = '<small>Nguồn tài liệu</small><p>Academic English — Thầy Hà</p>';
   renderPart();
   if (review) {
@@ -406,6 +428,7 @@ function submit() {
   const missing = missingIndex(item, state.answers);
   const target = missing < 0 ? item.questions.findIndex((q,i) => scored(q) && state.answers[i] !== q.key) : missing;
   state.graded = missing < 0;
+  if (item.reader && item.reader.questions[target - item.reader.start]) state.reader.cursor = target - item.reader.start;
   if (state.graded && item.track === 'drills') state.submittedAt = Date.now();
   go(Math.max(0, item.groups.findLastIndex(g => g.start <= target)));
   if (missing >= 0) {
@@ -463,7 +486,7 @@ async function route() {
   const activity = activities.get(id);
   const training = id === 'thi-thu' || id === 'sua-loi';
   const track = id === 'phrases' ? 'words' : training ? 'thi-thu' : activity?.track || (Object.hasOwn(tracks,id) ? id : 'course');
-  const tab = ['cohesion','sentences'].includes(track) ? 'drills' : track;
+  const tab = guidedTracks.includes(track) ? 'drills' : track;
   document.querySelectorAll('#tabs a').forEach(link => link.setAttribute('aria-current', link.hash === '#/'+tab ? 'page' : 'false'));
   const notice = $('paper-load');
   notice.hidden = true;
