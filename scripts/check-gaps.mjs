@@ -46,7 +46,7 @@ export function checkGaps(context) {
       if (start) assert.equal(answers[start-1], 'B', 'Another section changed');
     }
   }
-  assert.equal(boards, 57);
+  assert.equal(boards, 58);
   const stats = clueReport(a => ({graded:true, answers:a.questions.map(q => q.key)}));
   assert.equal([...stats.values()].reduce((n,r) => n+r.correct, 0), 48);
   assert([...stats.values()].every(row => row.total > 0 && row.total === row.correct));

@@ -5,7 +5,7 @@ export function checkReading(context) {
   const {activities, tracks, units, readingSkills, readingReport, toggleLine, emptyAttempt, restoreAttempt, score, missingIndex} =
     runInContext('({activities, tracks, units, readingSkills, readingReport, toggleLine, emptyAttempt, restoreAttempt, score, missingIndex})', context);
   const readers = [...activities.values()].filter(a => a.reader);
-  assert.equal(readers.length, 18);
+  assert.equal(readers.length, 19);
   assert.equal(tracks.reading.length, units.length);
   assert.equal(new Set(readers.map(a => a.reader.passage)).size, readers.length);
   for (const [i,activity] of tracks.reading.entries()) {

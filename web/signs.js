@@ -26,9 +26,17 @@ for (const [i,set] of signSets.entries()) {
   activity.focus = signPictures.has(set.items[0].text) ? 'Đọc biểu tượng · Hiểu tin nhắn' : 'Đọc thông báo · Hiểu tin nhắn';
 }
 
-// One-based question numbers in the two local Hanoi editions. Keep the original
+// One-based question numbers in the two local editions and practice paper 03. Keep the original
 // question text, answers, scores and storage keys. Evidence is for review only.
 const signReviews = [
+  ['hanoi-03',35,['main entrance','until noon','side door'],{
+    A:'All day không đúng với until noon. Biển nói về cửa chính, không đóng cả nhà thi đấu.',
+    C:'Không có giới hạn chỉ dành cho nhân viên.',
+    D:'Noon là lúc kết thúc việc đóng cửa chính, không phải giờ phải rời đi.'}],
+  ['hanoi-03',36,['still on Friday at four','music sheets instead of the speakers'],{
+    A:'Still cho biết không đổi lịch.',
+    B:'As well as là mang cả hai, trái với instead of.',
+    D:'Nam đã biết hội trường có hệ thống âm thanh.'}],
   ['2025-011',29,['Plastic bags – $0.20','your own bag – FREE'],{
     A:'FREE chỉ áp dụng cho túi mang theo, không phải túi nhựa của cửa hàng.',
     C:'Your own bag là túi khách tự mang, không phải loại túi thứ hai được bán.',

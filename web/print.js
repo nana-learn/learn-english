@@ -1,7 +1,7 @@
 // Local practice identifiers, not official codes. Stable across changes to the
 // mock catalog so a printed answer sheet can always be paired with its booklet.
 function practiceCode(paper) {
-  const codes = {practice:'901','hanoi-02':'902','2025-011':'011','2025-minh-hoa':'903'};
+  const codes = {practice:'901','hanoi-02':'902','2025-011':'011','2025-minh-hoa':'903','hanoi-03':'904'};
   return codes[paper.id] || `1${paper.id.slice(-2)}`;
 }
 function printPath(paper,part = '') {

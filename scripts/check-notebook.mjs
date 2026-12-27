@@ -15,11 +15,11 @@ export function checkNotebook(context) {
   const papers = tracks.exams;
   assert.equal(mistakeIndex(papers,emptyAttempt,none).size,0);
   const all = mistakeIndex(papers,missed,none);
-  assert.equal(all.size,1843);
+  assert.equal(all.size,1883);
   assert(!all.has('2026-019:1') && !all.has('2026-019:32'));
   assert(!all.has('hn26-36:28') && all.has('hn26-36:22'));
   const plan = planMistakes(all,{},now);
-  assert.equal(plan.fresh.length,1843);
+  assert.equal(plan.fresh.length,all.size);
   assert.equal(plan.next.length,5);
   assert.equal(new Set(plan.next.map(e => e.id)).size,5);
   assert.equal(new Set(plan.next.map(e => e.group.type)).size,5);

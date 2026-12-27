@@ -54,10 +54,10 @@ export function checkCloze(context) {
       }
     }
   }
-  assert.deepEqual(total,{cloze:120,exams:468,drills:20});
+  assert.deepEqual(total,{cloze:120,exams:478,drills:20});
   assert.equal(disputed,25);
-  assert.equal(guided,139);
-  assert.equal(tracks.exams.filter(a => a.groups.some(isCloze)).length,50);
+  assert.equal(guided,149);
+  assert(tracks.exams.every(a => a.groups.some(isCloze)));
   for (const option of ['Ø','ø','no article','x(no article)','Ø (no article)','(no article)']) {
     assert.equal(clozeWord({choices:[option]},'A'),'∅');
   }

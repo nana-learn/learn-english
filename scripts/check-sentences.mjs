@@ -62,7 +62,7 @@ export function checkSentences(context) {
       }
     }
   }
-  assert.deepEqual(counts, {exams:191, drills:8, sentences:48});
+  assert.deepEqual(counts, {exams:195, drills:8, sentences:48});
   // Only submitted choices count, and the same question can indicate different errors.
   const first = tracks.sentences[0];
   const report = (answers, graded) => sentenceReport(a => a === first ?

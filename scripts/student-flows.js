@@ -113,6 +113,8 @@ async function studentFlows() {
   await go('in-de/hn26-03/phieu');
   check(count('.bubble-row') === 40,'Missing sheet positions');
   check(!doc().querySelector('script[src*="papers/"]'),'A catalog downloaded paper content');
+  await go('in-de/hanoi-03');
+  check(count('[data-number]') === 40 && count('[data-answer]') === 40,'Practice 03 booklet and sheet');
   await go('cham-phieu/103');
   type('#column-0','XXXXXXXXXX');
   check(find('#grade-sheet').disabled,'Partial sheet can be graded');
@@ -127,7 +129,7 @@ async function studentFlows() {
   check(!find('#trainer input:enabled'),'Notebook answer not locked');
   frame.width = 1150;
   await go('thi-thu');
-  check(find('#mock-select').options.length === 10,'Wrong mock catalog');
+  check(find('#mock-select').options.length === 11,'Wrong mock catalog');
   click('#mock-start');
   await waitFor(()=>find('#mock-clock'),'mock startup');
   click('#trainer input[value=A]'); click('[data-flag]');

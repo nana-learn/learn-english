@@ -46,7 +46,7 @@ function createNotebook(root, ready, question) {
          <p id="mistake-plan" class="note" role="status"></p><button class="primary" id="mistake-start"></button>`}</div></section>
       ${entries.size ? '<section class="block"><h2>Lịch ôn theo dạng</h2><div id="mistake-groups"></div></section>' : ''}
       <details class="exam-source"><summary>Câu nào được đưa vào sổ?</summary>
-        <p>Sổ chỉ lấy câu trắc nghiệm sai hoặc bỏ trống trong 50 đề đã nộp. Không tính câu thảo luận, bài viết hay bài đang làm. Mỗi đề chỉ tính một lần: ưu tiên lần thi thử đã nộp, nếu không có thì lấy bài luyện hoặc phiếu giấy nộp gần nhất. Phiếu tô nhiều ô được tính là sai.</p>
+        <p>Sổ lấy câu trắc nghiệm sai hoặc bỏ trống từ các đề đã nộp trong kho ${tracks.exams.length} đề. Không tính câu thảo luận, bài viết hay bài đang làm. Mỗi đề chỉ tính một lần: ưu tiên lần thi thử đã nộp, nếu không có thì lấy bài luyện hoặc phiếu giấy nộp gần nhất. Phiếu tô nhiều ô được tính là sai.</p>
         <p>Ưu tiên câu đến hạn, rồi câu sai chưa ôn và cuối cùng là câu trống. Trộn nhiều dạng và đề nếu có. Sau khi bấm Kiểm tra trong sổ, sai thì gặp lại sau 10 phút; đúng thì ôn sau 1, 3, 7 rồi 14 ngày. Ôn đúng trước hạn không lùi lịch.</p>
         <p>Chỉ kết quả kiểm tra trong sổ mới cập nhật lịch này. Làm lại đề tạo một kết quả mới. Lịch là gợi ý luyện tập, không phải quy định thi. <a href="https://ies.ed.gov/ncee/wwc/PracticeGuide/1">IES · Tự kiểm tra và ôn cách quãng</a></p></details>`;
     if (!entries.size) return;

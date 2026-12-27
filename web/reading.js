@@ -34,6 +34,7 @@ const readingReferences = {
   '2026-019': [['opposite',[6,7]],['reference',[8,9]],['closest',[11]],['check',[6,9]],['detail',[12]],['main',[2,16]]],
   'practice': [['detail',[2,3]],['detail',[4]],['closest',[6,7]],['opposite',[6]],['reference',[8,9]],['main',[1,9]]],
   'hanoi-02': [['opposite',[12]],['reference',[6,7]],['closest',[9,10]],['check',[12]],['detail',[3]],['main',[3,14]]],
+  'hanoi-03': [['detail',[2,3]],['reference',[4,5]],['detail',[6,7]],['closest',[10,11]],['opposite',[12,14]],['infer',[12,14]]],
   'drill-reading-a': [['detail',[2,4]],['reference',[6,7]],['opposite',[9]],['detail',[5,6]],['check',[9]],['main',[11]]],
   'drill-reading-b': [['detail',[3,4]],['reference',[6,7]],['closest',[10]],['infer',[2,9]],['check',[4,5]],['infer',[10,11]]],
 };

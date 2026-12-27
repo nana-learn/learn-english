@@ -22,7 +22,7 @@ export function checkPronunciation(context) {
       }
     }
   }
-  assert.equal(eligible, 196);
+  assert.equal(eligible, 200);
   assert.equal(disputed, 12);
   assert.equal(tracks.pronunciation.length, 12);
   const seen = new Set();

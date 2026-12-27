@@ -18,7 +18,9 @@ Cuối buổi, hãy thử nêu một lỗi đã sửa, dấu hiệu đã bỏ s�
 
 ## Luyện có đồng hồ
 
-Mở [Thi thử Hà Nội](https://nana-learn.github.io/learn-english/#/thi-thu). Trong 50 đề, website chỉ chọn những đề đủ 40 câu A–D, đúng số câu của cả 11 dạng bên dưới và không có câu cần thảo luận. Không dùng đề 90 phút hay câu viết để tính điểm mô phỏng. Bản mã 019 trong kho có hai câu cần xác minh, nên dùng **Đề tự luyện 02** để tập thứ tự dạng bài năm 2026 thay vì tự gán đáp án cho hai câu này.
+Mở [Thi thử Hà Nội](https://nana-learn.github.io/learn-english/#/thi-thu). Trong 51 đề, website chỉ chọn những đề đủ 40 câu A–D, đúng số câu của cả 11 dạng bên dưới và không có câu cần thảo luận. Không dùng đề 90 phút hay câu viết để tính điểm mô phỏng. Bản mã 019 trong kho có hai câu cần xác minh, nên dùng **Đề tự luyện 02 hoặc 03** để tập thứ tự dạng bài năm 2026 thay vì tự gán đáp án cho hai câu này.
+
+[Đề tự luyện 03](https://nana-learn.github.io/learn-english/#/hanoi-03) có 40 câu mới, gồm bài đọc về thiết kế bản đồ công viên, thông báo về buổi sửa đồ và đoạn điền từ về đổi đồng phục. Em có thể làm trong **Thi thử**, hoặc [in bản mã luyện 904](https://nana-learn.github.io/learn-english/#/in-de/hanoi-03) rồi [chấm phiếu](https://nana-learn.github.io/learn-english/#/cham-phieu/904). Nên thử sau một thời gian ôn để tự kiểm tra khả năng dùng kiến thức trong ngữ cảnh mới. Đây không phải đề của Sở hay dự đoán đề 2027.
 
 1. Làm một lượt trong 60 phút, không mở gợi ý. Đánh dấu câu còn phân vân và dùng phiếu trả lời để kiểm tra câu trống trước khi nộp.
 2. Đọc bảng lỗi theo dạng bài. Chọn nhóm mất nhiều câu nhất và chỉ ra bằng chứng trong đoạn văn hoặc cấu trúc ngữ pháp giúp loại phương án sai.
@@ -28,7 +30,7 @@ Mở [Thi thử Hà Nội](https://nana-learn.github.io/learn-english/#/thi-thu)
 
 ## Luyện trên giấy
 
-Hà Nội tổ chức bài Ngoại ngữ năm 2026 theo hình thức trắc nghiệm trên phiếu trả lời. Để luyện thao tác chuyển đáp án, vào [In đề](https://nana-learn.github.io/learn-english/#/in-de), chọn một trong 10 đề thi thử đủ 40 câu và chọn **In / Lưu PDF**. Dùng A4 dọc, tắt tiêu đề và chân trang tự thêm của trình duyệt nếu có. Có thể [in riêng phiếu](https://nana-learn.github.io/learn-english/#/in-de/hanoi-02/phieu) mà không tải câu hỏi.
+Hà Nội tổ chức bài Ngoại ngữ năm 2026 theo hình thức trắc nghiệm trên phiếu trả lời. Để luyện thao tác chuyển đáp án, vào [In đề](https://nana-learn.github.io/learn-english/#/in-de), chọn một trong 11 đề thi thử đủ 40 câu và chọn **In / Lưu PDF**. Dùng A4 dọc, tắt tiêu đề và chân trang tự thêm của trình duyệt nếu có. Có thể [in riêng phiếu](https://nana-learn.github.io/learn-english/#/in-de/hanoi-02/phieu) mà không tải câu hỏi.
 
 1. Đặt đồng hồ 60 phút riêng. Ghi số báo danh giả để luyện, chép mã luyện từ trang đầu và tô mỗi chữ số theo cột. Không cần nhập tên hay số báo danh trên website.
 2. Tô kín một ô A–D cho mỗi câu. Khi đổi đáp án, tẩy sạch ô cũ. Sau mỗi nhóm, kiểm tra lại số thứ tự để phát hiện tô lệch hàng.
@@ -56,7 +58,7 @@ Tham khảo [Butler, Karpicke và Roediger (2008)](https://pubmed.ncbi.nlm.nih.g
 
 Mở [Sổ lỗi sai](https://nana-learn.github.io/learn-english/#/so-loi) sau khi nộp đề. Khác với **Làm lại** toàn bộ lỗi của một đề, mỗi lượt trong sổ có tối đa 5 câu. Có thể ôn riêng một dạng hoặc trộn các dạng. Thử trả lời khi chưa nhìn thấy lựa chọn cũ. Sau khi bấm **Kiểm tra**, đối chiếu lời giải và giải thích vì sao phương án cũ không phù hợp. Mở bài luyện liên quan để kiểm tra xem em có vận dụng được trong câu mới không.
 
-- Chỉ lấy câu trắc nghiệm chấm được trong 50 đề. Không lấy 103 câu thảo luận, 44 câu tự viết hoặc bài chưa nộp. Nếu có nhiều kết quả cho cùng đề, ưu tiên lần thi thử đã nộp gần nhất. Nếu không có thi thử, dùng kết quả mới hơn giữa phiếu giấy và bài luyện trên màn hình. Câu tô nhiều ô được ghi riêng, không nhầm với bỏ trống. Đang thi thì đường dẫn sổ đưa về bài thi, không hiện lời giải.
+- Chỉ lấy câu trắc nghiệm chấm được trong 51 đề. Không lấy 103 câu thảo luận, 44 câu tự viết hoặc bài chưa nộp. Nếu có nhiều kết quả cho cùng đề, ưu tiên lần thi thử đã nộp gần nhất. Nếu không có thi thử, dùng kết quả mới hơn giữa phiếu giấy và bài luyện trên màn hình. Câu tô nhiều ô được ghi riêng, không nhầm với bỏ trống. Đang thi thì đường dẫn sổ đưa về bài thi, không hiện lời giải.
 - Ưu tiên câu đến hạn, sau đó câu sai chưa ôn, cuối cùng là câu trống chưa ôn. Trong mỗi nhóm, trộn nhiều dạng và nguồn đề nếu có. Khi hết câu cần ôn, em có thể chọn **Ôn sớm**.
 - Kiểm tra sai thì hẹn lại sau 10 phút. Đúng khi đến hạn thì giãn khoảng ôn lần lượt 1, 3, 7 và tối đa 14 ngày. Đúng trước hạn không làm mất lịch đã hẹn. Mỗi câu chỉ cập nhật lịch một lần khi kiểm tra, kể cả khi tải lại trang xem lời giải.
 - Khi **Tạm dừng**, sổ giữ cả lựa chọn đang làm dở. Chọn **Kết thúc lượt này** để đổi nhóm câu mà vẫn giữ lịch của những câu đã kiểm tra. Nộp lại đề nguồn sẽ thay kết quả cũ của chế độ đó; các câu thuộc kết quả đã thay không mang theo lịch cũ.
@@ -97,7 +99,7 @@ Tham khảo [VTV về đề Hà Nội 2026](https://vtv.vn/de-thi-va-dap-an-mon-
 2. Thử [bài 1](https://nana-learn.github.io/learn-english/#/bien-1) về phí tham gia hoặc [bài 8](https://nana-learn.github.io/learn-english/#/bien-8) về giờ vào và giờ đóng cửa. Bấm **Loại** để gạch phương án sai. Có thể bỏ gạch hoặc chọn lại ngay bằng nút tròn. Dù đã gạch ba phương án, em vẫn phải chọn A–D. Dấu gạch là ghi chú, không tính điểm.
 3. Nộp bài để đối chiếu từ khoá và lời giải tiếng Việt. Đọc lí do loại các lựa chọn còn lại, kể cả khi đã chọn đúng. Bảng lỗi phân loại theo phương án thực sự chọn trong 12 bài đã nộp, không dùng bài dở hoặc điểm thi thử.
 
-Bảng loại trừ còn dùng được trong 46 đề không bấm giờ và hai bài luyện dạng. Hình SVG tự vẽ từ mô tả, không đăng ảnh quét. Khi thi thử chỉ hiển thị đề và lựa chọn, không có dấu gạch hoặc gợi ý. Câu thảo luận vẫn không tính điểm.
+Bảng loại trừ còn dùng được trong 47 đề không bấm giờ và hai bài luyện dạng. Hình SVG tự vẽ từ mô tả, không đăng ảnh quét. Khi thi thử chỉ hiển thị đề và lựa chọn, không có dấu gạch hoặc gợi ý. Câu thảo luận vẫn không tính điểm.
 
 **Tham khảo:** [Cambridge English, Reading Part 1, bước 5–6](https://www.cambridgeenglish.org/images/563301-B1-Preliminary-for-Schools-Reading-Part-1.pdf#page=1) về đọc văn bản trước rồi kiểm tra cả phương án sai · [British Council: Shopping signs and notices](https://learnenglishteens.britishcouncil.org/skills/reading/a2-reading/shopping-signs-notices). Trang dùng bốn phương án theo đề Hà Nội, không dùng cách chấm của Cambridge.
 
@@ -111,7 +113,7 @@ Bảng loại trừ còn dùng được trong 46 đề không bấm giờ và ha
 2. Bấm thẻ theo thứ tự em chọn, bấm lại để bỏ một thẻ. Thứ tự trùng một lựa chọn sẽ tự đánh dấu chữ cái tương ứng, **không có nghĩa là đáp án đúng**. Nếu sửa thành chuỗi còn thiếu hoặc không có trong A–D, trang bỏ lựa chọn đó và giữ bản nháp. Câu còn lại không bị thay đổi. Em cũng có thể chọn A–D trực tiếp.
 3. Bấm **Đọc cả đoạn** để kiểm tra mạch ý. Sau khi nộp, dùng **Xem bài em xếp** để so sánh với đoạn đã chữa. Ở 12 bài mới và hai mã 011, 019, lời giải chỉ ra những cặp em đã đảo thứ tự. Bảng kết quả chỉ tính 12 bài riêng và gợi ý bài khác cùng kiểu.
 
-Thẻ dùng được trong 43 đề luyện và 2 bài luyện dạng. Dấu ? thay cho ô thảo luận, không tự gán đáp án. Khi thi thử, không có thẻ hay gợi ý; chỉ thấy đoạn đã chữa sau khi nộp toàn đề. Lượt sửa từng lỗi không hiển thị đáp án của câu ghép đôi.
+Thẻ dùng được trong 44 đề luyện và 2 bài luyện dạng. Dấu ? thay cho ô thảo luận, không tự gán đáp án. Khi thi thử, không có thẻ hay gợi ý; chỉ thấy đoạn đã chữa sau khi nộp toàn đề. Lượt sửa từng lỗi không hiển thị đáp án của câu ghép đôi.
 
 **Đối chiếu bản nguồn:** trong `hn26-08` (37–38) và `hn26-09` (39–40), phần về bố bế Emma và phần thầy Park yêu cầu dừng chạy là ngữ liệu cố định sau ô xếp, không thuộc thẻ d. Đã tách lại theo bản PDF của bộ đề luyện, giữ nguyên thứ tự lựa chọn và đáp án.
 
@@ -129,7 +131,7 @@ Vào [Điền từ theo ngữ cảnh](https://nana-learn.github.io/learn-english
 
 Nếu sai câu có cụm từ đã liên kết, bấm **Ôn cụm liên quan đến câu sai** trong kết quả để tự nhớ lại và dùng cụm trong ngữ cảnh khác. Ví dụ, [bài 3](https://nana-learn.github.io/learn-english/#/dien-3) có *cut down on* ở ô 2 và *pay attention to* ở ô 5. Ghi chú dự đoán không đưa từ vào lịch ôn; trang chỉ xét đáp án A–D đã nộp và không nhân đôi cụm gặp ở nhiều bài. Tham khảo [British Council: Words that go together](https://learnenglishteens.britishcouncil.org/exams/grammar-vocabulary-exams/words-go-together).
 
-Trong 50 đề luyện và 4 bài luyện dạng tương ứng, A–D hiện sẵn khi bắt đầu. Chọn **Che A–D và dự đoán** để thử trước. Riêng mã 011 và 019 có thêm manh mối cho từng ô tính điểm. Khi thi thử, trang giữ nguyên văn bản có ô trống, không đưa dự đoán, manh mối hay lựa chọn từ lượt luyện vào bài thi. Khi xem lại hoặc sửa lỗi, chỉ ô đang được chữa được điền đáp án sau khi kiểm tra, tránh lộ đáp án các ô khác.
+Trong 51 đề luyện và 4 bài luyện dạng tương ứng, A–D hiện sẵn khi bắt đầu. Chọn **Che A–D và dự đoán** để thử trước. Hai mã 011, 019 và đề tự luyện 03 có thêm manh mối cho từng ô tính điểm. Khi thi thử, trang giữ nguyên văn bản có ô trống, không đưa dự đoán, manh mối hay lựa chọn từ lượt luyện vào bài thi. Khi xem lại hoặc sửa lỗi, chỉ ô đang được chữa được điền đáp án sau khi kiểm tra, tránh lộ đáp án các ô khác.
 
 **Căn cứ biên soạn:** [Giáo dục và Thời đại nhận xét đề Hà Nội 2026](https://giaoducthoidai.vn/de-tieng-anh-thi-vao-lop-10-ha-noi-on-dinh-cau-truc-nang-cap-do-kho-post779865.html) · [Cambridge English, B1 Preliminary for Schools Reading Part 5, bước 5–6](https://www.cambridgeenglish.org/images/563305-B1-Preliminary-for-Schools-Reading-Part-5.pdf#page=2) về dự đoán trước khi xem các lựa chọn, kiểm tra từ xung quanh và đọc lại văn bản hoàn chỉnh. Trang chỉ vận dụng cách học, không áp dụng định dạng chấm thi Cambridge.
 
@@ -158,7 +160,7 @@ Vào [Đọc tìm dẫn chứng](https://nana-learn.github.io/learn-english/#/re
 3. Nộp bài và bấm số dòng ở **Em chọn** hoặc **Gợi ý** để quay lại ngữ cảnh. Màu vàng chỉ dòng em đánh dấu, màu xanh là dẫn chứng gợi ý. Có thể có dẫn chứng phù hợp khác. **Chỉ đáp án A–D được tính điểm**, kể cả khi em không đánh dấu dòng nào.
 4. Xem lại từng câu sai theo 7 kĩ năng: ý chính, chi tiết, từ quy chiếu, nghĩa gần nhất, nghĩa trái ngược, đúng/sai theo bài và suy luận. Nhóm có tỉ lệ sai cao hơn hiển thị trước. Bảng này chỉ dùng kết quả đã nộp của 12 bài đọc, không gộp điểm thi thử hay bài dở.
 
-Có thể dùng công cụ ở phần đọc hiểu của [bài A](https://nana-learn.github.io/learn-english/#/drill-reading-a), [bài B](https://nana-learn.github.io/learn-english/#/drill-reading-b), hai đề tự luyện và mã [011](https://nana-learn.github.io/learn-english/#/2025-011), [019](https://nana-learn.github.io/learn-english/#/2026-019) trong kho đề. Khi **Thi thử**, không có gợi ý hay dấu đọc từ lượt luyện. Chỉ xem lời giải và dẫn chứng sau khi nộp.
+Có thể dùng công cụ ở phần đọc hiểu của [bài A](https://nana-learn.github.io/learn-english/#/drill-reading-a), [bài B](https://nana-learn.github.io/learn-english/#/drill-reading-b), ba đề tự luyện và mã [011](https://nana-learn.github.io/learn-english/#/2025-011), [019](https://nana-learn.github.io/learn-english/#/2026-019) trong kho đề. Khi **Thi thử**, không có gợi ý hay dấu đọc từ lượt luyện. Chỉ xem lời giải và dẫn chứng sau khi nộp.
 
 **Tham khảo:** [Lời giải mã 011 năm 2025](https://www.izone.edu.vn/blog/de-thi-mon-anh-tuyen-sinh-vao-10-ha-noi-2025/) · [Bản đề và lời giải mã 019 năm 2026](https://img.loigiaihay.com/picture/share_img/2026/0601/de-thi-vao-10-mon-anh-ha-noi-2026-co-dap-an-va-loi-giai-chi-tiet-1780308804.pdf) · [Cambridge English, B1 Preliminary for Schools Reading Part 3, bước 5–7](https://www.cambridgeenglish.org/images/563303-B1-Preliminary-for-Schools-Reading-Part-3.pdf#page=1) về tìm đoạn liên quan, gạch chân căn cứ và loại phương án sai · [British Council: Multiple choice](https://learnenglishteens.britishcouncil.org/exams/reading-exams/multiple-choice). Số dòng được đánh dấu và cách chia nhóm kĩ năng là lựa chọn luyện tập của trang, không phải quy tắc thi.
 

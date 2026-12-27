@@ -25,7 +25,7 @@ export function checkSigns(context) {
           symbols.add(name);
           images++;
         }
-        if (a.track !== 'signs' && a.id !== '2025-011' && a.id !== '2026-019') continue;
+        if (a.track !== 'signs' && !['2025-011','2026-019','hanoi-03'].includes(a.id)) continue;
         assert.equal(Object.keys(q.detail.other).sort().join(''),'ABCD'.replace(q.key,''),ref);
         assert(q.detail.highlights.length || signPictures.has(part.text),ref);
         for (const clue of q.detail.highlights) assert(part.text.includes(clue),`${ref}: ${clue}`);
@@ -42,7 +42,7 @@ export function checkSigns(context) {
       }
     }
   }
-  assert.deepEqual(counts,{signs:24,drills:4,exams:92});
+  assert.deepEqual(counts,{signs:24,drills:4,exams:94});
   assert.deepEqual([images,disputed,traps.size],[19,9,9]);
   assert.equal(symbols.size,Object.keys(signSymbols).length);
   const first = tracks.signs[0];

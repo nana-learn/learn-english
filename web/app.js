@@ -115,7 +115,8 @@ function catalog(track, selectedUnit) {
     guides[track].catalog(list);
   } else {
     const recent = list.filter(a => a.paper);
-    const original = list.filter(a => !a.paper);
+    const authored = list.filter(a => a.authored);
+    const original = list.filter(a => !a.paper && !a.authored);
     $('listing').innerHTML = `${admissionsNotice()}<div class="filters exam-filters">
       <input id="exam-search" type="search" placeholder="Tìm trường, mã đề hoặc năm học…" aria-label="Tìm đề">
       <select id="collection" aria-label="Bộ đề"><option value="all">Tất cả đề</option>
@@ -129,12 +130,12 @@ function catalog(track, selectedUnit) {
       const query = normalize($('exam-search').value.trim());
       const collection = $('collection').value;
       const groups = [
-        ['original', 'Đề tự luyện và hai năm gần nhất', original.slice(0, 4)],
+        ['original', 'Đề tự luyện và hai năm gần nhất', [...authored,...original.slice(0,2)]],
         ['school', '2026–2027 · Đề trường và đề mẫu', recent.slice(0, 20)],
         ['practice', '2026–2027 · Practice Tests 1–15', recent.slice(20, 35)],
         ['mixed', '2026–2027 · Practice Tests 16–18 · Có phần viết', recent.slice(35)],
-        ['original', 'Minh họa và tham khảo 2025', original.slice(4, 8)],
-        ['original', 'Luyện thêm theo năm học', original.slice(8)],
+        ['original', 'Minh họa và tham khảo 2025', original.slice(2,6)],
+        ['original', 'Luyện thêm theo năm học', original.slice(6)],
       ];
       $('exam-list').innerHTML = groups.map(([key, title, exams]) => {
         if (collection !== 'all' && key !== collection) return '';

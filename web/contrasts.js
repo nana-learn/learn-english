@@ -36,6 +36,7 @@ for (const [unit,set] of contrastSets.entries()) {
 const languageTransfer = {
   '2025-011': {3:[6,2],4:[9,1],5:[9,2],6:[12,4],7:[4,1],8:[8,2],9:[1,1],10:[2,3]},
   '2026-019': {18:[1,4],19:[12,1],20:[1,1],22:[2,1]},
+  'hanoi-03': {16:[9,2],19:[9,1],20:[5,1],21:[11,1],22:[2,1]},
 };
 for (const [id,refs] of Object.entries(languageTransfer)) {
   for (const [number,[unit,pair]] of Object.entries(refs)) {

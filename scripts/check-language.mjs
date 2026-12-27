@@ -24,8 +24,8 @@ export function checkLanguage(context) {
       }
     }
   }
-  assert.deepEqual(totals,{exams:419,drills:16});
-  assert.deepEqual([double,disputed],[16,14]);
+  assert.deepEqual(totals,{exams:427,drills:16});
+  assert.deepEqual([double,disputed],[17,14]);
   const {contrastReport,emptyAttempt,units,languageTransfer} = runInContext(
     '({contrastReport,emptyAttempt,units,languageTransfer})',context);
   assert.equal(tracks.language.length,units.length);

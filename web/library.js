@@ -162,8 +162,13 @@ words.forEach((list, index) => {
   }
   addActivity('words', `vocab-${index+1}`, units[index].title, `Từ vựng · Unit ${index+1}`, parts);
 });
-addActivity('exams', 'practice', 'Đề tự luyện 01', 'Tự biên soạn', sections);
-addActivity('exams', 'hanoi-02', 'Đề tự luyện 02 · Hà Nội', 'Tự biên soạn', hanoiPaper);
+for (const [id,title,parts] of [
+  ['practice','Đề tự luyện 01',sections],
+  ['hanoi-02','Đề tự luyện 02 · Hà Nội',hanoiPaper],
+  ['hanoi-03','Đề tự luyện 03 · Hà Nội',diagnosticPaper],
+]) {
+  addActivity('exams',id,title,'Tự biên soạn',parts).authored = true;
+}
 for (const paper of examBank) {
   const label = paper.id.includes('tham-khao') ? 'Đề tham khảo' : paper.id.includes('minh-hoa') ? 'Đề minh họa' : 'Đề theo năm học';
   addActivity('exams', paper.id, paper.title, label, paper.groups);

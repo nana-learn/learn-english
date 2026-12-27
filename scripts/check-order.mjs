@@ -86,8 +86,8 @@ export function checkOrder(context) {
       if (id === '2025-011') assert.match(paragraph,/benefits\. It helps.+These non-verbal signals.+also builds.+Spending time.+Because of/);
     }
   }
-  assert.deepEqual(counts,{exams:43,drills:2,ordering:12});
-  assert.deepEqual([guided,four,disputed],[14,2,6]);
+  assert.deepEqual(counts,{exams:44,drills:2,ordering:12});
+  assert.deepEqual([guided,four,disputed],[15,2,6]);
   tracks.ordering.forEach((a,i) => {
     assert.equal(a.id,`xep-${i+1}`);
     assert(a.label.includes(units[i].title) && a.focus && a.count === 2);

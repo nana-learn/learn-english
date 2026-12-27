@@ -44,9 +44,9 @@ for (const [, id] of app.matchAll(/\$\('([\w-]+)'\)/g)) {
 }
 const { activities, tracks, units, grammar, words, emptyAttempt, missingIndex, score, restoreAttempt, choiceLetters } =
   runInContext('({ activities, tracks, units, grammar, words, emptyAttempt, missingIndex, score, restoreAttempt, choiceLetters })', context);
-assert.equal(activities.size, 226);
+assert.equal(activities.size, 227);
 assert.equal(grammar.length, 30);
-assert.equal(tracks.exams.length, 50);
+assert.equal(tracks.exams.length, 51);
 assert.equal(new Set(Array.from(activities.values(), a => a.storageKey)).size, activities.size);
 assert.equal(activities.get('practice').storageKey, 'learn-english:hanoi:01:v1');
 assert.deepEqual(Array.from(activities.get('practice').groups, g => g.questions.length), [2,8,2,4,2,6,2,2,2,6,4]);
@@ -64,11 +64,12 @@ for (const [i,u] of units.entries()) {
 }
 for (let i=1; i<=4; i++) assert(activities.get(`review-${i}`).lesson.story);
 for (const t of grammar) assert(t.rule && t.example && t.trap && t.questions.length >= 3);
-const counts = { course: 52, grammar: 90, words: 266, drills: 80, language: 96, signs: 24, ordering: 24, cloze: 120, cohesion: 48, sentences: 48, reading: 72, pronunciation: 48, exams: 1990 };
+const counts = { course: 52, grammar: 90, words: 266, drills: 80, language: 96, signs: 24, ordering: 24, cloze: 120, cohesion: 48, sentences: 48, reading: 72, pronunciation: 48, exams: 2030 };
 for (const [track, list] of Object.entries(tracks)) {
   assert.equal(list.flatMap(a => a.questions).length, counts[track]);
 }
-const imported = tracks.exams.filter(item => item.id !== 'practice' && item.id !== 'hanoi-02');
+const imported = tracks.exams.filter(item => !item.authored);
+assert.equal(imported.length,48);
 const series = imported.filter(a => a.paper);
 assert.equal(series.length, 38);
 assert.equal(series.filter(a => a.paper.minutes === 60).length, 35);
@@ -255,6 +256,11 @@ const { mockPapers, startMock, closeMock, mockSeconds, restoreMock, mockReport, 
   runInContext('({ mockPapers, startMock, closeMock, mockSeconds, restoreMock, mockReport, missedQuestions, formatClock })', context);
 const mock = activities.get('hanoi-02');
 assert(mockPapers.includes(mock));
+const diagnostic = activities.get('hanoi-03');
+assert(mockPapers.includes(diagnostic));
+assert.deepEqual(Array.from(diagnostic.groups,g => [g.type,g.questions.length]),Array.from(mock.groups,g => [g.type,g.questions.length]));
+const existingItems = new Set(tracks.exams.filter(p=>p !== diagnostic).flatMap(p=>p.questions.map(q=>JSON.stringify([q.prompt,q.choices]))));
+for (const q of diagnostic.questions) assert(!existingItems.has(JSON.stringify([q.prompt,q.choices])),`Duplicate: ${q.prompt}`);
 assert(mockPapers.includes(activities.get('2025-011')));
 assert.deepEqual(Array.from(mock.groups, g => [g.type, g.questions.length]),
   Array.from(activities.get('2026-019').groups, g => [g.type, g.questions.length]));
@@ -289,4 +295,4 @@ const mixedPaper = activities.get('hn26-36');
 const errors = missedQuestions(mixedPaper, mixedPaper.questions.map(() => null));
 assert.equal(errors.length, mixedPaper.count);
 assert(errors.every(i => i < 28 && mixedPaper.questions[i].key !== '?'));
-console.log(`OK: ${activities.size} activities + 48 phrase pairs, 3,054 prompts, 50 papers, ${mockPapers.length} mock options; daily plans, printable booklets, sheet scoring, language previews, signs, sentence ordering, context blanks, pronunciation models, reading evidence, sentence comparisons, gap boards, grading, deadlines, pacing, mistake notebook and review schedules passed.`);
+console.log(`OK: ${activities.size} activities + 48 phrase pairs, 3,094 prompts, ${tracks.exams.length} papers, ${mockPapers.length} mock options; daily plans, printable booklets, sheet scoring, language previews, signs, sentence ordering, context blanks, pronunciation models, reading evidence, sentence comparisons, gap boards, grading, deadlines, pacing, mistake notebook and review schedules passed.`);

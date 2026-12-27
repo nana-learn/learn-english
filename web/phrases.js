@@ -21,6 +21,7 @@ const phraseTargets = {
   '2023-001': {9:'prevent-flooding', 29:'take-part-in'},
   '2019-001': {23:'depend-on'},
   'hanoi-02': {19:'take-part-in', 21:'turn-down', 24:'look-forward-to', 30:'allow-users-to'},
+  'hanoi-03': {7:'take-part-in',8:'further-information',17:'pay-attention-to',19:'put-off',33:'allow-users-to',34:'cut-down-on'},
   'hn26-01': {13:'find-out'},
   'hn26-03': {7:'look-forward-to', 11:'have-access-to', 23:'pay-attention-to', 28:'cut-down-on'},
   'hn26-06': {15:'pay-attention-to'},
