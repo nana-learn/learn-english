@@ -119,7 +119,7 @@ const trainer = (() => {
       <details open><summary>Nên ôn gì trước?</summary>${weak.map(({group,errors}) => {
         const link = group.tip?.[1];
         return `<div class="weak-skill"><button data-jump="${errors[0]}">${group.title} · ${errors.length} câu cần xem</button>
-          <div>${link ? `<a href="#/${link}">Ôn ${activities.get(link).title} →</a>` : ''}${drillLink(group.type)}</div></div>`;
+          <div>${link ? `<a href="#/${link}">Ôn ${activities.get(link).title} →</a>` : ''}${drillLink(group.type)}${group.type === 'fill' ? '<a href="#/cohesion">Ghép đoạn có manh mối →</a>' : ''}</div></div>`;
       }).join('')}</details>` : '<p>Em đã trả lời đúng cả 40 câu. Hãy thử một đề khác để kiểm tra lại.</p>'}
       ${phrasePractice.resultLink(paper, run.answers, true)}
       <a href="#/thi-thu">Về danh sách thi thử →</a></section>`;

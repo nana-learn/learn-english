@@ -36,7 +36,7 @@ const studyTips = {
   equivalent: ['Kiểm tra lần lượt chủ thể, thì và ý khẳng định hoặc phủ định. Tránh lựa chọn làm thay đổi một chi tiết.', 'grammar-29'],
   cues: ['Tách chủ ngữ và động từ chính. Kiểm tra số ít, số nhiều rồi mới xét mệnh đề phụ.', 'grammar-30'],
   signs: ['Xác định hành động được yêu cầu hoặc bị cấm. Đừng thêm điều kiện không có trên biển.', 'unit-8'],
-  fill: ['Thử ghép cả phần trước và sau chỗ trống. Kiểm tra câu đủ chủ ngữ, động từ và hợp mạch ý.', 'unit-10'],
+  fill: ['Đọc cả hai phía chỗ trống. Kiểm tra ngữ pháp, từ nối và đại từ, rồi đọc lại đoạn hoàn chỉnh.', 'grammar-18'],
   forms: ['Xét vị trí chỗ trống, chọn từ loại rồi kiểm tra số nhiều, tiền tố và hậu tố.', 'grammar-4'],
   dictionary: ['So sánh từ trước và sau chỗ trống với các cụm từ trong ví dụ của từ điển.', 'unit-9'],
   rewrite: ['Giữ nguyên ý và mốc thời gian khi đổi cấu trúc. Đọc lại câu từ phần mở đầu cho sẵn.', 'grammar-29'],
@@ -44,7 +44,7 @@ const studyTips = {
 };
 const letters = 'ABCD';
 const activities = new Map();
-const tracks = { course: [], grammar: [], words: [], drills: [], exams: [] };
+const tracks = { course: [], grammar: [], words: [], drills: [], cohesion: [], exams: [] };
 
 function addActivity(track, id, title, label, parts, lesson = null, paper = null) {
   let start = 0;
@@ -58,7 +58,7 @@ function addActivity(track, id, title, label, parts, lesson = null, paper = null
           choices: typeof options === 'string' ? options.split('|') : options || part.choices,
         }));
     const group = { type: part.type, title: part.title || heading, instruction: part.instruction || instruction,
-      start, questions, passage: part.passage, unit: part.unit, tip: part.tip || studyTips[part.type] };
+      start, questions, passage: part.passage, unit: part.unit, clues: part.clues, tip: part.tip || studyTips[part.type] };
     start += questions.length;
     return group;
   });

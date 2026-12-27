@@ -24,6 +24,17 @@ Sau khi chữa lỗi trong một đề, vào [Luyện dạng](https://nana-learn
 
 **Căn cứ biên soạn:** [Phân tích đề Hà Nội 2026 trên VTV](https://vtv.vn/de-thi-va-dap-an-mon-tieng-anh-vao-lop-10-ha-noi-nam-2026-100260530162032529.htm) nhấn mạnh cụm từ cố định, cụm động từ và việc thay đổi cách hỏi sắp xếp câu. [Pan & Rickard (2018), tổng quan về vận dụng sau luyện tập](https://doi.org/10.1037/bul0000151) cho thấy lợi ích phụ thuộc cách đặt câu hỏi và bối cảnh. Các cặp A/B dùng tình huống khác nhau thay vì chỉ đảo đáp án. Mốc 24 giờ, công thức xếp bài và câu hỏi là lựa chọn của website, không phải quy định thi hay kết luận về khoảng ôn tối ưu.
 
+## Ghép đoạn văn
+
+Các mã đề 011 (2025) và 019 (2026) có bốn vị trí cần điền câu hoặc cụm từ. [Phân tích mã 001 năm 2026](https://langgo.edu.vn/de-thi-tieng-anh-vao-10-ha-noi-2026) cũng mô tả dạng này. Trong [12 đoạn tự soạn](https://nana-learn.github.io/learn-english/#/cohesion), em có thể luyện theo từng chủ đề cùng với Unit tương ứng.
+
+1. Đọc lướt toàn đoạn. Trước khi ghép, thử dự đoán ô trống cần một câu hoàn chỉnh hay chỉ một phần câu.
+2. Chọn ô trong đoạn hoặc nút số, rồi chọn A–D. Nếu chọn lại cụm đang dùng, hai ô đổi chỗ; nếu ô hiện tại còn trống thì ô cũ trở thành trống. Dùng **Ô trống tiếp** để rà lại.
+3. Nếu phân vân, bật **Manh mối hai phía**. Đọc các từ được tô nổi ở cả hai bên, kiểm tra đại từ, thứ tự, ý tương phản, nguyên nhân, mục đích hoặc cấu trúc câu. Không chọn chỉ vì thấy một từ lặp lại. Đọc lại toàn đoạn trước khi nộp.
+4. Sau khi nộp, chọn từng ô để xem giải thích. Bấm **Xem bài em ghép** để đối chiếu với đoạn đã chữa. Trong kho đề, dấu `?` ở đoạn chữa là câu thảo luận, không tính điểm. Trang tổng hợp chỉ tính kết quả 12 bài riêng, không dùng điểm thi thử. Nếu còn mắc lỗi, em có thể mở một bài chưa hoàn thành có cùng loại manh mối.
+
+Phương pháp đọc trước và sau chỗ trống, gạch chân từ liên kết và đọc lại toàn đoạn tham khảo [Cambridge English, B1 Preliminary for Schools Reading Part 4, tr. 1–4](https://www.cambridgeenglish.org/images/563304-B1-Preliminary-for-Schools-Reading-Part-4.pdf#page=4). Website áp dụng cách đọc, không dùng số câu hay ngữ liệu của bài thi Cambridge. Đây là hoạt động luyện tập, không phải dự báo cấu trúc thi năm tới.
+
 ## Ôn cụm từ trong ngữ cảnh
 
 Vào **Từ vựng → Ôn cụm từ vào 10** (`#/phrases`). Ví dụ, nếu em sai câu 6 hoặc 8 của mã 019, sau khi nộp có thể mở lượt luyện riêng cho *set a goal* hoặc *cut down on*. Câu luyện dùng ngữ liệu mới, không lặp nguyên câu thi. Tự nhớ cả cụm trước, sau đó xử lí câu trắc nghiệm để phân biệt nghĩa, giới từ và dạng từ trong tình huống khác.
