@@ -157,6 +157,8 @@ async function studentFlows() {
   check(find('#trainer input:checked').value === 'A' && count('.flagged') === 1,'Lost mock state');
   await go('so-loi');
   check(find('#mock-clock') && !find('#mistake-step'),'Notebook interrupted the mock');
+  await go('tien-do');
+  check(find('#mock-clock') && !find('#progress-view'),'History interrupted a mock');
   await go('sua-loi/hanoi-02/sao');
   check(find('#mock-clock') && !find('#retry-step'),'Starred route revealed questions during the mock');
   click('#answer-sheet [data-jump="14"]');
@@ -175,6 +177,24 @@ async function studentFlows() {
   check(find('.feedback.right'),'Starred retry grading failed');
   click('#retry-step');
   check(find('#trainer').textContent.includes('Đúng cả hai lượt: 1'),'Starred summary missing');
+  await go('tien-do');
+  check(count('[data-run]') === 1,'Mock recorded twice or paper score included');
+  const goal = find('#progress-goal');
+  goal.value = '8'; goal.dispatchEvent(new Event('change'));
+  check(find('.goal-note').textContent.includes('31 câu'),'Incorrect target gap');
+  await go('thi-thu');
+  find('#mock-select').value = 'hanoi-02'; click('#mock-start');
+  await waitFor(()=>find('#mock-clock'),'retake');
+  click('#trainer input[value=A]'); click('#answer-sheet [data-jump="1"]');
+  click('#trainer input[value=C]'); click('#trainer [data-submit]');
+  await waitFor(()=>find('.mock-result'),'retake submission');
+  frame.width = 350;
+  await go('tien-do/hanoi-02');
+  await load(true);
+  check(count('[data-run]') === 2 && count('.progress-skill') === 11,'History lost a retake');
+  check(find('#progress-goal').value === '8' && find('.progress-detail').textContent.includes('+0.25 điểm'),'Retake comparison');
+  click('[data-run="1"]');
+  check(!find('.progress-detail [href*="thi-thu/"]'),'Older summary links to a different attempt');
   layout();
 }
 studentFlows().then(()=>'ok',error=>`${step}: ${error.stack || error}`).then(body=>fetch('/result',{method:'POST',body}));

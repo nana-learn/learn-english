@@ -48,6 +48,14 @@ Sau khi nộp, mở **Thời gian theo dạng**. Bảng cho biết khi nào em �
 
 Bảng đổi đáp án so sánh lựa chọn **đầu tiên** với lựa chọn **khi nộp**, không đếm những lần đổi rồi quay lại đáp án đầu. Tự hỏi: em tìm ra bằng chứng mới hay chỉ thấy phân vân? Không nên giữ hoặc đổi đáp án theo một quy tắc cứng. Tham khảo [Cambridge English, Exam day tips, tr. 11](https://www.cambridgeenglish.org/images/47528-information-for-candidates-document.pdf#page=11) và [Kruger, Wirtz và Miller (2005) về việc sửa đáp án trắc nghiệm](https://pubmed.ncbi.nlm.nih.gov/15898871/). Đây không phải dự báo điểm thi của học sinh Hà Nội.
 
+## Theo dõi tiến độ thi thử
+
+Mở [Tiến độ thi thử](https://nana-learn.github.io/learn-english/#/tien-do), đặt mốc tự luyện nếu muốn. Ví dụ, 8/10 tương ứng 32 câu đúng theo cách chấm mô phỏng. Nếu vừa đúng 29 câu, chọn một dạng hay sai rồi luyện thêm trước khi thử lại. Lịch sử chỉ gồm lượt thi có đồng hồ đã nộp, kể cả khi hết giờ. Không tính phiếu giấy, lượt luyện không bấm giờ hay lượt làm lại câu sai.
+
+Mỗi đề chỉ giữ bài làm chi tiết mới nhất. Lịch sử lưu riêng tối đa 30 bản tóm tắt trên trình duyệt: mã bài, thời điểm bắt đầu và nộp, số câu đúng và trống từng dạng. Trang nhận lại các kết quả cũ còn trên máy, không thể khôi phục lượt đã bị ghi đè trước khi có lịch sử. Chỉ hiển thị chênh lệch với lượt trước **cùng đề**. Ngay cả khi đó, điểm có thể tăng vì em đã quen đề. Hãy thử một đề khác để kiểm tra khả năng vận dụng; đây không phải dự đoán trúng tuyển. Sổ lỗi sai và gợi ý luyện dạng vẫn chỉ tính một kết quả mỗi đề.
+
+Tham khảo [Harkin và cộng sự (2016)](https://pubmed.ncbi.nlm.nih.gov/26479070/) về theo dõi tiến độ thực hiện mục tiêu. Nghiên cứu không kiểm chứng riêng các mốc điểm của bài thi Hà Nội.
+
 ## Ôn câu đã đánh dấu
 
 Khi thi thử, đánh dấu ★ các câu em muốn kiểm tra lại. Sau khi nộp, chọn **Thử lại câu đã đánh dấu** để tự làm lại cả những câu đã chọn đúng. Chỉ sau khi bấm **Kiểm tra** em mới thấy lời giải và lựa chọn cũ. Tổng kết phân biệt câu đúng cả hai lượt, câu vừa sửa được và câu còn cần luyện. Điểm gốc không đổi. Một câu đúng có dấu ★ không tự trở thành lỗi trong sổ.

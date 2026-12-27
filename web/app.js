@@ -567,7 +567,7 @@ async function route() {
   $('audio-status').textContent = '';
   const [id, n, source] = location.hash.slice(2).split('/');
   const activity = activities.get(id);
-  const training = ['thi-thu','sua-loi','so-loi','in-de','cham-phieu'].includes(id);
+  const training = ['thi-thu','sua-loi','so-loi','in-de','cham-phieu','tien-do'].includes(id);
   const vocabularyMode = id === 'phrases' || id === 'recall';
   const track = vocabularyMode ? 'words' : training ? 'thi-thu' : activity?.track || (Object.hasOwn(tracks,id) ? id : 'course');
   const tab = id === 'today' || guidedTracks.includes(track) ? 'drills' : track;

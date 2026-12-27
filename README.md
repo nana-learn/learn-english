@@ -56,7 +56,7 @@ Làm xong, mở [Chấm phiếu giấy](https://nana-learn.github.io/learn-engli
 
 Tiến độ và câu trả lời được lưu bằng `localStorage` theo từng bài trên trình duyệt hiện tại. Không cần tài khoản. Đề tự luyện cũ dùng lại khóa lưu trước đây. Khi còn thiếu câu bắt buộc, nút nộp bài đưa người học tới câu trống mà không hiện đáp án. Có thể làm lại sau khi xem kết quả. Trong kho **Thi vào 10**, thời gian chỉ là gợi ý.
 
-Trong **Thi thử** (`#/thi-thu`), thời gian 60 phút bắt đầu khi nhấn nút và đề đã tải xong. Học sinh có thể bỏ qua, đánh dấu, quay lại câu hỏi hoặc nộp sớm. Mỗi câu đúng được 0,25 điểm; câu trống hoặc sai được 0. Tải lại hay đóng tab không đặt lại thời hạn. Khi mở lại sau hạn, bài được chấm theo các lựa chọn đã lưu. Chỉ giữ lần thi thử gần nhất của mỗi đề, tách riêng khỏi tiến độ luyện không bấm giờ.
+Trong **Thi thử** (`#/thi-thu`), thời gian 60 phút bắt đầu khi nhấn nút và đề đã tải xong. Học sinh có thể bỏ qua, đánh dấu, quay lại câu hỏi hoặc nộp sớm. Mỗi câu đúng được 0,25 điểm; câu trống hoặc sai được 0. Tải lại hay đóng tab không đặt lại thời hạn. Khi mở lại sau hạn, bài được chấm theo các lựa chọn đã lưu. Bài làm chi tiết giữ lần thi thử gần nhất của mỗi đề, tách riêng khỏi tiến độ luyện không bấm giờ. [Tiến độ thi thử](https://nana-learn.github.io/learn-english/#/tien-do) giữ tối đa 30 bản tóm tắt để so sánh số câu đúng, trống và mức thay đổi theo dạng khi làm lại cùng đề. Có thể đặt mục tiêu riêng; đây không phải dự báo điểm thi.
 
 Trước khi thi, có thể tắt nhắc soát bài hoặc chọn nhắc khi còn 3, 5 hay 10 phút. Sau khi nộp, xem [phân bổ thời gian và các câu đã đổi đáp án](docs/hanoi.md#phân-bổ-thời-gian-và-soát-bài). Đồng hồ và cách chấm không đổi.
 

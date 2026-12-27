@@ -6,11 +6,13 @@ const trainer = (() => {
   let interval, stopTracking, generation = 0;
   const notebook = createNotebook(root, ready, question);
   const sheets = createSheetChecker(root, ready, question, correction);
+  const progress = createProgress(root);
 
   function saveRun(paper, run) {
     records.set(paper.id, run);
     try { localStorage.setItem(prefix + paper.id, JSON.stringify(run)); }
     catch { $('storage').hidden = false; }
+    if (run.ended !== null) progress.record(paper,run);
   }
   function getRun(paper) {
     if (!records.has(paper.id)) {
@@ -18,6 +20,8 @@ const trainer = (() => {
       try { run = restoreMock(JSON.parse(localStorage.getItem(prefix + paper.id))); }
       catch { $('storage').hidden = false; }
       records.set(paper.id, run);
+      // Preserve the most recent pre-history result before a retake replaces it.
+      if (run?.ended != null) progress.record(paper,run);
     }
     const run = records.get(paper.id);
     if (run && closeMock(run, Date.now())) saveRun(paper, run);
@@ -64,6 +68,7 @@ const trainer = (() => {
       <a href="#/cham-phieu" class="mock-link">Chấm phiếu đã làm trên giấy →</a>
       <p class="note">Chỉ dùng đề đủ 40 câu A–D, không có câu tranh luận. Điểm thi thử lưu riêng với <a href="#/exams">luyện đề không bấm giờ</a>.</p></div></section>
       ${admissionsNotice()}
+      <a class="result-row" href="#/tien-do"><span><b>Tiến độ thi thử</b><br>Đặt mục tiêu và so sánh các lần làm cùng đề.</span><b>Xem lịch sử →</b></a>
       ${completed.length ? `<section class="block"><h2>Kết quả thi thử gần nhất theo đề</h2>${completed.map(p => {
         const run = getRun(p);
         return `<a class="result-row" href="#/thi-thu/${p.id}"><span>${p.title}<br><small>${new Date(run.ended).toLocaleDateString('vi-VN')}</small></span><b>${score(p, run.answers).grade}/10 · Xem lại →</b></a>`;
@@ -81,7 +86,7 @@ const trainer = (() => {
     $('mock-start').onclick = async () => {
       const paper = activities.get(pick.value);
       const minutes = Number($('mock-reserve').value);
-      if (getRun(paper) && !confirm('Thi lại sẽ thay kết quả thi thử trước của đề này. Tiếp tục?')) return;
+      if (getRun(paper) && !confirm('Thi lại sẽ thay bài làm chi tiết của đề này. Điểm cũ vẫn có trong lịch sử 30 lượt gần nhất. Tiếp tục?')) return;
       if (!await ready(paper)) return;
       if (!activePaper()) saveRun(paper, startMock(paper, Date.now(),minutes));
       const hash = `#/thi-thu/${paper.id}`;
@@ -168,6 +173,7 @@ const trainer = (() => {
       ${starred ? `<div class="starred-review"><b>★ Câu em đánh dấu</b>
         <p>${starred.correct} đúng · ${starred.wrong} sai · ${starred.blank} trống</p>
         <a class="drill-link" href="#/sua-loi/${paper.id}/sao">Thử lại ${starred.queue.length} câu đã đánh dấu →</a></div>` : ''}
+      <a class="drill-link" href="#/tien-do/${paper.id}">So sánh các lần thi đề này →</a>
       ${timingResults(paper,run)}
       ${phrasePractice.resultLink(paper, run.answers, 'timed')}
       <a href="#/thi-thu">Về danh sách thi thử →</a></section>`;
@@ -347,6 +353,7 @@ const trainer = (() => {
     const [,mode,id,origin] = location.hash.split('/');
     const active = activePaper();
     if (!active && mode === 'so-loi') return notebook.open(id === 'luot');
+    if (!active && mode === 'tien-do') return progress.open(id,getRun);
     if (!active && mode === 'cham-phieu') return sheets.open(id,origin);
     if (!active && mode === 'in-de') {
       const target = mockPapers.find(p => p.id === (id || 'hanoi-02'));
