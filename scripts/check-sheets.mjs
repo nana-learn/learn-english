@@ -6,6 +6,9 @@ import { runInContext } from 'node:vm';
 export function checkSheets(context) {
   const {mockPapers,activities,practiceCode,sheetPath,blankSheet,restoreSheet,sheetBlock,sheetResult} = runInContext(
     '({mockPapers,activities,practiceCode,sheetPath,blankSheet,restoreSheet,sheetBlock,sheetResult})',context);
+  const {revisionSource,mistakeIndex,skillReport,emptyAttempt,phrasePriorities} = runInContext(
+    '({revisionSource,mistakeIndex,skillReport,emptyAttempt,phrasePriorities})',context);
+  const none = () => null;
   assert.equal(sheetBlock('a b c d — xABDC'),'ABCD-XABDC');
   for (const bad of ['ABACQ','ABC?','ABCDABCDABCD','0123456789','A<>']) assert.equal(sheetBlock(bad),null);
   assert.equal(restoreSheet({blocks:['A','','',''],submittedAt:10}).submittedAt,null);
@@ -30,6 +33,27 @@ export function checkSheets(context) {
     assert.equal(partial.answers[11],keys[11]);
     assert.equal(partial.answers[10],null);
     assert.equal(sheetResult(activities.get('2026-019'),input),null);
+    const onPaper = () => partial;
+    const older = () => ({graded:true,submittedAt:10,answers:keys});
+    const newer = () => ({graded:true,submittedAt:15,answers:keys});
+    const timed = () => ({started:5,ended:8,answers:keys});
+    assert.equal(revisionSource(p,older,none,onPaper).mode,'sheet');
+    assert.equal(revisionSource(p,newer,none,onPaper).mode,'study');
+    assert.equal(revisionSource(p,older,timed,onPaper).mode,'timed');
+    assert.equal(revisionSource(p,older,()=>({ended:null}),onPaper),null);
+    assert.equal(mistakeIndex([p],older,timed,onPaper).size,0);
+    const entries = mistakeIndex([p],older,none,onPaper);
+    assert.equal(entries.size,4);
+    assert(entries.get(`${p.id}:10`).multiple);
+    assert(!entries.get(`${p.id}:9`).multiple);
+    const report = skillReport([p],older,none,onPaper);
+    assert.equal(report.paperCount,1);
+    const sum = name => [...report.stats.values()].reduce((total,row) => total+row[name],0);
+    assert.deepEqual([sum('total'),sum('correct'),sum('blank'),sum('multiple')],[40,36,2,1]);
+    if (p.id === 'hanoi-02') {
+      const phrase = {...full,answers:keys.with(18,null)};
+      assert.deepEqual([...phrasePriorities(emptyAttempt,none,a => a===p ? phrase : null)],['take-part-in']);
+    }
     if (p.paper) assert(!p.loaded);
   }
 }

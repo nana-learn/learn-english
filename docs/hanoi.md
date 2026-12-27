@@ -20,7 +20,7 @@ Hà Nội tổ chức bài Ngoại ngữ năm 2026 theo hình thức trắc nghi
 2. Tô kín một ô A–D cho mỗi câu. Khi đổi đáp án, tẩy sạch ô cũ. Sau mỗi nhóm, kiểm tra lại số thứ tự để phát hiện tô lệch hàng.
 3. Trước khi hết giờ, soát mã, các ô bỏ trống và câu tô hai ô. Sau khi hoàn thành, vào [Chấm phiếu giấy](https://nana-learn.github.io/learn-english/#/cham-phieu) và chọn đúng mã luyện ở đầu đề. In đề không thay đổi kết quả trên máy.
 
-Nhập từng cột theo chiều dọc. Ví dụ `ABC-DXABCD` có 10 vị trí: câu thứ 4 bỏ trống, câu thứ 6 tô nhiều ô. Không bỏ qua vị trí nào khi nhập, vì sẽ làm lệch các câu phía sau. Bấm vào số câu để sửa đúng kí tự. Chấm theo đáp án của bản luyện; mỗi câu đúng 0,25 điểm, `-` và `X` đều được 0 nhưng được thống kê riêng. Chọn số câu trong kết quả để đọc lời giải hoặc **Làm lại** để tự sửa trước khi xem đáp án. Mỗi mã lưu một phiếu mới nhất trên trình duyệt, tách khỏi thi thử và kho đề. Không tải ảnh lên và không nhập thông tin cá nhân.
+Nhập từng cột theo chiều dọc. Ví dụ `ABC-DXABCD` có 10 vị trí: câu thứ 4 bỏ trống, câu thứ 6 tô nhiều ô. Không bỏ qua vị trí nào khi nhập, vì sẽ làm lệch các câu phía sau. Bấm vào số câu để sửa đúng kí tự. Chấm theo đáp án của bản luyện; mỗi câu đúng 0,25 điểm, `-` và `X` đều được 0 nhưng được thống kê riêng. Chọn số câu trong kết quả để đọc lời giải hoặc **Làm lại** để tự sửa trước khi xem đáp án. Mở **Nhóm lỗi trên phiếu** để nhảy tới câu cần sửa hoặc luyện bài tương ứng trong bối cảnh khác. Nếu câu sai có cụm từ đã liên kết, em có thể chuyển sang lượt ôn cụm từ riêng. Mỗi mã lưu một phiếu mới nhất trên trình duyệt, tách khỏi thi thử và kho đề. Không tải ảnh lên và không nhập thông tin cá nhân.
 
 Đây là phiếu tự soạn để luyện, **không phải mẫu chính thức hoặc phiếu chấm máy**. Mã luyện do trang quy ước. Khi dự thi, làm theo giấy báo thi và hướng dẫn của cán bộ coi thi. Tham khảo [thông báo hình thức thi Ngoại ngữ năm 2026](https://cms.baochinhphu.vn/cong-bo-mon-thi-thu-3-vao-lop-10-tai-ha-noi-10226012917352571.htm) và [hướng dẫn ghi, tô phiếu của Trường Nguyễn Tất Thành](https://ntthnue.edu.vn/huong-dan-cach-ghi-va-to-phieu-tra-loi-trac-nghiem-ki-thi-vao-lop-10-nam-2026-4702).
 
@@ -36,7 +36,7 @@ Bảng đổi đáp án so sánh lựa chọn **đầu tiên** với lựa chọ
 
 Mở [Sổ lỗi sai](https://nana-learn.github.io/learn-english/#/so-loi) sau khi nộp đề. Khác với **Làm lại** toàn bộ lỗi của một đề, mỗi lượt trong sổ có tối đa 5 câu. Có thể ôn riêng một dạng hoặc trộn các dạng. Thử trả lời khi chưa nhìn thấy lựa chọn cũ. Sau khi bấm **Kiểm tra**, đối chiếu lời giải và giải thích vì sao phương án cũ không phù hợp. Mở bài luyện liên quan để kiểm tra xem em có vận dụng được trong câu mới không.
 
-- Chỉ lấy câu trắc nghiệm chấm được trong 50 đề. Không lấy 103 câu thảo luận, 44 câu tự viết hoặc bài chưa nộp. Nếu cùng đề có cả hai chế độ, ưu tiên lần thi thử đã nộp gần nhất. Đang thi thì đường dẫn sổ đưa về bài thi, không hiện lời giải.
+- Chỉ lấy câu trắc nghiệm chấm được trong 50 đề. Không lấy 103 câu thảo luận, 44 câu tự viết hoặc bài chưa nộp. Nếu có nhiều kết quả cho cùng đề, ưu tiên lần thi thử đã nộp gần nhất. Nếu không có thi thử, dùng kết quả mới hơn giữa phiếu giấy và bài luyện trên màn hình. Câu tô nhiều ô được ghi riêng, không nhầm với bỏ trống. Đang thi thì đường dẫn sổ đưa về bài thi, không hiện lời giải.
 - Ưu tiên câu đến hạn, sau đó câu sai chưa ôn, cuối cùng là câu trống chưa ôn. Trong mỗi nhóm, trộn nhiều dạng và nguồn đề nếu có. Khi hết câu cần ôn, em có thể chọn **Ôn sớm**.
 - Kiểm tra sai thì hẹn lại sau 10 phút. Đúng khi đến hạn thì giãn khoảng ôn lần lượt 1, 3, 7 và tối đa 14 ngày. Đúng trước hạn không làm mất lịch đã hẹn. Mỗi câu chỉ cập nhật lịch một lần khi kiểm tra, kể cả khi tải lại trang xem lời giải.
 - Khi **Tạm dừng**, sổ giữ cả lựa chọn đang làm dở. Chọn **Kết thúc lượt này** để đổi nhóm câu mà vẫn giữ lịch của những câu đã kiểm tra. Nộp lại đề nguồn sẽ thay kết quả cũ của chế độ đó; các câu thuộc kết quả đã thay không mang theo lịch cũ.
@@ -49,7 +49,7 @@ Sau khi chữa lỗi trong một đề, vào [Luyện dạng](https://nana-learn
 
 **Cách chọn bài:**
 
-- Chỉ tổng hợp các đề đã nộp có 40 câu, đúng 11 dạng và số câu như bảng dưới. Nếu cùng một đề đã được nộp ở cả hai chế độ, chỉ dùng kết quả thi thử. Không tính bài đang làm, câu thảo luận, bài viết hay điểm luyện dạng. Câu trống của bài thi thử đã kết thúc tính là sai.
+- Chỉ tổng hợp các đề đã nộp có 40 câu, đúng 11 dạng và số câu như bảng dưới. Mỗi đề lấy một kết quả như quy tắc của sổ lỗi sai: ưu tiên thi thử, rồi đến phiếu giấy hoặc bài luyện nộp gần nhất. Không tính bài đang làm, câu thảo luận, bài viết hay điểm luyện dạng. Câu trống của bài thi thử đã kết thúc tính là sai.
 - Gợi ý tiếp tục bài dở trước. Sau khi nộp một bài trong cặp, bài còn lại được ưu tiên sau 24 giờ. Không có giới hạn bắt buộc. Trong cùng một nhóm ưu tiên, xếp theo **tỉ lệ sai × số câu của dạng trong đề**. Ví dụ sai 50% phần đọc hiểu (6 câu) xếp trước sai 100% phần trọng âm (2 câu). Đây không phải điểm dự báo.
 - Khi chưa có dữ liệu, bắt đầu từ cụm từ trong ngữ cảnh. Cả 22 bài đều có thể mở trực tiếp mà không cần thi trước.
 

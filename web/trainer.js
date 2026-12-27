@@ -164,7 +164,7 @@ const trainer = (() => {
             ${guideLink(group)}</div></div>`;
       }).join('')}</details>` : '<p>Em đã trả lời đúng cả 40 câu. Hãy thử một đề khác để kiểm tra lại.</p>'}
       ${timingResults(paper,run)}
-      ${phrasePractice.resultLink(paper, run.answers, true)}
+      ${phrasePractice.resultLink(paper, run.answers, 'timed')}
       <a href="#/thi-thu">Về danh sách thi thử →</a></section>`;
   }
   function showPaper(paper, run) {
@@ -357,5 +357,6 @@ const trainer = (() => {
     records.clear();
     if (!root.hidden) route();
   });
-  return { open, stop, shortcut, timedAttempt: paper => fitsHanoiFormat(paper) ? getRun(paper) : null };
+  return {open, stop, shortcut, sheetAttempt:sheets.resultFor,
+    timedAttempt:paper => fitsHanoiFormat(paper) ? getRun(paper) : null};
 })();

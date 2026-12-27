@@ -178,12 +178,12 @@ function reviewTime(timestamp) {
   return new Date(timestamp).toLocaleString('vi-VN', {hour:'2-digit', minute:'2-digit', day:'numeric', month:'numeric'});
 }
 function drillCatalog() {
-  const report = skillReport(tracks.exams, attempt, trainer.timedAttempt);
+  const report = skillReport(tracks.exams, attempt, trainer.timedAttempt, trainer.sheetAttempt);
   const rows = skillPlan(report, attempt, Date.now());
   const first = rows[0];
   if (first.next) $('resume').innerHTML = resumeLink(first.next);
   else $('resume').innerHTML = '<a class="primary" href="#/thi-thu">Thử sức với đề 60 phút →</a>';
-  const basis = report.paperCount ? `Dựa trên ${report.paperCount} đề đã nộp đúng bố cục Hà Nội. Chỉ tính câu chấm được; bỏ trống khi thi thử tính là sai. Nếu cùng đề, ưu tiên kết quả thi thử.` :
+  const basis = report.paperCount ? `Dựa trên ${report.paperCount} đề đã nộp đúng bố cục Hà Nội. Câu trống và câu tô nhiều ô tính là sai. Mỗi đề chỉ tính một lần: ưu tiên kết quả thi thử, sau đó chọn bài luyện hoặc phiếu giấy nộp gần nhất.` :
     'Chưa có kết quả đề phù hợp. Em có thể bắt đầu bằng cụm từ trong ngữ cảnh hoặc làm một đề để tìm dạng cần ôn.';
   $('listing').innerHTML = `<div class="guided-links">
     ${guidedTracks.map(id => `<a class="result-row" href="#/${id}"><b>${headings[id][1]} →</b><span>${guides[id].intro}</span></a>`).join('')}
@@ -191,12 +191,12 @@ function drillCatalog() {
     <section class="block"><h2>${first.next ? 'Gợi ý ôn tập' : 'Kết quả luyện theo dạng'}</h2>
     <p class="note">${basis} Ưu tiên bài đang làm, bài đến hạn ôn rồi đến dạng có tỉ lệ sai cao và nhiều câu trong đề.</p>
     <div class="skill-list">${rows.map(row => {
-      const {type, weight, correct, total, blank, started, dueAt, due, next} = row;
+      const {type, weight, correct, total, blank, multiple, started, dueAt, due, next} = row;
       const status = started ? 'Đang làm' : due ? 'Đến lượt ôn' : dueAt ? `Gợi ý ôn từ ${reviewTime(dueAt)}` : !next ? 'Đã xong cả hai bài' : row === first ? 'Nên bắt đầu' : '';
       return `<section class="skill-tile"><div class="row"><small>${weight}/40 câu trong đề</small>
         ${status ? `<span class="pill ${due ? 'due' : ''}">${status}</span>` : ''}</div>
         <h3>${types[type][0]}</h3>
-        <p class="note">${total ? `Trong các đề: ${correct}/${total} đúng${blank ? ` · ${blank} bỏ trống` : ''}` : 'Chưa có dữ liệu từ đề'}</p>
+        <p class="note">${total ? `Trong các đề: ${correct}/${total} đúng${blank ? ` · ${blank} bỏ trống` : ''}${multiple ? ` · ${multiple} tô nhiều ô` : ''}` : 'Chưa có dữ liệu từ đề'}</p>
         ${drillPairs.get(type).map((a,i) => `<a class="drill-choice" href="#/${a.id}"><span>${i ? 'B' : 'A'}</span>
           <span>${a.title}</span>${badge(a) || '<b aria-hidden="true">→</b>'}</a>`).join('')}</section>`;
     }).join('')}</div></section>

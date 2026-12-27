@@ -9,7 +9,7 @@ function createNotebook(root, ready, question) {
   }
   function stop() { clearTimeout(refreshTimer); }
   function open(session) {
-    entries = mistakeIndex(tracks.exams,attempt,trainer.timedAttempt);
+    entries = mistakeIndex(tracks.exams,attempt,trainer.timedAttempt,trainer.sheetAttempt);
     if (!book) {
       try { book = JSON.parse(localStorage.getItem(storageKey)); }
       catch { $('storage').hidden = false; }
@@ -38,7 +38,7 @@ function createNotebook(root, ready, question) {
          <p id="mistake-plan" class="note" role="status"></p><button class="primary" id="mistake-start"></button>`}</div></section>
       ${entries.size ? '<section class="block"><h2>Lịch ôn theo dạng</h2><div id="mistake-groups"></div></section>' : ''}
       <details class="exam-source"><summary>Câu nào được đưa vào sổ?</summary>
-        <p>Sổ chỉ lấy câu trắc nghiệm sai hoặc bỏ trống trong 50 đề đã nộp. Không tính câu thảo luận, bài viết hay bài đang làm. Nếu đã nộp cùng một đề ở hai chế độ, ưu tiên lần thi thử gần nhất.</p>
+        <p>Sổ chỉ lấy câu trắc nghiệm sai hoặc bỏ trống trong 50 đề đã nộp. Không tính câu thảo luận, bài viết hay bài đang làm. Mỗi đề chỉ tính một lần: ưu tiên lần thi thử đã nộp, nếu không có thì lấy bài luyện hoặc phiếu giấy nộp gần nhất. Phiếu tô nhiều ô được tính là sai.</p>
         <p>Ưu tiên câu đến hạn, rồi câu sai chưa ôn và cuối cùng là câu trống. Trộn nhiều dạng và đề nếu có. Sau khi bấm Kiểm tra trong sổ, sai thì gặp lại sau 10 phút; đúng thì ôn sau 1, 3, 7 rồi 14 ngày. Ôn đúng trước hạn không lùi lịch.</p>
         <p>Chỉ kết quả kiểm tra trong sổ mới cập nhật lịch này. Làm lại đề tạo một kết quả mới. Lịch là gợi ý luyện tập, không phải quy định thi. <a href="https://ies.ed.gov/ncee/wwc/PracticeGuide/1">IES · Tự kiểm tra và ôn cách quãng</a></p></details>`;
     if (!entries.size) return;
@@ -105,15 +105,16 @@ function createNotebook(root, ready, question) {
     if (index === items.length) return summary(items);
     const item = items[index];
     const entry = entries.get(item.id);
-    const {paper,group,answer,timed} = entry;
+    const {paper,group,answer,mode,multiple} = entry;
+    const source = mode === 'sheet' ? `Phiếu giấy · Mã ${practiceCode(paper)}` : mode === 'timed' ? 'Thi thử' : 'Luyện đề';
     if (!await ready(paper,'#/so-loi')) return;
     const answers = [];
     answers[entry.index] = item.answer;
     const last = index+1 === items.length;
     root.innerHTML = `<article class="retry"><div class="row"><b>Sổ lỗi sai · ${index+1}/${items.length}</b><a href="#/so-loi">Tạm dừng</a></div>
-      <h2>${paper.title} · Câu ${entry.index+1}</h2><p class="note">${timed ? 'Thi thử' : 'Luyện đề'} · Tự trả lời trước khi xem lựa chọn cũ.</p>
+      <h2>${paper.title} · Câu ${entry.index+1}</h2><p class="note">${source} · Tự trả lời trước khi xem lựa chọn cũ.</p>
       ${question(paper,entry.index,{answers,graded:checked})}
-      ${checked ? `<div class="mistake-feedback">Lần làm đề: ${answer ? `chọn ${answer}` : 'bỏ trống'} · Ôn lại ${reviewTime(book.records[item.id].due)}
+      ${checked ? `<div class="mistake-feedback">Lần làm đề: ${multiple ? 'tô nhiều ô' : answer ? `chọn ${answer}` : 'bỏ trống'} · Ôn lại ${reviewTime(book.records[item.id].due)}
         <div class="practice-links">${guideLink(group)}${drillLink(group.type)}</div></div>` : ''}
       <button class="primary" id="mistake-step" ${item.answer ? '' : 'disabled'}>${!checked ? 'Kiểm tra' : last ? 'Xem tổng kết' : 'Câu tiếp theo →'}</button></article>`;
     root.oninput = ({target}) => {

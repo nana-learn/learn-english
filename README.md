@@ -39,7 +39,7 @@ Lịch ôn và lượt làm dở được lưu riêng trên trình duyệt. Làm
 
 Mở [In đề và phiếu trả lời](https://nana-learn.github.io/learn-english/#/in-de) hoặc chọn đề ở **Thi thử → In đề này và phiếu trả lời**. Có thể in cả bộ, chỉ đề hoặc chỉ phiếu trên khổ A4. Trang in không hiện đáp án, điểm, ghi chú hay lời giải; mở trang không bắt đầu thi thử. [Hướng dẫn luyện tô phiếu](docs/hanoi.md#luyện-trên-giấy).
 
-Làm xong, mở [Chấm phiếu giấy](https://nana-learn.github.io/learn-english/#/cham-phieu), chọn đúng mã luyện và nhập 4 cột, mỗi cột 10 kí tự. Dùng `-` cho câu trống, `X` cho câu tô nhiều ô. Không nhập tên hay số báo danh. Có thể sửa dữ liệu đã nhập, xem lời giải và làm lại từng lỗi. Bản chấm giấy được lưu riêng trên trình duyệt, không thay điểm đề online hay thi thử.
+Làm xong, mở [Chấm phiếu giấy](https://nana-learn.github.io/learn-english/#/cham-phieu), chọn đúng mã luyện và nhập 4 cột, mỗi cột 10 kí tự. Dùng `-` cho câu trống, `X` cho câu tô nhiều ô. Không nhập tên hay số báo danh. Có thể sửa dữ liệu đã nhập, xem lời giải và làm lại từng lỗi. Bản chấm giấy được lưu riêng trên trình duyệt, không thay điểm đề online hay thi thử. Mở **Nhóm lỗi trên phiếu** để ôn theo dạng hoặc luyện cụm từ liên quan. Sổ lỗi sai và bảng luyện dạng chỉ tính mỗi đề một lần: ưu tiên kết quả thi thử, rồi đến bài luyện hoặc phiếu giấy nộp gần nhất.
 
 ## Sổ lỗi sai
 

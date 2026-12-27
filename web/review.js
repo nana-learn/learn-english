@@ -11,24 +11,37 @@ function validReview(record) {
     Number.isSafeInteger(record.due) && record.due > 0 && record.due <= 8640000000000000;
 }
 
+// The notebook and the skill plan count a paper once. A submitted timed mock
+// takes precedence. Otherwise use the newer of the online and printed attempts.
+function revisionSource(paper, studyAttempt, timedAttempt, sheetAttempt) {
+  const run = timedAttempt(paper);
+  if (run?.ended === null) return null;
+  if (run?.ended != null) return {mode:'timed',time:run.started ?? run.ended,result:run};
+  const study = studyAttempt(paper);
+  const sheet = sheetAttempt?.(paper);
+  if (sheet?.submittedAt && (!study?.graded || sheet.submittedAt > (study.submittedAt || 0))) {
+    return {mode:'sheet',time:sheet.submittedAt,result:sheet};
+  }
+  return study?.graded ? {mode:'study',time:study.submittedAt || 0,result:study} : null;
+}
+
 // The catalog has keys and group boundaries even for a paper not yet loaded.
 // A new submission is a new source, even if the same answer is wrong again.
-function mistakeIndex(papers, studyAttempt, timedAttempt) {
+function mistakeIndex(papers, studyAttempt, timedAttempt, sheetAttempt) {
   const entries = new Map();
   for (const paper of papers) {
-    const run = timedAttempt(paper);
-    if (run?.ended === null) continue;
-    const study = run ? null : studyAttempt(paper);
-    if (!run && !study?.graded) continue;
-    const source = run ? `timed:${run.started}` : `study:${study.submittedAt || 0}`;
-    const answers = (run || study).answers;
+    const source = revisionSource(paper,studyAttempt,timedAttempt,sheetAttempt);
+    if (!source) continue;
+    const {mode,time,result} = source;
+    const answers = result.answers;
     for (const group of paper.groups) {
       group.questions.forEach((q,j) => {
         const index = group.start+j, answer = answers[index];
         if (!scored(q) || answer === q.key) return;
         const id = `${paper.id}:${index}`;
-        const stamp = `${source}:${answer || '-'}:${q.key}`;
-        entries.set(id,{id,stamp,paper,index,group,answer,timed:!!run});
+        const multiple = result.marks?.[index] === 'X';
+        const stamp = `${mode}:${time}:${multiple ? 'X' : answer || '-'}:${q.key}`;
+        entries.set(id,{id,stamp,paper,index,group,answer,mode,multiple});
       });
     }
   }

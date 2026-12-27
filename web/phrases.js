@@ -76,7 +76,7 @@ function missedPhrases(activity, answers) {
   }
   return [...new Set(matches)];
 }
-function phrasePriorities(studyAttempt, timedAttempt) {
+function phrasePriorities(studyAttempt, timedAttempt, sheetAttempt) {
   const missed = new Set();
   for (const id of Object.keys(phraseTargets)) {
     const activity = activities.get(id);
@@ -84,6 +84,8 @@ function phrasePriorities(studyAttempt, timedAttempt) {
     const timed = activity.track === 'exams' && timedAttempt(activity);
     if (study.graded) missedPhrases(activity, study.answers).forEach(key => missed.add(key));
     if (timed?.ended != null) missedPhrases(activity, timed.answers).forEach(key => missed.add(key));
+    const sheet = activity.track === 'exams' && sheetAttempt?.(activity);
+    if (sheet?.submittedAt) missedPhrases(activity,sheet.answers).forEach(key => missed.add(key));
   }
   return missed;
 }

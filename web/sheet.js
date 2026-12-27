@@ -119,12 +119,23 @@ function createSheetChecker(root,ready,question,correction) {
       route();
     };
   }
+  function resultFor(paper) {
+    return fitsHanoiFormat(paper) ? sheetResult(paper,read(paper)) : null;
+  }
   function results(paper,result,focus) {
     const {correct,grade,wrong,blank,multiple,answers,marks,missed} = result;
+    const weak = errorsByGroup(paper,missed).filter(row => row.errors.length);
+    const source = revisionSource(paper,attempt,trainer.timedAttempt,resultFor);
     const first = Number.isInteger(focus) && focus >= 0 && focus < 40 ? focus : missed[0] ?? 0;
     root.innerHTML = `<article class="retry">${heading(paper)}
       <div class="mock-result"><b>Phiếu giấy · ${grade}/10 điểm</b><p>${correct} đúng · ${wrong} sai · ${blank} trống · ${multiple} tô nhiều ô</p>
-        ${missed.length ? `<a class="primary" href="${sheetPath(paper)}/sua">Làm lại ${missed.length} câu chưa đúng →</a>` : ''}
+        ${missed.length ? `<a class="primary" href="${sheetPath(paper)}/sua">Làm lại ${missed.length} câu chưa đúng →</a>
+          <details class="sheet-weak"><summary>Nhóm lỗi trên phiếu</summary>${weak.map(({group,errors}) =>
+            `<div class="weak-skill"><button data-error="${errors[0]}">${group.title} · ${errors.length} câu</button>
+              <div>${drillLink(group.type)}${guideLink(group)}</div></div>`).join('')}</details>
+          ${phrasePractice.resultLink(paper,answers,'sheet')}
+          ${source?.mode === 'sheet' ? '<a class="drill-link" href="#/so-loi">Ôn cách quãng trong sổ lỗi sai →</a>' :
+            '<p class="note">Sổ lỗi sai đang ưu tiên kết quả thi thử hoặc bài luyện mới hơn của cùng đề. Em vẫn có thể làm lại các câu trên phiếu này.</p>'}` : ''}
         <p>Chọn số câu để đọc lời giải. Dấu – là câu trống, X là câu tô nhiều ô.</p></div>
       <div class="sheet-results">${paper.questions.map((q,i) => `<button type="button" data-detail="${i}" class="${q.key===answers[i]?'right':'wrong'}">${i+1} · ${marks[i]} ${q.key===answers[i]?'✓':'×'}</button>`).join('')}</div>
       <div id="sheet-question" tabindex="-1"></div>
@@ -141,10 +152,10 @@ function createSheetChecker(root,ready,question,correction) {
         button.focus({preventScroll:true}); button.scrollIntoView({block:'center'});
       };
     }
-    root.querySelector('.sheet-results').onclick = event => {
-      const button = event.target.closest('[data-detail]');
+    root.onclick = event => {
+      const button = event.target.closest('[data-detail],[data-error]');
       if (!button) return;
-      show(Number(button.dataset.detail));
+      show(Number(button.dataset.detail ?? button.dataset.error));
       $('sheet-question').focus({preventScroll:true}); $('sheet-question').scrollIntoView();
     };
     show(first);
@@ -171,7 +182,7 @@ function createSheetChecker(root,ready,question,correction) {
   window.addEventListener('storage',event => {
     if (event.key !== null && !event.key.startsWith(prefix)) return;
     sheets.clear();
-    if (!root.hidden && location.hash.startsWith('#/cham-phieu')) route();
+    if (['cham-phieu','so-loi','drills'].includes(location.hash.split('/')[1])) route();
   });
-  return {open};
+  return {open,resultFor};
 }

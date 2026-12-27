@@ -30,17 +30,15 @@ function completedPassage(group, onlyIndex) {
 }
 
 // The outline has the type and keys even for papers that haven't been downloaded.
-// Prefer a finished timed run over the practice copy so we count each paper once.
-function skillReport(papers, studyAttempt, timedAttempt) {
+function skillReport(papers, studyAttempt, timedAttempt, sheetAttempt) {
   const stats = new Map();
-  for (const type of drillPairs.keys()) stats.set(type, { correct: 0, total: 0, blank: 0 });
+  for (const type of drillPairs.keys()) stats.set(type, { correct: 0, total: 0, blank: 0, multiple: 0 });
   let paperCount = 0;
   for (const paper of papers) {
     if (!hasHanoiLayout(paper)) continue;
-    const run = timedAttempt(paper);
-    const timed = run?.ended != null;
-    const data = timed ? run : studyAttempt(paper);
-    if (!timed && !data?.graded) continue;
+    const source = revisionSource(paper,studyAttempt,timedAttempt,sheetAttempt);
+    if (!source) continue;
+    const data = source.result;
     paperCount++;
     for (const group of paper.groups) {
       const row = stats.get(group.type);
@@ -48,7 +46,8 @@ function skillReport(papers, studyAttempt, timedAttempt) {
         if (!scored(q)) return;
         const answer = data.answers[group.start + i];
         row.total++;
-        if (!answer) row.blank++;
+        if (data.marks?.[group.start+i] === 'X') row.multiple++;
+        else if (!answer) row.blank++;
         else if (answer === q.key) row.correct++;
       });
     }

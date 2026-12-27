@@ -27,23 +27,24 @@ const phrasePractice = (() => {
     if (location.hash === '#/phrases/session') renderStep();
     else location.hash = '#/phrases/session';
   }
-  function resultLink(activity, answers, timed = false) {
+  function resultLink(activity, answers, mode = 'study') {
     const count = missedPhrases(activity, answers).length;
-    return count ? `<a class="drill-link" href="#/phrases/${timed ? 'timed' : 'study'}/${activity.id}">Ôn ${count} cụm liên quan đến câu sai →</a>` : '';
+    return count ? `<a class="drill-link" href="#/phrases/${mode}/${activity.id}">Ôn ${count} cụm liên quan đến câu sai →</a>` : '';
   }
   function focusFromResult(mode, id) {
     const a = activities.get(id);
     if (!a || !phraseTargets[id]) return null;
-    const timed = mode === 'timed';
-    const result = timed ? trainer.timedAttempt(a) : attempt(a);
-    if (timed ? result?.ended == null : !result.graded) return null;
+    const timed = mode === 'timed', sheet = mode === 'sheet';
+    const result = sheet ? trainer.sheetAttempt(a) : timed ? trainer.timedAttempt(a) : attempt(a);
+    if (sheet ? !result?.submittedAt : timed ? result?.ended == null : !result.graded) return null;
     const ids = missedPhrases(a, result.answers);
-    return ids.length ? { ids, title: a.title, back: timed ? `#/thi-thu/${a.id}` : `#/${a.id}` } : null;
+    const back = sheet ? sheetPath(a) : timed ? `#/thi-thu/${a.id}` : `#/${a.id}`;
+    return ids.length ? {ids,title:a.title,back} : null;
   }
   function hub(unit, focus) {
     clearTimeout(refreshTimer);
     const now = Date.now();
-    const priority = phrasePriorities(attempt, trainer.timedAttempt);
+    const priority = phrasePriorities(attempt, trainer.timedAttempt, trainer.sheetAttempt);
     const plan = planPhrases(book.records, priority, now);
     const byUnit = focus ? focus.ids.map(id => phrases.get(id)) : Array.from(phrases.values()).filter(p => !unit || unit === p.unit);
     const ids = focus ? focus.ids : unit ? byUnit.map(p => p.id) : plan.next;
@@ -184,7 +185,7 @@ const phrasePractice = (() => {
     if (!book) book = readBook();
     root.hidden = false;
     if (part === 'session' && book.session) return renderStep();
-    const focus = part === 'timed' || part === 'study' ? focusFromResult(part, source) : null;
+    const focus = ['timed','study','sheet'].includes(part) ? focusFromResult(part, source) : null;
     hub(Number.isInteger(+part) && units[part-1] ? +part : 0, focus);
   }
   function stop() {

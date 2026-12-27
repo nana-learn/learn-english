@@ -39,7 +39,7 @@ export function checkNotebook(context) {
   assert.equal(entries.size,2);
   const {next} = planMistakes(entries,{},now);
   assert.deepEqual(Array.from(next,e => e.index),[14,1]);
-  assert(next.every(e => e.timed));
+  assert(next.every(e => e.mode === 'timed'));
   const book = restoreNotebook(null,entries);
   book.session = startMistakes(next);
   assert(!checkMistake(book,entries,now));
