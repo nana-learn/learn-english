@@ -295,6 +295,7 @@ label.comparing { box-shadow:inset 4px 0 #d89225; }
 .mock-picker select,.mock-picker button { width:100%; margin:10px 0; }
 .mock-picker a,.exam-source a,.weak-skill a,.mock-result > a:last-child { text-decoration:underline; }
 .exam-source summary { margin:0; font-weight:700; }
+.admissions { margin:18px 0; border-left:4px solid var(--green); }
 .result-row,.mock-bar,.weak-skill { display:flex; justify-content:space-between; gap:12px; align-items:center; }
 .result-row { margin-top:8px; padding:14px 20px; }
 .result-row b { flex:none; }

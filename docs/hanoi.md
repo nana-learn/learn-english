@@ -1,5 +1,11 @@
 # Ôn tiếng Anh vào 10 Hà Nội
 
+## Tuyển sinh năm học 2027–2028
+
+Theo [thông báo của Sở GD&ĐT Hà Nội ngày 24/12/2026](https://www.hanoi.edu.vn/phong-quan-ly-thi-va-kdcl/thong-bao-mon-thi-thu-ba-ky-thi-tuyen-sinh-vao-lop-10-trung-hoc-pho-thong-cong/ctfull/552/17254) và [Báo Điện tử Chính phủ](https://thanglong.chinhphu.vn/ngoai-ngu-la-mon-thi-thu-ba-trong-ky-thi-tuyen-sinh-vao-lop-10-tai-ha-noi-103261224180346984.htm), Ngoại ngữ là môn thi thứ ba khi tuyển sinh vào lớp 10 THPT công lập không chuyên. Có năm lựa chọn: tiếng Anh, Pháp, Đức, Nhật, Hàn. Có thể đăng ký ngoại ngữ khác với ngoại ngữ đang học ở THCS. Bài thi trắc nghiệm khách quan, **60 phút**, làm trên phiếu trả lời, chấm bằng phần mềm. Nội dung theo Chương trình GDPT 2018, chủ yếu lớp 9.
+
+**Phân biệt với đề luyện:** Thông báo trên không nêu số câu hoặc số câu từng dạng. Trang này chỉ luyện tiếng Anh. Việc dùng 40 câu, 11 dạng và 0,25 điểm/câu là cách mô phỏng trên trang. Nhãn 2026–2027 trong kho đề là năm của tài liệu, không phải lịch tuyển sinh mới. Xem thông tin mới nhất của Sở trước khi đăng ký.
+
 Hai bản đề [011 năm 2025](../sources/hanoi/2025-011.md) và [019 năm 2026](../sources/hanoi/2026-019.md) đều có 40 câu trắc nghiệm trong 60 phút. Số câu theo từng dạng giống nhau, **thứ tự khác nhau**: chẳng hạn, câu 1–2 là phát âm ở mã 011 nhưng là trọng âm ở mã 019. Đây là đối chiếu hai bản đề, không phải dự báo cấu trúc năm tới.
 
 ## Kế hoạch hôm nay

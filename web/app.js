@@ -31,7 +31,7 @@ const headings = {
   sentences: ['Luyện dạng · Hà Nội', 'Câu tương đương và dựng câu', 'Mỗi bài có 2 câu tương đương và 2 câu dựng từ gợi ý. Bấm hai chữ cái ở hàng So sánh để tìm chỗ khác nhau. Chọn đáp án ở dòng có nút tròn.'],
   reading: ['Luyện dạng · Hà Nội', 'Đọc tìm dẫn chứng', 'Đọc lướt cả bài, rồi thử che A–D. Chọn một hoặc hai dòng làm căn cứ cho từng câu hỏi. Nộp bài để đối chiếu với gợi ý và xem vì sao đáp án đúng.'],
   pronunciation: ['Luyện dạng · Hà Nội', 'Phát âm và trọng âm', 'Đọc thử từng từ, đánh dấu âm hoặc âm tiết nhấn rồi chọn từ khác nhóm. Có thể nghe giọng máy để đối chiếu. Chỉ đáp án A–D tính điểm.'],
-  exams: ['Tiếng Anh · Hà Nội', 'Ôn thi vào lớp 10', `${tracks.exams.length} đề luyện tập, gồm ${series2026.length} đề mới cho năm học 2026–2027. Nộp bài để xem lời giải và phân tích từng lựa chọn.`],
+  exams: ['Tiếng Anh · Hà Nội', 'Ôn thi vào lớp 10', `${tracks.exams.length} đề luyện tập, gồm ${series2026.length} đề từ bộ tài liệu 2026–2027. Nộp bài để xem lời giải và phân tích từng lựa chọn.`],
 };
 const attempts = new Map();
 let item, state;
@@ -82,6 +82,14 @@ function card(activity) {
 function block(title, list) {
   return `<section class="block"><h2>${title}</h2><div class="cards">${list.map(card).join('')}</div></section>`;
 }
+// Keep the announced format separate from the blueprint inferred from past papers.
+function admissionsNotice() {
+  return `<details class="exam-source admissions"><summary>Hà Nội 2027–2028 · Ngoại ngữ trắc nghiệm 60 phút</summary>
+    <p><b>Thông báo ngày 24/12/2026:</b> với lớp 10 THPT công lập không chuyên, Ngoại ngữ là môn thi thứ ba. Tiếng Anh là một trong năm lựa chọn. Đề chủ yếu thuộc chương trình lớp 9; thí sinh làm bài trên phiếu trả lời trắc nghiệm.</p>
+    <p><b>Khi luyện trên trang:</b> 40 câu, 11 dạng và cách tính 0,25 điểm/câu là quy ước thi thử dựa trên hai đề tiếng Anh năm 2025 và 2026. Không coi đây là số câu, cơ cấu hay thang điểm được xác nhận cho 2027–2028.</p>
+    <p><a href="https://www.hanoi.edu.vn/phong-quan-ly-thi-va-kdcl/thong-bao-mon-thi-thu-ba-ky-thi-tuyen-sinh-vao-lop-10-trung-hoc-pho-thong-cong/ctfull/552/17254">Sở GD&amp;ĐT Hà Nội</a> · <a href="https://thanglong.chinhphu.vn/ngoai-ngu-la-mon-thi-thu-ba-trong-ky-thi-tuyen-sinh-vao-lop-10-tai-ha-noi-103261224180346984.htm">Báo Điện tử Chính phủ</a></p>
+    <div class="practice-links"><a class="drill-link" href="#/today">Lập kế hoạch ôn →</a><a class="drill-link" href="#/in-de">Tập làm trên giấy →</a></div></details>`;
+}
 function catalog(track, selectedUnit) {
   const list = tracks[track];
   const [label, heading, description] = headings[track];
@@ -108,7 +116,7 @@ function catalog(track, selectedUnit) {
   } else {
     const recent = list.filter(a => a.paper);
     const original = list.filter(a => !a.paper);
-    $('listing').innerHTML = `<div class="filters exam-filters">
+    $('listing').innerHTML = `${admissionsNotice()}<div class="filters exam-filters">
       <input id="exam-search" type="search" placeholder="Tìm trường, mã đề hoặc năm học…" aria-label="Tìm đề">
       <select id="collection" aria-label="Bộ đề"><option value="all">Tất cả đề</option>
       <option value="school">Đề trường và đề mẫu 2026–2027</option><option value="practice">Practice Tests · 60 phút</option>
@@ -194,7 +202,7 @@ function drillCatalog() {
     <div class="skill-list">${rows.map(row => {
       const {type, weight, correct, total, blank, multiple, started, dueAt, due, next} = row;
       const status = started ? 'Đang làm' : due ? 'Đến lượt ôn' : dueAt ? `Gợi ý ôn từ ${reviewTime(dueAt)}` : !next ? 'Đã xong cả hai bài' : row === first ? 'Nên bắt đầu' : '';
-      return `<section class="skill-tile"><div class="row"><small>${weight}/40 câu trong đề</small>
+      return `<section class="skill-tile"><div class="row"><small>${weight}/40 câu · Đề 2025, 2026</small>
         ${status ? `<span class="pill ${due ? 'due' : ''}">${status}</span>` : ''}</div>
         <h3>${types[type][0]}</h3>
         <p class="note">${total ? `Trong các đề: ${correct}/${total} đúng${blank ? ` · ${blank} bỏ trống` : ''}${multiple ? ` · ${multiple} tô nhiều ô` : ''}` : 'Chưa có dữ liệu từ đề'}</p>

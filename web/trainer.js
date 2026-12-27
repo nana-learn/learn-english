@@ -43,7 +43,7 @@ const trainer = (() => {
   }
   function sourceLinks() {
     return `<details class="exam-source"><summary>Căn cứ luyện tập và cách ôn</summary>
-      <p>Đề tiếng Anh không chuyên Hà Nội năm 2025 và 2026 có 40 câu trắc nghiệm trong 60 phút. Thứ tự các dạng thay đổi. Đây là mô phỏng để luyện, không phải cấu trúc đã công bố cho năm tới.</p>
+      <p>Hai mã đề tiếng Anh 011 năm 2025 và 019 năm 2026 có 40 câu trắc nghiệm trong 60 phút. Thứ tự các dạng thay đổi. Website mô phỏng theo số câu của hai mã này.</p>
       <p>Đối chiếu: <a href="https://hanoi.edu.vn/phong-quan-ly-thi-va-kdcl/ha-noi-cong-bo-de-thi-va-dap-an-cac-mon-toan-ngu-van-ngoai-ngu-khong-chuyen-ky/ctfull/552/16984">Sở GD&amp;ĐT Hà Nội</a> · <a href="https://vtv.vn/thi-lop-10-ha-noi-de-tieng-anh-vua-suc-khong-danh-do-thi-sinh-100260530162842216.htm">Phân tích đề 2026 trên VTV</a>.</p>
       <p>Nhắc giờ là tuỳ chọn để luyện phân bổ thời gian, không thay đổi hạn 60 phút. Sau khi nộp, em có thể xem thời gian hiển thị từng dạng và so sánh lựa chọn đầu với đáp án đã nộp. <a href="https://www.cambridgeenglish.org/images/47528-information-for-candidates-document.pdf#page=11">Cambridge English · Phân bổ thời gian</a>.</p>
       <p>Hãy dành vài phút cuối kiểm tra câu bỏ trống và câu đánh dấu. Khi chữa, tự trả lời lại trước khi mở lời giải, rồi ôn lại sau vài ngày. <a href="https://ies.ed.gov/ncee/wwc/PracticeGuide/1">Hướng dẫn học tập của IES</a>.</p></details>`;
@@ -54,7 +54,7 @@ const trainer = (() => {
     const mistakes = tracks.exams.filter(p => attempt(p).graded).map(p => ({p, errors:missedQuestions(p, attempt(p).answers)})).filter(x => x.errors.length);
     const options = mockPapers.map(p => `<option value="${p.id}">${p.title}${getRun(p) ? ' · đã thi' : ''}</option>`).join('');
     root.innerHTML = `<section class="mock-start"><div><small>Hà Nội · Tiếng Anh không chuyên</small>
-      <h1>Thi thử vào lớp 10</h1><p>40 câu trắc nghiệm · 60 phút · 0,25 điểm mỗi câu đúng</p>
+      <h1>Thi thử vào lớp 10</h1><p>Đề mô phỏng: 40 câu trắc nghiệm · 60 phút · 0,25 điểm mỗi câu đúng</p>
       <p>Không có gợi ý. Có thể bỏ qua và đánh dấu câu để xem lại. Đồng hồ vẫn chạy khi rời trang. Hết giờ, bài tự chấm và câu trống nhận 0 điểm.</p></div>
       <div class="mock-picker"><label for="mock-select">Chọn đề thi thử</label><select id="mock-select">${options}</select>
       <label for="mock-reserve">Nhắc soát bài khi còn</label>
@@ -63,6 +63,7 @@ const trainer = (() => {
       <a id="mock-print" class="mock-link">In đề này và phiếu trả lời →</a>
       <a href="#/cham-phieu" class="mock-link">Chấm phiếu đã làm trên giấy →</a>
       <p class="note">Chỉ dùng đề đủ 40 câu A–D, không có câu tranh luận. Điểm thi thử lưu riêng với <a href="#/exams">luyện đề không bấm giờ</a>.</p></div></section>
+      ${admissionsNotice()}
       ${completed.length ? `<section class="block"><h2>Kết quả thi thử gần nhất theo đề</h2>${completed.map(p => {
         const run = getRun(p);
         return `<a class="result-row" href="#/thi-thu/${p.id}"><span>${p.title}<br><small>${new Date(run.ended).toLocaleDateString('vi-VN')}</small></span><b>${score(p, run.answers).grade}/10 · Xem lại →</b></a>`;

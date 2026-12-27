@@ -2,6 +2,8 @@
 
 Website tĩnh hỗ trợ học sinh lớp 9 học theo chủ đề *Global Success* và ôn thi vào lớp 10 Hà Nội. Bài học được biên soạn lại, không thay thế toàn văn sách giáo khoa.
 
+**Hà Nội 2027–2028:** [Thông báo ngày 24/12/2026](docs/hanoi.md#tuyển-sinh-năm-học-20272028) xác nhận bài thi Ngoại ngữ trắc nghiệm 60 phút, trong đó tiếng Anh là một lựa chọn. Số câu và cách phân dạng trên trang là mô phỏng từ đề trước.
+
 - **Bài học:** 12 Unit và 4 Review. Từng Unit có giải thích bằng tiếng Việt, ví dụ, phát âm, đoạn nghe đọc, nhiệm vụ nói và viết, câu hỏi và liên kết ôn tập.
 - **Ngữ pháp và kĩ năng:** 30 chuyên đề, 90 câu vận dụng. Mỗi bài có giải thích, ví dụ, lưu ý lỗi dễ mắc và cách chữa.
 - **Từ vựng:** 266 mục từ theo Unit. Tra từ tiếng Anh hoặc tiếng Việt không dấu, nghe phát âm và luyện chọn nghĩa.

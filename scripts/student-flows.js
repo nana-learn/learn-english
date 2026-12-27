@@ -105,6 +105,11 @@ async function studentFlows() {
   click('[data-card=a]'); click('#grade');
   check(find('#result').textContent.includes('2/2') && !find('#lesson input:enabled'),'Ordering grade or lock failed');
   layout();
+  await go('exams');
+  check(find('.admissions summary').textContent.includes('2027–2028'),'Missing Hanoi admissions reference');
+  click('.admissions summary');
+  check(find('.admissions').textContent.includes('quy ước thi thử'),'Practice format not distinguished from the announcement');
+  layout();
   await go('in-de/hn26-03/phieu');
   check(count('.bubble-row') === 40,'Missing sheet positions');
   check(!doc().querySelector('script[src*="papers/"]'),'A catalog downloaded paper content');
