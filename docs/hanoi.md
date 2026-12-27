@@ -40,6 +40,12 @@ Sau khi nộp, mở **Thời gian theo dạng**. Bảng cho biết khi nào em �
 
 Bảng đổi đáp án so sánh lựa chọn **đầu tiên** với lựa chọn **khi nộp**, không đếm những lần đổi rồi quay lại đáp án đầu. Tự hỏi: em tìm ra bằng chứng mới hay chỉ thấy phân vân? Không nên giữ hoặc đổi đáp án theo một quy tắc cứng. Tham khảo [Cambridge English, Exam day tips, tr. 11](https://www.cambridgeenglish.org/images/47528-information-for-candidates-document.pdf#page=11) và [Kruger, Wirtz và Miller (2005) về việc sửa đáp án trắc nghiệm](https://pubmed.ncbi.nlm.nih.gov/15898871/). Đây không phải dự báo điểm thi của học sinh Hà Nội.
 
+## Ôn câu đã đánh dấu
+
+Khi thi thử, đánh dấu ★ các câu em muốn kiểm tra lại. Sau khi nộp, chọn **Thử lại câu đã đánh dấu** để tự làm lại cả những câu đã chọn đúng. Chỉ sau khi bấm **Kiểm tra** em mới thấy lời giải và lựa chọn cũ. Tổng kết phân biệt câu đúng cả hai lượt, câu vừa sửa được và câu còn cần luyện. Điểm gốc không đổi. Một câu đúng có dấu ★ không tự trở thành lỗi trong sổ.
+
+Tham khảo [Butler, Karpicke và Roediger (2008)](https://pubmed.ncbi.nlm.nih.gov/18605878/) về phản hồi cho câu trả lời đúng nhưng người học chưa tự tin. Dấu ★ là lựa chọn của em, không phải phép đo độ chắc chắn hay dự báo điểm thi.
+
 ## Sổ lỗi sai
 
 Mở [Sổ lỗi sai](https://nana-learn.github.io/learn-english/#/so-loi) sau khi nộp đề. Khác với **Làm lại** toàn bộ lỗi của một đề, mỗi lượt trong sổ có tối đa 5 câu. Có thể ôn riêng một dạng hoặc trộn các dạng. Thử trả lời khi chưa nhìn thấy lựa chọn cũ. Sau khi bấm **Kiểm tra**, đối chiếu lời giải và giải thích vì sao phương án cũ không phù hợp. Mở bài luyện liên quan để kiểm tra xem em có vận dụng được trong câu mới không.

@@ -326,6 +326,8 @@ label.comparing { box-shadow:inset 4px 0 #d89225; }
 #mock-reminder span { font-weight:650; margin-right:auto; }
 #mock-reminder button,.pace-changes button { padding:8px 11px; font-size:.86rem; }
 .mock-bar:has(#mock-reminder:not([hidden])) + .layout .mock-side { top:145px; max-height:calc(100vh - 160px); }
+.starred-review { margin:12px 0; padding:12px 15px; background:#fff3d4; color:#67420c; border-radius:12px; }
+.mock-result .starred-review p { margin-top:3px; }
 .pace-report { border-top:1px solid var(--line); margin-top:14px; padding-top:4px; }
 .pace-changes { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
 .pace-row { display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; text-align:left; margin-top:7px; padding:9px 13px; }

@@ -131,6 +131,8 @@ async function studentFlows() {
   check(find('#trainer input:checked').value === 'A' && count('.flagged') === 1,'Lost mock state');
   await go('so-loi');
   check(find('#mock-clock') && !find('#mistake-step'),'Notebook interrupted the mock');
+  await go('sua-loi/hanoi-02/sao');
+  check(find('#mock-clock') && !find('#retry-step'),'Starred route revealed questions during the mock');
   click('#answer-sheet [data-jump="14"]');
   check(!find('#trainer .language-try,#trainer .hint,#trainer .feedback'),'Hints during a mock');
   const clock = frame.contentWindow.Date.now;
@@ -139,6 +141,14 @@ async function studentFlows() {
   await waitFor(()=>find('.mock-result'),'automatic submission');
   check(find('.mock-result').textContent.includes('39 trống'),'Late answer counted');
   check(count('.pace-row') === 11,'Timing review missing');
+  check(find('.starred-review').textContent.includes('1 đúng'),'Starred correct answer missing');
+  await go('sua-loi/hanoi-02/sao');
+  await waitFor(()=>find('#retry-step'),'starred review');
+  check(!find('#trainer .feedback,#trainer :checked'),'Starred answer revealed before retry');
+  click('#trainer input[value=A]'); click('#retry-step');
+  check(find('.feedback.right'),'Starred retry grading failed');
+  click('#retry-step');
+  check(find('#trainer').textContent.includes('Đúng cả hai lượt: 1'),'Starred summary missing');
   layout();
 }
 studentFlows().then(()=>'ok',error=>`${step}: ${error.stack || error}`).then(body=>fetch('/result',{method:'POST',body}));

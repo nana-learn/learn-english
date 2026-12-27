@@ -57,6 +57,8 @@ Trong **Thi thử** (`#/thi-thu`), thời gian 60 phút bắt đầu khi nhấn 
 
 Trước khi thi, có thể tắt nhắc soát bài hoặc chọn nhắc khi còn 3, 5 hay 10 phút. Sau khi nộp, xem [phân bổ thời gian và các câu đã đổi đáp án](docs/hanoi.md#phân-bổ-thời-gian-và-soát-bài). Đồng hồ và cách chấm không đổi.
 
+Sau khi nộp, em có thể [thử lại các câu đã đánh dấu ★](docs/hanoi.md#ôn-câu-đã-đánh-dấu), kể cả câu đã đúng nhưng em còn phân vân. Trang chỉ hiện lựa chọn cũ sau khi kiểm tra, tách biệt với sổ lỗi sai.
+
 Sau khi chấm, chọn **Làm lại** trong kết quả thi thử hoặc **Tự sửa** trong kho đề để trả lời lại câu sai trước khi xem giải thích. Lượt sửa lỗi không ghi đè điểm ban đầu; câu thảo luận và câu viết tự đối chiếu không vào danh sách lỗi.
 
 Trong **Luyện dạng**, điểm bài ngắn tách biệt với điểm đề. Trang gợi ý ưu tiên bài dở, bài đến lượt ôn, rồi những dạng sai nhiều sau khi tính đến số câu của từng dạng. Khi làm xong bài đầu tiên của một cặp, bài còn lại được gợi ý ôn sau 24 giờ nhưng không bị khóa. Xem [cách tính và nguồn tham khảo](docs/hanoi.md#luyện-theo-dạng).

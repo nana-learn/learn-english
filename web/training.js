@@ -113,6 +113,22 @@ function pacingReport(paper,run) {
 function missedQuestions(paper, answers) {
   return paper.questions.flatMap((q, i) => scored(q) && q.key !== answers[i] ? [i] : []);
 }
+// A flag means “review this”, not “I got this wrong”. Never add a correct
+// answer to the mistake book or expose its status during a live run.
+function starredReview(paper,run) {
+  if (!run || run.ended === null) return null;
+  const queue = run.flags.flatMap((flag,i) => flag ? [i] : []);
+  if (!queue.length) return null;
+  const correct = queue.filter(i => run.answers[i] === paper.questions[i].key).length;
+  const blank = queue.filter(i => run.answers[i] === null).length;
+  return {queue,correct,blank,wrong:queue.length-correct-blank};
+}
+function retryReport(paper,queue,original,answers) {
+  const missed = queue.filter(i => answers[i] !== paper.questions[i].key);
+  const correct = queue.length-missed.length;
+  const repeated = queue.filter(i => original[i] === paper.questions[i].key && answers[i] === original[i]).length;
+  return {missed,correct,repeated,improved:correct-repeated};
+}
 function errorsByGroup(paper, missed) {
   return paper.groups.map(group => {
     const errors = missed.filter(i => i >= group.start && i < group.start + group.questions.length);

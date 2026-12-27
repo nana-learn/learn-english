@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { runInContext } from 'node:vm';
 
 export function checkPacing(context) {
-  const {activities,startMock,restoreMock,answerMock,closeMock,mockSeconds,mockReport,
+  const {activities,startMock,restoreMock,answerMock,closeMock,mockSeconds,mockReport,starredReview,retryReport,
     countVisibleTime,reviewReminder,pacingReport} = runInContext(`({activities,startMock,restoreMock,
-      answerMock,closeMock,mockSeconds,mockReport,countVisibleTime,reviewReminder,pacingReport})`,context);
+      answerMock,closeMock,mockSeconds,mockReport,starredReview,retryReport,countVisibleTime,reviewReminder,pacingReport})`,context);
   const paper = activities.get('hanoi-02');
   const start = 1_800_000_000_000;
   const run = startMock(paper,start,3);
@@ -44,6 +44,16 @@ export function checkPacing(context) {
   assert.equal(report.untracked,51500);
   assert.equal(report.left,null);
   assert.deepEqual(structuredClone(report.changes),{improved:[0],lost:[1],stillWrong:[2]});
+  assert.equal(mockReport(paper,finished).grade,0.25);
+  assert.equal(starredReview(paper,finished),null);
+  finished.flags.fill(true,0,4);
+  assert.equal(starredReview(paper,{...finished,ended:null}),null);
+  const flagged = starredReview(paper,finished);
+  assert.deepEqual(Array.from(flagged.queue),[0,1,2,3]);
+  assert.deepEqual([flagged.correct,flagged.wrong,flagged.blank],[1,2,1]);
+  const retry = retryReport(paper,flagged.queue,finished.answers,['A','C','C','D']);
+  assert.deepEqual([retry.correct,retry.repeated,retry.improved],[3,1,2]);
+  assert.deepEqual(Array.from(retry.missed),[2]);
   assert.equal(mockReport(paper,finished).grade,0.25);
   for(let i=3;i<40;i++) answer(i,paper.questions[i].key,i+10);
   answer(0,'C',75); // reverted to first answer, not a net change

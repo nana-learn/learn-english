@@ -153,6 +153,7 @@ const trainer = (() => {
     const {correct, wrong, blank, missed, grade} = report;
     const spent = formatClock(mockDuration/1000 - mockSeconds(run, run.ended));
     const weak = report.groups.filter(g => g.errors.length);
+    const starred = starredReview(paper,run);
     return `<section class="mock-result"><small>${mockSeconds(run, run.ended) ? 'Đã nộp bài' : 'Hết giờ · Tự động nộp'} · ${spent}</small>
       <div class="row"><h2>${grade}/10 điểm</h2><strong>${correct} đúng · ${wrong} sai · ${blank} trống</strong></div>
       ${missed.length ? `<a class="primary" href="#/sua-loi/${paper.id}/thi">Làm lại ${missed.length} câu sai và trống →</a>
@@ -163,6 +164,9 @@ const trainer = (() => {
           <div>${link ? `<a href="#/${link}">Ôn ${activities.get(link).title} →</a>` : ''}${drillLink(group.type)}
             ${guideLink(group)}</div></div>`;
       }).join('')}</details>` : '<p>Em đã trả lời đúng cả 40 câu. Hãy thử một đề khác để kiểm tra lại.</p>'}
+      ${starred ? `<div class="starred-review"><b>★ Câu em đánh dấu</b>
+        <p>${starred.correct} đúng · ${starred.wrong} sai · ${starred.blank} trống</p>
+        <a class="drill-link" href="#/sua-loi/${paper.id}/sao">Thử lại ${starred.queue.length} câu đã đánh dấu →</a></div>` : ''}
       ${timingResults(paper,run)}
       ${phrasePractice.resultLink(paper, run.answers, 'timed')}
       <a href="#/thi-thu">Về danh sách thi thử →</a></section>`;
@@ -301,16 +305,26 @@ const trainer = (() => {
       };
     }
   }
-  function correction(paper, answers, back) {
-    const queue = missedQuestions(paper, answers);
-    let cursor = 0, correct = 0;
+  function correction(paper, answers, back, starred = null) {
+    const queue = starred ? starred.queue : missedQuestions(paper, answers);
+    let cursor = 0;
     const data = emptyAttempt(paper);
-    document.title = `Sửa lỗi · ${paper.title}`;
+    document.title = `${starred ? 'Câu đánh dấu' : 'Sửa lỗi'} · ${paper.title}`;
+    function summary() {
+      const {correct,missed,repeated,improved} = retryReport(paper,queue,answers,data.answers);
+      const weak = errorsByGroup(paper,missed).filter(row => row.errors.length);
+      return `<h2>Đã ${starred ? 'ôn câu đánh dấu' : 'sửa xong'} · Đúng ${correct}/${queue.length}</h2>
+        ${starred ? `<p>Đúng cả hai lượt: ${repeated} · Mới sửa được: ${improved} · Cần xem lại: ${missed.length}</p>` : ''}
+        <p>Điểm gốc không thay đổi. Hãy quay lại sau vài ngày và tự giải lần nữa.</p>
+        ${weak.map(({group,errors}) => `<div class="weak-skill"><b>${group.title} · Câu ${errors.map(i=>i+1).join(', ')}</b>
+          <div>${drillLink(group.type)}${guideLink(group)}</div></div>`).join('')}`;
+    }
     function render() {
       const index = queue[cursor];
       root.innerHTML = `<article class="retry"><div class="row"><b>${paper.title}</b><a href="${back}">Về kết quả gốc</a></div>
-        ${index === undefined ? `<h2>Đã sửa xong · Đúng ${correct}/${queue.length}</h2><p>Điểm gốc không thay đổi. Hãy quay lại sau vài ngày và tự giải lần nữa.</p>` :
-        `<h2>Làm lại ${cursor+1}/${queue.length}</h2>${question(paper, index, data)}
+        ${index === undefined ? summary() :
+        `<h2>${starred ? '★ Câu đánh dấu' : 'Làm lại'} ${cursor+1}/${queue.length}</h2>${question(paper, index, data)}
+        ${starred && data.graded ? `<p class="starred-review">Lần thi: ${answers[index] ? `chọn ${answers[index]}` : 'bỏ trống'}. Em dựa vào từ hoặc cấu trúc nào lần này?</p>` : ''}
         <button class="primary" id="retry-step" ${!data.answers[index]?'disabled':''}>${data.graded ? cursor+1 === queue.length ? 'Xem tổng kết' : 'Câu tiếp theo →' : 'Kiểm tra'}</button>`}</article>`;
     }
     root.oninput = ({target}) => {
@@ -320,11 +334,7 @@ const trainer = (() => {
     root.onclick = event => {
       if (event.target.id !== 'retry-step') return;
       if (data.graded) { cursor++;data.graded=false; }
-      else {
-        const index = queue[cursor];
-        if (paper.questions[index].key === data.answers[index]) correct++;
-        data.graded=true;
-      }
+      else data.graded=true;
       render();
       if (data.graded) root.querySelector('.feedback').scrollIntoView({block:'center'});
       else window.scrollTo(0,0);
@@ -345,12 +355,14 @@ const trainer = (() => {
     }
     const paper = active || tracks.exams.find(p => p.id === id);
     if (!paper) return hub();
-    const timed = !!active || mode === 'thi-thu' || origin === 'thi';
+    const flagged = !active && mode === 'sua-loi' && origin === 'sao';
+    const timed = !!active || mode === 'thi-thu' || origin === 'thi' || flagged;
     const run = timed && fitsHanoiFormat(paper) ? getRun(paper) : null;
-    if (!run && (timed || !attempt(paper).graded)) return hub();
+    const starred = flagged ? starredReview(paper,run) : null;
+    if ((flagged && !starred) || (!run && (timed || !attempt(paper).graded))) return hub();
     if (!await ready(paper)) return;
     if (active || mode === 'thi-thu') showPaper(paper, run);
-    else correction(paper, (run || attempt(paper)).answers, timed ? `#/thi-thu/${paper.id}` : `#/${paper.id}`);
+    else correction(paper, (run || attempt(paper)).answers, timed ? `#/thi-thu/${paper.id}` : `#/${paper.id}`,starred);
   }
   window.addEventListener('storage', event => {
     if (event.key !== null && !event.key.startsWith(prefix)) return;
