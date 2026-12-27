@@ -1,9 +1,10 @@
 const $ = id => document.getElementById(id);
-const names = { course: 'Bài học', grammar: 'Ngữ pháp', words: 'Từ vựng', exams: 'Thi vào 10' };
+const names = { course: 'Bài học', grammar: 'Ngữ pháp', words: 'Từ vựng', drills: 'Luyện dạng', exams: 'Thi vào 10' };
 const headings = {
   course: ['Global Success · Lớp 9', 'Học tiếng Anh lớp 9', '12 Unit và 4 bài ôn tập. Nghe, đọc, luyện nói rồi kiểm tra kiến thức.'],
   grammar: ['Ngữ pháp · Lớp 9', 'Hiểu cách dùng', `${grammar.length} chuyên đề với ví dụ, lỗi dễ mắc và câu hỏi vận dụng.`],
   words: ['Từ vựng · 12 Unit', 'Học từ theo chủ đề', '266 mục từ có phiên âm, nghĩa tiếng Việt và bài luyện theo Unit.'],
+  drills: ['Hà Nội · 11 dạng bài', 'Luyện theo dạng', 'Mỗi dạng có hai bài ngắn với ngữ cảnh khác nhau. Làm một bài hôm nay, rồi quay lại thử bài còn lại.'],
   exams: ['Tiếng Anh · Hà Nội', 'Ôn thi vào lớp 10', `${tracks.exams.length} đề luyện tập, gồm ${series2026.length} đề mới cho năm học 2026–2027. Nộp bài để xem lời giải và phân tích từng lựa chọn.`],
 };
 const attempts = new Map();
@@ -58,9 +59,9 @@ function catalog(track, selectedUnit) {
   const next = list.find(a => !attempt(a).graded && done(a, attempt(a))) || list.find(a => !attempt(a).graded);
   document.title = `${names[track]} · Tiếng Anh 9`;
   $('welcome').innerHTML = `<small>${label}</small><h1 tabindex="-1">${heading}</h1><p>${description}</p>
-    <div class="row"><span id="resume">${next ? resumeLink(next) : ''}</span>
+    <div class="row"><span id="resume">${next && track !== 'drills' ? resumeLink(next) : ''}</span>
     <strong>Đã xong ${completed}/${list.length}</strong></div>
-    ${track === 'course' || track === 'exams' ? trainer.shortcut() : ''}`;
+    ${track === 'course' || track === 'exams' ? `<div class="practice-links"><a class="mock-link" href="#/drills">Luyện theo dạng →</a>${trainer.shortcut()}</div>` : ''}`;
   if (track === 'course') {
     $('listing').innerHTML = ['Cộng đồng của chúng ta', 'Di sản của chúng ta', 'Thế giới của chúng ta', 'Tầm nhìn tương lai']
       .map((name, i) => block(`${num(i+1)} · ${name}`, list.slice(i*4, i*4+4))).join('');
@@ -69,6 +70,8 @@ function catalog(track, selectedUnit) {
       block('Ngữ âm và cấu trúc thường gặp', list.slice(16, 24)) + block('Kĩ năng làm bài', list.slice(24));
   } else if (track === 'words') {
     vocabulary(selectedUnit);
+  } else if (track === 'drills') {
+    drillCatalog();
   } else {
     const recent = list.filter(a => a.paper);
     const original = list.filter(a => !a.paper);
@@ -99,6 +102,41 @@ function catalog(track, selectedUnit) {
     $('exam-search').oninput = $('collection').onchange = showExams;
     showExams();
   }
+}
+
+function drillLink(type) {
+  if (!drillPairs.has(type)) return '';
+  const {next, started} = drillPlan(type, attempt, Date.now());
+  return next ? `<a class="drill-link" href="#/${next.id}">${started ? 'Tiếp tục' : 'Luyện'} · ${next.label} →</a>` :
+    '<a class="drill-link" href="#/drills">Xem các dạng khác →</a>';
+}
+function reviewTime(timestamp) {
+  return new Date(timestamp).toLocaleString('vi-VN', {hour:'2-digit', minute:'2-digit', day:'numeric', month:'numeric'});
+}
+function drillCatalog() {
+  const report = skillReport(tracks.exams, attempt, trainer.timedAttempt);
+  const rows = skillPlan(report, attempt, Date.now());
+  const first = rows[0];
+  if (first.next) $('resume').innerHTML = resumeLink(first.next);
+  else $('resume').innerHTML = '<a class="primary" href="#/thi-thu">Thử sức với đề 60 phút →</a>';
+  const basis = report.paperCount ? `Dựa trên ${report.paperCount} đề đã nộp đúng bố cục Hà Nội. Chỉ tính câu chấm được; bỏ trống khi thi thử tính là sai. Nếu cùng đề, ưu tiên kết quả thi thử.` :
+    'Chưa có kết quả đề phù hợp. Em có thể bắt đầu bằng cụm từ trong ngữ cảnh hoặc làm một đề để tìm dạng cần ôn.';
+  $('listing').innerHTML = `<section class="block"><h2>${first.next ? 'Gợi ý ôn tập' : 'Kết quả luyện theo dạng'}</h2>
+    <p class="note">${basis} Ưu tiên bài đang làm, bài đến hạn ôn rồi đến dạng có tỉ lệ sai cao và nhiều câu trong đề.</p>
+    <div class="skill-list">${rows.map(row => {
+      const {type, weight, correct, total, blank, started, dueAt, due, next} = row;
+      const status = started ? 'Đang làm' : due ? 'Đến lượt ôn' : dueAt ? `Gợi ý ôn từ ${reviewTime(dueAt)}` : !next ? 'Đã xong cả hai bài' : row === first ? 'Nên bắt đầu' : '';
+      return `<section class="skill-tile"><div class="row"><small>${weight}/40 câu trong đề</small>
+        ${status ? `<span class="pill ${due ? 'due' : ''}">${status}</span>` : ''}</div>
+        <h3>${types[type][0]}</h3>
+        <p class="note">${total ? `Trong các đề: ${correct}/${total} đúng${blank ? ` · ${blank} bỏ trống` : ''}` : 'Chưa có dữ liệu từ đề'}</p>
+        ${drillPairs.get(type).map((a,i) => `<a class="drill-choice" href="#/${a.id}"><span>${i ? 'B' : 'A'}</span>
+          <span>${a.title}</span>${badge(a) || '<b aria-hidden="true">→</b>'}</a>`).join('')}</section>`;
+    }).join('')}</div></section>
+    <details class="exam-source"><summary>Vì sao luyện hai bài khác nhau?</summary>
+      <p>Làm lại câu cũ giúp em tìm lỗi. Thử ngữ liệu khác giúp kiểm tra xem em có áp dụng được cách làm hay chỉ nhớ đáp án. Mốc 24 giờ là gợi ý; em có thể chọn bất cứ bài nào.</p>
+      <p>Số câu theo dạng dựa trên mã đề 011 (2025) và 019 (2026), không phải dự báo năm tới. <a href="https://vtv.vn/de-thi-va-dap-an-mon-tieng-anh-vao-lop-10-ha-noi-nam-2026-100260530162032529.htm">Phân tích đề 2026 · VTV</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/29733621/">Nghiên cứu về vận dụng kiến thức · Pan &amp; Rickard</a>.</p>
+    </details>`;
 }
 
 function resumeLink(a) {
@@ -186,6 +224,7 @@ function feedback(q, selected) {
     ${line('Lưu ý về đề', d?.note)}
     ${d?.reference ? line('Đáp án tham khảo', d.reference) : ''}
     <p>${escapeText(q.why)}</p>
+    ${q.evidence ? `<p><b>Dẫn chứng:</b> <q lang="en">${escapeText(q.evidence)}</q></p>` : ''}
     ${line(`Phương án ${selected}`, d?.other?.[selected])}
     ${d ? `<details><summary>Phân tích chi tiết · ${escapeText(d.skill)}</summary>
       ${line('Dịch', d.translation)}${line('Dẫn chứng', d.evidence)}${other}
@@ -230,6 +269,7 @@ function updateProgress() {
 function renderPart() {
   const i = state.part, group = item.groups[i];
   const multi = item.groups.length > 1;
+  const solution = state.graded && item.track === 'drills' ? completedDrillText(group) : '';
   const related = group.tip && activities.get(group.tip[1]);
   const help = !related ? '' : state.graded
     ? `<a class="pill" href="#/${related.id}">Ôn lại · ${related.title} →</a>`
@@ -239,6 +279,7 @@ function renderPart() {
     ${state.graded && group.unit ? `<p class="unit">Ôn lại: ${group.unit}</p>` : ''}
     ${help}
     ${group.passage ? `<div class="passage" lang="en">${mark(group.passage)}</div>` : ''}
+    ${solution ? `<details class="solution"><summary>Đọc lại đoạn đã điền đúng</summary><div lang="en" class="passage">${mark(solution)}</div></details>` : ''}
     ${group.questions.map((q,j) => renderQuestion(q,group.start+j,state,item.track === 'words')).join('')}`;
   const active = $('sections').children[i];
   $('sections').scrollLeft = active.offsetLeft - $('sections').offsetLeft;
@@ -246,13 +287,19 @@ function renderPart() {
   $('previous').hidden = !multi;
   $('previous').disabled = i === 0;
   const last = i === item.groups.length-1;
-  $('next').textContent = !last ? 'Phần sau →' : !state.graded ? 'Nộp bài' : 'Học tiếp →';
+  $('next').textContent = !last ? 'Phần sau →' : !state.graded ? 'Nộp bài' : item.track === 'drills' ? 'Chọn dạng khác →' : 'Học tiếp →';
   $('result').textContent = '';
   if (state.graded) {
     const {correct,grade} = score(item, state.answers);
     $('result').textContent = `Đúng ${correct}/${item.count} câu tính điểm` + (grade === null ? ' · Tự đối chiếu phần viết' : ` · ${grade}/10 điểm luyện tập`);
     if (item.track === 'exams' && correct < item.count) {
-      $('result').insertAdjacentHTML('beforeend', `<a class="mock-link" href="#/sua-loi/${item.id}">Tự sửa ${item.count-correct} câu sai →</a>`);
+      const weak = errorsByGroup(item, missedQuestions(item, state.answers)).find(g => g.errors.length && drillPairs.has(g.group.type));
+      $('result').insertAdjacentHTML('beforeend', `<a class="mock-link" href="#/sua-loi/${item.id}">Tự sửa ${item.count-correct} câu sai →</a>${weak ? drillLink(weak.group.type) : ''}`);
+    }
+    if (item.track === 'drills') {
+      const plan = drillPlan(group.type, attempt, Date.now());
+      const when = plan.dueAt ? `<p>${plan.due ? 'Đã đến lượt ôn.' : `Thử ngữ cảnh khác từ ${reviewTime(plan.dueAt)} hoặc luyện ngay.`}</p>` : '';
+      $('result').insertAdjacentHTML('beforeend', when + drillLink(group.type));
     }
   }
   updateProgress();
@@ -265,7 +312,8 @@ function renderActivity(activity) {
   $('back').href = '#/' + item.track + (item.track === 'words' ? '/' + item.id.split('-')[1] : '');
   $('title').textContent = item.title;
   $('category').textContent = item.label;
-  $('meta').textContent = item.track === 'exams' ? `${item.questions.length} câu · Gợi ý ${duration(item)} phút` +
+  $('meta').textContent = item.track === 'drills' ? `${item.count} câu · Không bấm giờ` :
+    item.track === 'exams' ? `${item.questions.length} câu · Gợi ý ${duration(item)} phút` +
     (item.disputed ? ` · ${item.disputed} câu thảo luận không tính điểm` : '') +
     (item.written ? ` · ${item.written} câu viết tự đối chiếu` : '') : '';
   $('sections').hidden = item.groups.length === 1;
@@ -285,6 +333,7 @@ function submit() {
   const missing = missingIndex(item, state.answers);
   const target = missing < 0 ? item.questions.findIndex((q,i) => scored(q) && state.answers[i] !== q.key) : missing;
   state.graded = missing < 0;
+  if (state.graded && item.track === 'drills') state.submittedAt = Date.now();
   go(Math.max(0, item.groups.findLastIndex(g => g.start <= target)));
   if (missing >= 0) {
     const field = $('q'+missing);
@@ -308,6 +357,7 @@ $('previous').onclick = () => go(state.part - 1);
 $('next').onclick = () => {
   if (state.part < item.groups.length - 1) return go(state.part + 1);
   if (!state.graded) return submit();
+  if (item.track === 'drills') { location.hash = '#/drills'; return; }
   const list = tracks[item.track];
   const next = list[list.indexOf(item)+1];
   location.hash = '#/' + (next?.id || item.track);

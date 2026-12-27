@@ -56,6 +56,7 @@ const trainer = (() => {
         const run = getRun(p);
         return `<a class="result-row" href="#/thi-thu/${p.id}"><span>${p.title}<br><small>${new Date(run.ended).toLocaleDateString('vi-VN')}</small></span><b>${score(p, run.answers).grade}/10 · Xem lại →</b></a>`;
       }).join('')}</section>` : ''}
+      <a class="result-row" href="#/drills"><span>Luyện 11 dạng bài với ngữ liệu mới</span><b>Xem gợi ý ôn tập →</b></a>
       <section class="block"><h2>Ôn lại lỗi trong kho đề</h2>${mistakes.length ? mistakes.map(({p,errors}) =>
         `<a class="result-row" href="#/sua-loi/${p.id}">${p.title}<b>Luyện lại ${errors.length} câu →</b></a>`).join('') :
         '<p class="note">Khi nộp một bài trong <a href="#/exams">Thi vào 10</a>, em có thể luyện riêng các câu sai tại đây. Điểm gốc được giữ nguyên.</p>'}</section>
@@ -118,7 +119,7 @@ const trainer = (() => {
       <details open><summary>Nên ôn gì trước?</summary>${weak.map(({group,errors}) => {
         const link = group.tip?.[1];
         return `<div class="weak-skill"><button data-jump="${errors[0]}">${group.title} · ${errors.length} câu cần xem</button>
-          ${link ? `<a href="#/${link}">Ôn ${activities.get(link).title} →</a>` : ''}</div>`;
+          <div>${link ? `<a href="#/${link}">Ôn ${activities.get(link).title} →</a>` : ''}${drillLink(group.type)}</div></div>`;
       }).join('')}</details>` : '<p>Em đã trả lời đúng cả 40 câu. Hãy thử một đề khác để kiểm tra lại.</p>'}
       <a href="#/thi-thu">Về danh sách thi thử →</a></section>`;
   }
@@ -253,5 +254,5 @@ const trainer = (() => {
     records.clear();
     if (!root.hidden) route();
   });
-  return { open, stop, shortcut };
+  return { open, stop, shortcut, timedAttempt: paper => fitsHanoiFormat(paper) ? getRun(paper) : null };
 })();

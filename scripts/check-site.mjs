@@ -29,7 +29,7 @@ for (const [, id] of app.matchAll(/\$\('([\w-]+)'\)/g)) {
 }
 const { activities, tracks, units, grammar, words, emptyAttempt, missingIndex, score, restoreAttempt, choiceLetters } =
   runInContext('({ activities, tracks, units, grammar, words, emptyAttempt, missingIndex, score, restoreAttempt, choiceLetters })', context);
-assert.equal(activities.size, 108);
+assert.equal(activities.size, 130);
 assert.equal(grammar.length, 30);
 assert.equal(tracks.exams.length, 50);
 assert.equal(new Set(Array.from(activities.values(), a => a.storageKey)).size, activities.size);
@@ -49,7 +49,7 @@ for (const [i,u] of units.entries()) {
 }
 for (let i=1; i<=4; i++) assert(activities.get(`review-${i}`).lesson.story);
 for (const t of grammar) assert(t.rule && t.example && t.trap && t.questions.length >= 3);
-const counts = { course: 52, grammar: 90, words: 266, exams: 1990 };
+const counts = { course: 52, grammar: 90, words: 266, drills: 80, exams: 1990 };
 for (const [track, list] of Object.entries(tracks)) {
   assert.equal(list.flatMap(a => a.questions).length, counts[track]);
 }
@@ -60,6 +60,77 @@ assert.equal(series.filter(a => a.paper.minutes === 60).length, 35);
 assert.equal(series.filter(a => a.paper.minutes === 90).length, 3);
 assert.equal(imported.reduce((n, a) => n + a.written, 0), 44);
 assert.equal(imported.reduce((n, a) => n + a.disputed, 0), 103);
+
+// Skill recommendations must not download the lazy papers or disclose unfinished results.
+const { hanoiFormat, drillPairs, skillReport, skillPlan, completedDrillText } = runInContext(
+  '({ hanoiFormat, drillPairs, skillReport, skillPlan, completedDrillText })', context);
+assert.equal(drillPairs.size, 11);
+assert.equal(tracks.drills.length, 22);
+for (const [type, weight] of Object.entries(hanoiFormat)) {
+  const pair = drillPairs.get(type);
+  assert.equal(pair.length, 2);
+  const seen = new Set();
+  for (const round of pair) {
+    const [group] = round.groups;
+    assert.equal(group.type, type);
+    assert.equal(round.count, weight);
+    assert(activities.has(group.tip[1]));
+    const solved = completedDrillText(group);
+    if (['notice','cloze','fill'].includes(type)) {
+      assert(solved && !solved.includes('___'), round.id);
+      for (const q of group.questions) assert(solved.includes(`[${q.choices['ABCD'.indexOf(q.key)]}]`), round.id);
+    } else assert.equal(solved, '');
+    if (type === 'reading') {
+      const text = group.passage.replace(/[\[\]]/g, '');
+      for (const q of group.questions) assert(q.evidence && text.includes(q.evidence), round.id);
+    }
+    if (['reading','notice','order','cloze','fill'].includes(type)) assert(group.passage, type);
+    if (['notice','order','cloze','fill'].includes(type)) {
+      assert.equal(group.passage.split('___').length - 1, weight);
+      for (let i = 1; i <= weight; i++) assert(group.passage.includes(`(${i})`), type);
+    }
+    if (type === 'fill') assert.equal(new Set(round.questions.map(q => q.key)).size, 4);
+    for (const q of round.questions) {
+      const signature = JSON.stringify([q.prompt, q.choices]);
+      assert(!seen.has(signature), `Duplicate ${type} drill question`);
+      seen.add(signature);
+    }
+  }
+}
+const baseline = activities.get('hn26-03');
+const disputed = activities.get('2026-019');
+const graded = a => ({ ...emptyAttempt(a), graded: true, answers: a.questions.map(q => q.key === '?' ? null : q.key) });
+const ungraded = a => ({ ...graded(a), graded: false });
+const noRun = () => null;
+const fresh = skillReport(tracks.exams, ungraded, noRun);
+assert.equal(fresh.paperCount, 0);
+assert.equal(skillPlan(fresh, emptyAttempt, 0)[0].type, 'language');
+const included = [baseline, disputed, activities.get('2021-119'), activities.get('hn26-36')];
+const results = skillReport(included, graded, paper => paper !== baseline ? null : {
+  ended: 1, answers: baseline.questions.map((q,i) => i >= 30 && i < 36 ? null : q.key),
+});
+assert.equal(results.paperCount, 2);
+assert.equal(results.stats.get('stress').total, 3); // 019 has a disputed stress item.
+assert.equal(results.stats.get('cloze').total, 11);
+assert.equal(results.stats.get('reading').correct, 6);
+assert.equal(results.stats.get('reading').blank, 6);
+assert.equal(skillReport([baseline], ungraded, () => ({ended:null})).paperCount, 0);
+assert.equal(baseline.loaded, undefined);
+const now = 1_800_000_000_000;
+const [readingA, readingB] = drillPairs.get('reading');
+assert.equal(skillPlan(results, emptyAttempt, now)[0].next, readingA);
+const savedA = restoreAttempt(readingA, { ...graded(readingA), submittedAt:now });
+assert.equal(savedA.submittedAt, now);
+const afterA = a => a === readingA ? savedA : emptyAttempt(a);
+assert.equal(skillPlan(results, afterA, now)[0].due, false);
+const tomorrow = skillPlan(results, afterA, now+86400000);
+assert.equal(tomorrow[0].next, readingB);
+assert.equal(tomorrow[0].due, true);
+const partial = activities.get('drill-signs-b');
+const withDraft = a => a === partial ? {answers:['C',null], graded:false} : afterA(a);
+assert.equal(skillPlan(results, withDraft, now+86400000)[0].next, partial);
+assert(skillPlan(results, graded, now).every(row => !row.next));
+
 for (const item of series) {
   const { id, questions } = item;
   assert.match(id, /^hn26-\d\d$/);
@@ -189,4 +260,4 @@ const mixedPaper = activities.get('hn26-36');
 const errors = missedQuestions(mixedPaper, mixedPaper.questions.map(() => null));
 assert.equal(errors.length, mixedPaper.count);
 assert(errors.every(i => i < 28 && mixedPaper.questions[i].key !== '?'));
-console.log(`OK: 108 activities, 2,398 prompts, 50 papers, ${mockPapers.length} Hanoi mock options; grading and deadline checks passed.`);
+console.log(`OK: 130 activities, 2,478 prompts, 50 papers, ${mockPapers.length} mock options; grading, deadlines and 11 skill pairs passed.`);

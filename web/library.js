@@ -44,7 +44,7 @@ const studyTips = {
 };
 const letters = 'ABCD';
 const activities = new Map();
-const tracks = { course: [], grammar: [], words: [], exams: [] };
+const tracks = { course: [], grammar: [], words: [], drills: [], exams: [] };
 
 function addActivity(track, id, title, label, parts, lesson = null, paper = null) {
   let start = 0;
@@ -53,12 +53,12 @@ function addActivity(track, id, title, label, parts, lesson = null, paper = null
     // A paper's outline is enough to restore progress and scores in the catalog.
     const questions = part.keys
       ? Array.from(part.keys, key => ({ key: key === 'W' ? null : key }))
-      : part.questions.map(([prompt, options, key, why]) => ({
-          prompt, key, why,
+      : part.questions.map(([prompt, options, key, why], index) => ({
+          prompt, key, why, evidence: part.evidence?.[index],
           choices: typeof options === 'string' ? options.split('|') : options || part.choices,
         }));
     const group = { type: part.type, title: part.title || heading, instruction: part.instruction || instruction,
-      start, questions, passage: part.passage, unit: part.unit, tip: studyTips[part.type] };
+      start, questions, passage: part.passage, unit: part.unit, tip: part.tip || studyTips[part.type] };
     start += questions.length;
     return group;
   });
@@ -101,7 +101,12 @@ function restoreAttempt(item, data) {
       !Number.isInteger(data.part) || !item.groups[data.part] ||
       !item.questions.every((q, i) => data.answers[i] === null || (q.key !== null ? answered(q, data.answers[i]) :
         typeof data.answers[i] === 'string' && data.answers[i].length <= 1200))) return emptyAttempt(item);
-  return { part: data.part, answers: data.answers, graded: data.graded === true && missingIndex(item, data.answers) < 0 };
+  const graded = data.graded === true && missingIndex(item, data.answers) < 0;
+  const saved = { part: data.part, answers: data.answers, graded };
+  if (item.track === 'drills' && graded && Number.isSafeInteger(data.submittedAt) && data.submittedAt > 0) {
+    saved.submittedAt = data.submittedAt;
+  }
+  return saved;
 }
 
 function lessonItem(track, id, lesson, label) {

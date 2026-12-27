@@ -12,6 +12,18 @@ Mở [Thi thử Hà Nội](https://nana-learn.github.io/learn-english/#/thi-thu)
 
 **Căn cứ:** [Sở GD&ĐT Hà Nội – công bố đề thi và đáp án không chuyên 2026–2027](https://hanoi.edu.vn/phong-quan-ly-thi-va-kdcl/ha-noi-cong-bo-de-thi-va-dap-an-cac-mon-toan-ngu-van-ngoai-ngu-khong-chuyen-ky/ctfull/552/16984) · [Đề tiếng Anh ngày 30/5/2026 trên Báo Tin tức](https://baotintuc.vn/thoi-su/de-thi-chinh-thuc-mon-tieng-anh-vao-lop-10-ha-noi-nam-20260530144148504.htm) · [VTV – nhận xét giáo viên về 40 câu, 60 phút và việc đọc ngữ cảnh](https://vtv.vn/thi-lop-10-ha-noi-de-tieng-anh-vua-suc-khong-danh-do-thi-sinh-100260530162842216.htm). Việc luyện lại sau một khoảng nghỉ tham khảo [hướng dẫn của IES về ôn cách quãng và tự kiểm tra](https://ies.ed.gov/ncee/wwc/PracticeGuide/1). Cách nhóm lỗi, chọn đề phù hợp và thứ tự ôn là gợi ý của website, không phải quy định của Sở.
 
+## Luyện theo dạng
+
+Sau khi chữa lỗi trong một đề, vào [Luyện dạng](https://nana-learn.github.io/learn-english/#/drills) để thử câu mới cùng dạng. Ví dụ, nếu nhầm câu hỏi từ quy chiếu trong bài đọc, làm [Đọc hiểu A](https://nana-learn.github.io/learn-english/#/drill-reading-a). Tự chỉ ra câu có bằng chứng, rồi nộp và đối chiếu. Lần sau, thử [Đọc hiểu B](https://nana-learn.github.io/learn-english/#/drill-reading-b) trên một văn bản khác. Với bài điền từ, đọc lại cả đoạn đã điền để kiểm tra ngữ pháp và mạch ý.
+
+**Cách chọn bài:**
+
+- Chỉ tổng hợp các đề đã nộp có 40 câu, đúng 11 dạng và số câu như bảng dưới. Nếu cùng một đề đã được nộp ở cả hai chế độ, chỉ dùng kết quả thi thử. Không tính bài đang làm, câu thảo luận, bài viết hay điểm luyện dạng. Câu trống của bài thi thử đã kết thúc tính là sai.
+- Gợi ý tiếp tục bài dở trước. Sau khi nộp một bài trong cặp, bài còn lại được ưu tiên sau 24 giờ. Không có giới hạn bắt buộc. Trong cùng một nhóm ưu tiên, xếp theo **tỉ lệ sai × số câu của dạng trong đề**. Ví dụ sai 50% phần đọc hiểu (6 câu) xếp trước sai 100% phần trọng âm (2 câu). Đây không phải điểm dự báo.
+- Khi chưa có dữ liệu, bắt đầu từ cụm từ trong ngữ cảnh. Cả 22 bài đều có thể mở trực tiếp mà không cần thi trước.
+
+**Căn cứ biên soạn:** [Phân tích đề Hà Nội 2026 trên VTV](https://vtv.vn/de-thi-va-dap-an-mon-tieng-anh-vao-lop-10-ha-noi-nam-2026-100260530162032529.htm) nhấn mạnh cụm từ cố định, cụm động từ và việc thay đổi cách hỏi sắp xếp câu. [Pan & Rickard (2018), tổng quan về vận dụng sau luyện tập](https://doi.org/10.1037/bul0000151) cho thấy lợi ích phụ thuộc cách đặt câu hỏi và bối cảnh. Các cặp A/B dùng tình huống khác nhau thay vì chỉ đảo đáp án. Mốc 24 giờ, công thức xếp bài và câu hỏi là lựa chọn của website, không phải quy định thi hay kết luận về khoảng ôn tối ưu.
+
 ## Chọn bài theo lỗi vừa mắc
 
 | Dạng | Số câu | 011 (2025) | 019 (2026) | Cách tự kiểm tra |

@@ -110,6 +110,21 @@ u { text-underline-offset:4px; text-decoration-thickness:2px; }
 #storage,#audio-status:not(:empty) { padding:10px; }
 .unit { color:var(--green); margin-bottom:12px; }
 footer { padding-block:30px; flex-wrap:wrap; }
+.practice-links { display:flex; flex-wrap:wrap; gap:0 22px; }
+.drill-link { display:block; color:var(--green); font-weight:650; margin-top:8px; text-decoration:underline; }
+.solution summary { font-weight:650; padding:8px 0; }
+.solution .passage { background:var(--mint); }
+.solution u { font-weight:bold; color:var(--green); }
+.skill-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr)); gap:16px; margin-top:20px; }
+.skill-tile { display:flex; flex-direction:column; border:1px solid var(--line); background:white; border-radius:18px; padding:20px; }
+.skill-tile .row { min-height:30px; gap:4px; }
+.skill-tile h3 { margin:12px 0 6px; }
+.skill-tile .note { padding-bottom:14px; margin-bottom:auto; }
+.pill.due { color:#744004; background:#ffefc9; }
+.drill-choice { display:flex; align-items:center; gap:10px; padding:14px 0; border-top:1px solid var(--line); font-weight:600; font-size:.95rem; }
+.drill-choice:hover { background:#f4faf7; }
+.drill-choice > :first-child { flex:none; background:var(--mint); border-radius:9px; width:32px; line-height:32px; text-align:center; }
+.drill-choice > :last-child { margin-left:auto; flex:none; }
 .mock-link { display:block; width:fit-content; margin-top:14px; font-weight:700; text-decoration:underline; text-underline-offset:4px; }
 .mock-start { display:grid; grid-template-columns:1.3fr 1fr; align-items:center; gap:30px; background:#dcefe6; padding:32px; border-radius:22px; margin:28px 0; }
 .mock-start p + p,.mock-result p,.exam-source p { margin-top:12px; }
@@ -152,6 +167,8 @@ footer { padding-block:30px; flex-wrap:wrap; }
 .retry h2 { margin:14px 0; }
 @media (max-width:900px) {
   .wrap { padding-inline:18px; }
+  #tabs { gap:3px; }
+  #tabs a { font-size:.86rem; padding:9px; }
   .hero { padding:26px; }
   .layout { display:block; }
   aside { position:static; max-height:none; padding:18px; margin-bottom:16px; }
@@ -178,8 +195,11 @@ footer { padding-block:30px; flex-wrap:wrap; }
   #mock-question { scroll-margin-top:108px; }
   .weak-skill,.result-row { align-items:start; flex-direction:column; }
   .mock-result { padding:14px; }
-  #tabs { width:100%; gap:2px; }
-  #tabs a { font-size:clamp(.72rem,3.3vw,.94rem); padding:8px 4px; white-space:nowrap; }
+  #tabs { width:100%; display:grid; grid-template-columns:repeat(3,1fr); text-align:center; gap:2px; }
+  #tabs a { font-size:.85rem; padding:9px 2px; white-space:nowrap; }
+  .skill-tile { padding:15px; }
+  .drill-choice { flex-wrap:wrap; }
+  .drill-choice > :nth-child(2) { flex:1; min-width:128px; }
   .hero svg { display:none; }
   .hero { margin-top:16px; padding:22px; }
   .hero h1 { font-size:1.92rem; }
