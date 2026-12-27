@@ -357,6 +357,6 @@ const trainer = (() => {
     records.clear();
     if (!root.hidden) route();
   });
-  return {open, stop, shortcut, sheetAttempt:sheets.resultFor,
+  return {open, stop, shortcut, activePaper, notebookStatus:notebook.status, sheetAttempt:sheets.resultFor,
     timedAttempt:paper => fitsHanoiFormat(paper) ? getRun(paper) : null};
 })();

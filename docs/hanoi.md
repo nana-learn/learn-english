@@ -2,6 +2,14 @@
 
 Hai bản đề [011 năm 2025](../sources/hanoi/2025-011.md) và [019 năm 2026](../sources/hanoi/2026-019.md) đều có 40 câu trắc nghiệm trong 60 phút. Số câu theo từng dạng giống nhau, **thứ tự khác nhau**: chẳng hạn, câu 1–2 là phát âm ở mã 011 nhưng là trọng âm ở mã 019. Đây là đối chiếu hai bản đề, không phải dự báo cấu trúc năm tới.
 
+## Kế hoạch hôm nay
+
+Vào [Hôm nay học gì?](https://nana-learn.github.io/learn-english/#/today), chọn khoảng 10, 20 hoặc 30 phút. Mỗi buổi có tối đa 4 việc, ưu tiên lượt ôn hoặc bài ngắn đang làm dở, câu đến hạn, câu cần sửa và dạng có nhiều lỗi theo kết quả đề đã nộp. Nếu đã xong cả hai bài ngắn của một dạng, trang có thể gợi ý bài có hướng dẫn cùng dạng. Buổi ngắn không tự khởi động thi thử.
+
+Kế hoạch được giữ đến hết ngày trên thiết bị. Sau khi nộp bài hoặc xem tổng kết lượt ôn cụm từ hay sổ lỗi sai, bấm **Kế hoạch hôm nay** để quay lại. Nộp đủ bài được tính là hoàn thành, không cần đúng hết. Bấm **Cập nhật gợi ý** để tính lại nếu vừa làm đề mới. Việc này chỉ thay danh sách, không xoá điểm, bản nháp hoặc lịch ôn. Khi thi thử chưa kết thúc, trang chỉ dẫn về bài thi.
+
+Cuối buổi, hãy thử nêu một lỗi đã sửa, dấu hiệu đã bỏ sót và cách em sẽ kiểm tra trong lần sau. Tham khảo [EEF về lập kế hoạch, theo dõi và tự đánh giá](https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/metacognition-and-self-regulation/). Số việc và thời gian mỗi bước là ước tính của trang, không phải dự báo điểm thi.
+
 ## Luyện có đồng hồ
 
 Mở [Thi thử Hà Nội](https://nana-learn.github.io/learn-english/#/thi-thu). Trong 50 đề, website chỉ chọn những đề đủ 40 câu A–D, đúng số câu của cả 11 dạng bên dưới và không có câu cần thảo luận. Không dùng đề 90 phút hay câu viết để tính điểm mô phỏng. Bản mã 019 trong kho có hai câu cần xác minh, nên dùng **Đề tự luyện 02** để tập thứ tự dạng bài năm 2026 thay vì tự gán đáp án cho hai câu này.

@@ -8,13 +8,21 @@ function createNotebook(root, ready, question) {
     catch { $('storage').hidden = false; }
   }
   function stop() { clearTimeout(refreshTimer); }
-  function open(session) {
+  function sync() {
     entries = mistakeIndex(tracks.exams,attempt,trainer.timedAttempt,trainer.sheetAttempt);
     if (!book) {
       try { book = JSON.parse(localStorage.getItem(storageKey)); }
       catch { $('storage').hidden = false; }
     }
     book = restoreNotebook(book,entries);
+  }
+  function status(now) {
+    sync();
+    const {due,fresh} = planMistakes(entries,book.records,now);
+    return {due:due.length,fresh:fresh.length,active:!!book.session && book.session.index < book.session.items.length};
+  }
+  function open(session) {
+    sync();
     document.title = 'Sổ lỗi sai · Thi vào 10 Hà Nội';
     root.onclick = root.oninput = null;
     if (session && book.session) return showStep();
@@ -97,7 +105,7 @@ function createNotebook(root, ready, question) {
       <p>Điểm đề gốc không thay đổi. Lần sau, thử tự giải thích vì sao phương án cũ không phù hợp.</p>
       ${results.map(({id,paper,group,index,correct}) => `<div class="result-row"><span><b>${correct ? 'Đúng' : 'Chưa đúng'} · ${group.title}</b><br>${paper.title} · Câu ${index+1}</span>
         <span>Ôn lại ${reviewTime(book.records[id].due)}${guideLink(group)}</span></div>`).join('')}
-      <a class="mock-link" href="#/so-loi">Về sổ lỗi sai →</a></article>`;
+      ${today.backLink('so-loi')}<a class="mock-link" href="#/so-loi">Về sổ lỗi sai →</a></article>`;
   }
   async function showStep() {
     root.onclick = root.oninput = null;
@@ -127,6 +135,7 @@ function createNotebook(root, ready, question) {
       if (checked) {
         book.session.index++;
         book.session.checked = false;
+        if (book.session.index === items.length) today.finish('so-loi');
       } else if (!checkMistake(book,entries,Date.now())) return;
       save();
       await showStep();
@@ -140,5 +149,5 @@ function createNotebook(root, ready, question) {
     book = null;
     if (!root.hidden && location.hash.startsWith('#/so-loi')) route();
   });
-  return {open,stop};
+  return {open,stop,status};
 }

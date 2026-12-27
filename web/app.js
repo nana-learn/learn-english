@@ -91,6 +91,7 @@ function catalog(track, selectedUnit) {
   $('welcome').innerHTML = `<small>${label}</small><h1 tabindex="-1">${heading}</h1><p>${description}</p>
     <div class="row"><span id="resume">${next && track !== 'drills' ? resumeLink(next) : ''}</span>
     <strong>Đã xong ${completed}/${list.length}</strong></div>
+    ${['course','exams','drills'].includes(track) ? '<a class="mock-link" href="#/today">Hôm nay học gì? · Kế hoạch 10–30 phút →</a>' : ''}
     ${track === 'course' || track === 'exams' ? `<div class="practice-links"><a class="mock-link" href="#/drills">Luyện theo dạng →</a><a class="mock-link" href="#/phrases">Ôn cụm từ →</a><a class="mock-link" href="#/so-loi">Sổ lỗi sai →</a>${trainer.shortcut()}</div>` : ''}`;
   if (track === 'course') {
     $('listing').innerHTML = ['Cộng đồng của chúng ta', 'Di sản của chúng ta', 'Thế giới của chúng ta', 'Tầm nhìn tương lai']
@@ -421,7 +422,7 @@ function renderPart(showMissing = false) {
       $('result').insertAdjacentHTML('beforeend', when + drillLink(group.type));
     }
     $('result').insertAdjacentHTML('beforeend', guideLink(group,item.track));
-    $('result').insertAdjacentHTML('beforeend', phrasePractice.resultLink(item, state.answers));
+    $('result').insertAdjacentHTML('beforeend', phrasePractice.resultLink(item, state.answers) + today.backLink(item.id));
   }
   updateProgress();
 }
@@ -475,6 +476,7 @@ function submit() {
   const missing = missingIndex(item, state.answers);
   const target = missing < 0 ? item.questions.findIndex((q,i) => scored(q) && state.answers[i] !== q.key) : missing;
   state.graded = missing < 0;
+  if (state.graded) today.finish(item.id);
   if (item.reader && item.reader.questions[target - item.reader.start]) state.reader.cursor = target - item.reader.start;
   if (state.graded && ['drills','exams'].includes(item.track)) state.submittedAt = Date.now();
   const part = Math.max(0, item.groups.findLastIndex(g => g.start <= target));
@@ -535,7 +537,7 @@ async function route() {
   const activity = activities.get(id);
   const training = ['thi-thu','sua-loi','so-loi','in-de','cham-phieu'].includes(id);
   const track = id === 'phrases' ? 'words' : training ? 'thi-thu' : activity?.track || (Object.hasOwn(tracks,id) ? id : 'course');
-  const tab = guidedTracks.includes(track) ? 'drills' : track;
+  const tab = id === 'today' || guidedTracks.includes(track) ? 'drills' : track;
   document.querySelectorAll('#tabs a').forEach(link => link.setAttribute('aria-current', link.hash === '#/'+tab ? 'page' : 'false'));
   const notice = $('paper-load');
   notice.hidden = true;
@@ -548,6 +550,7 @@ async function route() {
     $('lesson').replaceChildren();
     return training ? trainer.open() : phrasePractice.open(n, source);
   }
+  if (id === 'today') return today.open();
   if (!activity) return catalog(track, Number.isInteger(+n) && words[n-1] ? +n : 0);
   if (activity.paper && !activity.loaded) {
     const hash = location.hash;

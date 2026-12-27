@@ -17,6 +17,12 @@ header { background:white; border-bottom:1px solid var(--line); }
 .hero svg { width:32%; flex:none; color:var(--green); }
 #resume a { display:inline-block; }
 #resume:empty { display:none; }
+#welcome [data-budget] { padding:10px 14px; }
+#welcome [data-budget][aria-pressed=true] { background:var(--green); color:white; border-color:var(--green); }
+.today-step h3 { margin:4px 0; }
+.today-next { border-color:var(--green); box-shadow:inset 4px 0 var(--green); }
+.today-actions { display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin-top:20px; }
+.today-actions a { text-decoration:underline; font-weight:650; }
 .hero .row { justify-content:flex-start; margin-top:20px; font-size:.88rem; color:var(--green); }
 .row { flex-wrap:wrap; }
 h1,h2,h3,p { margin:0; }
@@ -398,6 +404,8 @@ label.comparing { box-shadow:inset 4px 0 #d89225; }
   .hero { margin-top:16px; padding:22px; }
   .hero h1 { font-size:1.92rem; }
   .hero .row { font-size:.83rem; }
+  #welcome .row:has([data-budget]) { gap:5px; }
+  #welcome [data-budget] { padding:10px 8px; }
   .filters { flex-direction:column; }
   .filters input[type=search],.filters select { width:100%; max-width:100%; flex:none; }
   #phrase-page .mock-start h1 { font-size:1.75rem; }

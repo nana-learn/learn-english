@@ -17,6 +17,11 @@ const phrasePractice = (() => {
     const s = book.session;
     return s && s.index < s.answers.length;
   }
+  function status(now) {
+    book ??= readBook();
+    const {due,fresh} = planPhrases(book.records,new Set(),now);
+    return {due:due.length,fresh:fresh.length,active:!!inProgress()};
+  }
   function begin(ids) {
     const session = newPhraseSession(ids);
     if (!session) return;
@@ -101,7 +106,7 @@ const phrasePractice = (() => {
     const missed = results.filter(r => !r.recall || !r.exam).map(r => r.id);
     root.innerHTML = `<article class="retry"><small>Kết quả · Cụm từ vào 10</small>
       <h2 tabindex="-1">${results.length-missed.length}/${results.length} cụm đúng cả hai lượt</h2>
-      <p>Điểm các đề thi không thay đổi.</p>
+      <p>Điểm các đề thi không thay đổi.</p>${today.backLink('phrases')}
       ${results.map(({id,recall,exam}) => {
         const p = phrases.get(id);
         return `<div class="phrase-entry"><div class="row"><b lang="en">${p.term}</b>${speechButton(p.term,'Nghe')}</div>
@@ -170,8 +175,10 @@ const phrasePractice = (() => {
       saveBook();
     };
     function step(skip) {
-      if (checked) session.index++;
-      else if (!checkPhrase(book, skip, Date.now())) return;
+      if (checked) {
+        session.index++;
+        if (session.index === session.answers.length) today.finish('phrases');
+      } else if (!checkPhrase(book, skip, Date.now())) return;
       saveBook();
       renderStep();
     }
@@ -198,5 +205,5 @@ const phrasePractice = (() => {
     book = undefined;
     if (!root.hidden) route();
   });
-  return {open, stop, resultLink};
+  return {open, stop, resultLink, status};
 })();
