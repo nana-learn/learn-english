@@ -44,6 +44,8 @@ Tiến độ và câu trả lời được lưu bằng `localStorage` theo từn
 
 Trong **Thi thử** (`#/thi-thu`), thời gian 60 phút bắt đầu khi nhấn nút và đề đã tải xong. Học sinh có thể bỏ qua, đánh dấu, quay lại câu hỏi hoặc nộp sớm. Mỗi câu đúng được 0,25 điểm; câu trống hoặc sai được 0. Tải lại hay đóng tab không đặt lại thời hạn. Khi mở lại sau hạn, bài được chấm theo các lựa chọn đã lưu. Chỉ giữ lần thi thử gần nhất của mỗi đề, tách riêng khỏi tiến độ luyện không bấm giờ.
 
+Trước khi thi, có thể tắt nhắc soát bài hoặc chọn nhắc khi còn 3, 5 hay 10 phút. Sau khi nộp, xem [phân bổ thời gian và các câu đã đổi đáp án](docs/hanoi.md#phân-bổ-thời-gian-và-soát-bài). Đồng hồ và cách chấm không đổi.
+
 Sau khi chấm, chọn **Làm lại** trong kết quả thi thử hoặc **Tự sửa** trong kho đề để trả lời lại câu sai trước khi xem giải thích. Lượt sửa lỗi không ghi đè điểm ban đầu; câu thảo luận và câu viết tự đối chiếu không vào danh sách lỗi.
 
 Trong **Luyện dạng**, điểm bài ngắn tách biệt với điểm đề. Trang gợi ý ưu tiên bài dở, bài đến lượt ôn, rồi những dạng sai nhiều sau khi tính đến số câu của từng dạng. Khi làm xong bài đầu tiên của một cặp, bài còn lại được gợi ý ôn sau 24 giờ nhưng không bị khóa. Xem [cách tính và nguồn tham khảo](docs/hanoi.md#luyện-theo-dạng).

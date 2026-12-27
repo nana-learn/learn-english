@@ -3,7 +3,7 @@ const trainer = (() => {
   const root = document.getElementById('trainer');
   const records = new Map();
   const prefix = 'learn-english:hanoi:timed:v1:';
-  let interval, generation = 0;
+  let interval, stopTracking, generation = 0;
   const notebook = createNotebook(root, ready, question);
 
   function saveRun(paper, run) {
@@ -29,6 +29,8 @@ const trainer = (() => {
     notebook.stop();
     generation++;
     clearInterval(interval);
+    stopTracking?.();
+    stopTracking = null;
     root.hidden = true;
     root.replaceChildren();
     root.onclick = root.oninput = null;
@@ -41,6 +43,7 @@ const trainer = (() => {
     return `<details class="exam-source"><summary>Căn cứ luyện tập và cách ôn</summary>
       <p>Đề tiếng Anh không chuyên Hà Nội năm 2025 và 2026 có 40 câu trắc nghiệm trong 60 phút. Thứ tự các dạng thay đổi. Đây là mô phỏng để luyện, không phải cấu trúc đã công bố cho năm tới.</p>
       <p>Đối chiếu: <a href="https://hanoi.edu.vn/phong-quan-ly-thi-va-kdcl/ha-noi-cong-bo-de-thi-va-dap-an-cac-mon-toan-ngu-van-ngoai-ngu-khong-chuyen-ky/ctfull/552/16984">Sở GD&amp;ĐT Hà Nội</a> · <a href="https://vtv.vn/thi-lop-10-ha-noi-de-tieng-anh-vua-suc-khong-danh-do-thi-sinh-100260530162842216.htm">Phân tích đề 2026 trên VTV</a>.</p>
+      <p>Nhắc giờ là tuỳ chọn để luyện phân bổ thời gian, không thay đổi hạn 60 phút. Sau khi nộp, em có thể xem thời gian hiển thị từng dạng và so sánh lựa chọn đầu với đáp án đã nộp. <a href="https://www.cambridgeenglish.org/images/47528-information-for-candidates-document.pdf#page=11">Cambridge English · Phân bổ thời gian</a>.</p>
       <p>Hãy dành vài phút cuối kiểm tra câu bỏ trống và câu đánh dấu. Khi chữa, tự trả lời lại trước khi mở lời giải, rồi ôn lại sau vài ngày. <a href="https://ies.ed.gov/ncee/wwc/PracticeGuide/1">Hướng dẫn học tập của IES</a>.</p></details>`;
   }
   function hub() {
@@ -52,6 +55,8 @@ const trainer = (() => {
       <h1>Thi thử vào lớp 10</h1><p>40 câu trắc nghiệm · 60 phút · 0,25 điểm mỗi câu đúng</p>
       <p>Không có gợi ý. Có thể bỏ qua và đánh dấu câu để xem lại. Đồng hồ vẫn chạy khi rời trang. Hết giờ, bài tự chấm và câu trống nhận 0 điểm.</p></div>
       <div class="mock-picker"><label for="mock-select">Chọn đề thi thử</label><select id="mock-select">${options}</select>
+      <label for="mock-reserve">Nhắc soát bài khi còn</label>
+      <select id="mock-reserve">${checkMinutes.map(n => `<option value="${n}" ${n === 5 ? 'selected' : ''}>${n ? `${n} phút` : 'Không nhắc'}</option>`).join('')}</select>
       <button class="primary" id="mock-start">Bắt đầu thi · 60 phút</button>
       <p class="note">Chỉ dùng đề đủ 40 câu A–D, không có câu tranh luận. Điểm thi thử lưu riêng với <a href="#/exams">luyện đề không bấm giờ</a>.</p></div></section>
       ${completed.length ? `<section class="block"><h2>Kết quả thi thử gần nhất theo đề</h2>${completed.map(p => {
@@ -68,9 +73,10 @@ const trainer = (() => {
     pick.value = (!getRun(activities.get('hanoi-02')) ? 'hanoi-02' : mockPapers.find(p => !getRun(p))?.id) || 'hanoi-02';
     $('mock-start').onclick = async () => {
       const paper = activities.get(pick.value);
+      const minutes = Number($('mock-reserve').value);
       if (getRun(paper) && !confirm('Thi lại sẽ thay kết quả thi thử trước của đề này. Tiếp tục?')) return;
       if (!await ready(paper)) return;
-      if (!activePaper()) saveRun(paper, startMock(paper, Date.now()));
+      if (!activePaper()) saveRun(paper, startMock(paper, Date.now(),minutes));
       const hash = `#/thi-thu/${paper.id}`;
       if (location.hash === hash) route();
       else location.hash = hash;
@@ -118,6 +124,23 @@ const trainer = (() => {
       return `<button class="${style}${run.flags[i] ? ' flagged' : ''}" data-jump="${i}" aria-label="${label}" title="${label}" aria-current="${run.index === i ? 'step' : 'false'}">${i+1}${answer ? `<span>${symbol}</span>` : ''}</button>`;
     }).join('');
   }
+  function timingResults(paper,run) {
+    const report = pacingReport(paper,run);
+    if (!report) return '';
+    const {rows,changes,left,untracked} = report;
+    const time = ms => formatClock(Math.floor(ms/1000));
+    const changed = Object.values(changes).flat().sort((a,b) => a-b);
+    return `<details class="pace-report"><summary>Thời gian theo dạng · ${changed.length} câu đổi đáp án</summary>
+      <p>${left === null ? 'Chưa chọn đủ 40 câu khi nộp.' : `Lần đầu chọn đủ 40 câu khi còn ${formatClock(left)}.`}</p>
+      ${changed.length ? `<p>So với lựa chọn đầu: ${changes.improved.length} sai → đúng · ${changes.lost.length} đúng → sai · ${changes.stillWrong.length} sai → sai.</p>
+        <p class="note">Chỉ đổi khi có căn cứ. Bấm từng câu để xem lại lựa chọn đầu và cuối.</p>
+        <div class="pace-changes">${changed.map(i => `<button data-jump="${i}">Câu ${i+1}: ${run.pace.first[i]} → ${run.answers[i]}</button>`).join('')}</div>` : ''}
+      <p class="note">Thời gian ước tính khi câu hỏi hiện trên màn hình, gồm cả lúc đọc đoạn văn. Không đo mức tập trung. Chưa phân bổ: ${time(untracked)}.</p>
+      <p>Bấm một dạng để xem câu hiển thị lâu nhất trong nhóm.</p>
+      ${rows.map(({group,ms,correct,blank,longest}) => `<button class="pace-row" data-jump="${longest}">
+        <span>${group.title}<small>${correct}/${group.questions.length} đúng${blank ? ` · ${blank} trống` : ''}</small></span><b>${time(ms)}</b></button>`).join('')}
+    </details>`;
+  }
   function results(paper, run) {
     const report = mockReport(paper, run);
     const {correct, wrong, blank, missed, grade} = report;
@@ -133,6 +156,7 @@ const trainer = (() => {
           <div>${link ? `<a href="#/${link}">Ôn ${activities.get(link).title} →</a>` : ''}${drillLink(group.type)}
             ${guideLink(group)}</div></div>`;
       }).join('')}</details>` : '<p>Em đã trả lời đúng cả 40 câu. Hãy thử một đề khác để kiểm tra lại.</p>'}
+      ${timingResults(paper,run)}
       ${phrasePractice.resultLink(paper, run.answers, true)}
       <a href="#/thi-thu">Về danh sách thi thử →</a></section>`;
   }
@@ -140,7 +164,35 @@ const trainer = (() => {
     document.title = `Thi thử · ${paper.title}`;
     const review = () => run.ended !== null;
     const remaining = () => mockSeconds(run, Date.now());
+    let visibleAt = null;
+    function checkpoint(pause = false) {
+      const now = Date.now();
+      countVisibleTime(run,visibleAt,now);
+      visibleAt = pause || document.hidden || review() ? null : now;
+    }
+    function pause() {
+      checkpoint(true);
+      // A newer run may already have arrived from another tab.
+      if (!review() && records.get(paper.id) === run) saveRun(paper,run);
+    }
+    function visibility() {
+      if (document.hidden) return pause();
+      visibleAt = null;
+      tick();
+    }
+    function reminder(seconds) {
+      const banner = $('mock-reminder');
+      banner.hidden = !reviewReminder(run,seconds);
+      if (banner.hidden) return;
+      const blank = run.answers.filter(a => !a).length, flagged = run.flags.filter(Boolean).length;
+      for (const [type,label,count] of [['blank','Câu trống',blank],['flag','Đánh dấu',flagged]]) {
+        const button = banner.querySelector(`[data-find="${type}"]`);
+        button.disabled = !count;
+        button.textContent = `${label} (${count})`;
+      }
+    }
     function end(early) {
+      checkpoint(true);
       if (!closeMock(run, Date.now(), early)) return;
       clearInterval(interval);
       run.index = missedQuestions(paper, run.answers)[0] ?? 0;
@@ -151,15 +203,18 @@ const trainer = (() => {
     }
     function tick() {
       if (review()) return;
+      checkpoint();
       const seconds = remaining();
       if (!seconds) return end(false);
       $('mock-clock').textContent = formatClock(seconds);
       $('mock-clock').classList.toggle('urgent', seconds <= 300);
+      if ($('mock-reminder').hidden) reminder(seconds);
     }
     function refresh() {
       $('mock-count').textContent = `${run.answers.filter(Boolean).length}/40 đã làm`;
       $('answer-sheet').innerHTML = answerSheet(paper, run);
       if (!review()) {
+        reminder(remaining());
         const pending = run.answers.filter(a => !a).length;
         const marked = run.flags.filter(Boolean).length;
         $('mock-skip').innerHTML = `<button data-find="blank" ${pending ? '' : 'disabled'}>Câu trống (${pending})</button>
@@ -169,10 +224,12 @@ const trainer = (() => {
     function render() {
       const index = run.index;
       root.innerHTML = `<div class="mock-bar"><b>${paper.title}</b><span id="mock-count"></span>
-        ${review() ? '<a href="#/thi-thu">Danh sách đề</a>' : '<time id="mock-clock" role="timer" aria-label="Thời gian còn lại"></time><button class="primary" data-submit>Nộp bài</button>'}</div>
+        ${review() ? '<a href="#/thi-thu">Danh sách đề</a>' : `<time id="mock-clock" role="timer" aria-label="Thời gian còn lại"></time><button class="primary" data-submit>Nộp bài</button>
+          <div id="mock-reminder" hidden><span role="status">Đến lúc soát bài</span><button data-find="blank"></button><button data-find="flag"></button><button data-dismiss aria-label="Ẩn lời nhắc">×</button></div>`}</div>
         <div class="layout"><aside class="mock-side"><details ${innerWidth > 900 ? 'open' : ''}><summary>Phiếu trả lời · 40 câu</summary>
           <div id="answer-sheet"></div><div id="mock-skip"></div><p class="note">${review() ? 'Xanh: đúng · Đỏ: sai · Trắng: bỏ trống' : 'Xanh: đã chọn · Trắng: chưa chọn'} · ★ Đánh dấu</p></details></aside>
           <article>${review() ? results(paper, run) : ''}<div id="mock-question" tabindex="-1">
+          ${review() && run.pace ? `<p class="note pace-question">Thời gian hiển thị: ${formatClock(Math.floor(run.pace.spent[index]/1000))}${run.pace.first[index] !== run.answers[index] ? ` · Ban đầu: ${run.pace.first[index]} → Đã nộp: ${run.answers[index]}` : ''}</p>` : ''}
           ${question(paper, index, {answers:run.answers, graded:review(), fullReview:true})}</div>
           ${review() ? '' : `<button data-flag aria-pressed="${run.flags[index]}">${run.flags[index] ? '★ Bỏ đánh dấu' : '☆ Đánh dấu xem lại'}</button>`}
           <div class="actions"><button data-jump="${index-1}" ${index===0?'disabled':''}>← Câu trước</button>
@@ -181,15 +238,23 @@ const trainer = (() => {
     }
     root.oninput = ({target}) => {
       if (review()) return;
-      if (!remaining()) return end(false);
-      run.answers[run.index] = target.value;
+      checkpoint();
+      if (!answerMock(run,target.value,Date.now())) return tick();
       saveRun(paper, run);refresh();
     };
     root.onclick = event => {
       const button = event.target.closest('button');
       if (!button) return;
       if (!review() && !remaining()) return end(false);
+      if (!review()) checkpoint();
       const action = button.dataset;
+      if ('dismiss' in action && !review()) {
+        run.pace.dismissed = true;
+        saveRun(paper,run);
+        reminder(remaining());
+        $('mock-question').focus({preventScroll:true});
+        return;
+      }
       if ('jump' in action || action.find) {
         const previous = run.index;
         if (action.find) {
@@ -216,7 +281,18 @@ const trainer = (() => {
       }
     };
     render();
-    if (!review()) interval = setInterval(tick, 500);
+    if (!review()) {
+      interval = setInterval(tick, 500);
+      document.addEventListener('visibilitychange',visibility);
+      window.addEventListener('pagehide',pause);
+      window.addEventListener('pageshow',visibility);
+      stopTracking = () => {
+        pause();
+        document.removeEventListener('visibilitychange',visibility);
+        window.removeEventListener('pagehide',pause);
+        window.removeEventListener('pageshow',visibility);
+      };
+    }
   }
   function correction(paper, answers, timed) {
     const queue = missedQuestions(paper, answers);

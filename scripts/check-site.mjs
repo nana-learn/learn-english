@@ -13,6 +13,7 @@ import { checkCloze } from './check-cloze.mjs';
 import { checkOrder } from './check-order.mjs';
 import { checkSigns } from './check-signs.mjs';
 import { checkNotebook } from './check-notebook.mjs';
+import { checkPacing } from './check-pacing.mjs';
 
 const [root = fileURLToPath(new URL('../web/', import.meta.url)), version] = process.argv.slice(2);
 const read = name => readFileSync(join(root, name), 'utf8');
@@ -128,6 +129,7 @@ assert.equal(skillReport([baseline], ungraded, () => ({ended:null})).paperCount,
 assert.equal(baseline.loaded, undefined);
 checkPhrases(context);
 checkNotebook(context);
+checkPacing(context);
 const now = 1_800_000_000_000;
 const [readingA, readingB] = drillPairs.get('reading');
 assert.equal(skillPlan(results, emptyAttempt, now)[0].next, readingA);
@@ -279,4 +281,4 @@ const mixedPaper = activities.get('hn26-36');
 const errors = missedQuestions(mixedPaper, mixedPaper.questions.map(() => null));
 assert.equal(errors.length, mixedPaper.count);
 assert(errors.every(i => i < 28 && mixedPaper.questions[i].key !== '?'));
-console.log(`OK: ${activities.size} activities + 48 phrase pairs, 2,958 prompts, 50 papers, ${mockPapers.length} mock options; signs, sentence ordering, context blanks, pronunciation models, reading evidence, sentence comparisons, gap boards, grading, deadlines, mistake notebook and review schedules passed.`);
+console.log(`OK: ${activities.size} activities + 48 phrase pairs, 2,958 prompts, 50 papers, ${mockPapers.length} mock options; signs, sentence ordering, context blanks, pronunciation models, reading evidence, sentence comparisons, gap boards, grading, deadlines, pacing, mistake notebook and review schedules passed.`);

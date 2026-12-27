@@ -305,6 +305,16 @@ label.comparing { box-shadow:inset 4px 0 #d89225; }
 .mock-result .row { margin:8px 0; }
 .mock-result .primary { display:inline-block; margin:8px 0; }
 .mock-result summary { font-weight:700; }
+#mock-reminder { flex-basis:100%; display:flex; flex-wrap:wrap; align-items:center; gap:6px; background:#fff0c9; border-radius:12px; padding:7px 10px; }
+#mock-reminder span { font-weight:650; margin-right:auto; }
+#mock-reminder button,.pace-changes button { padding:8px 11px; font-size:.86rem; }
+.mock-bar:has(#mock-reminder:not([hidden])) + .layout .mock-side { top:145px; max-height:calc(100vh - 160px); }
+.pace-report { border-top:1px solid var(--line); margin-top:14px; padding-top:4px; }
+.pace-changes { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.pace-row { display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; text-align:left; margin-top:7px; padding:9px 13px; }
+.pace-row small { display:block; font-size:.84rem; font-weight:500; text-transform:none; letter-spacing:0; }
+.pace-row b { font-variant-numeric:tabular-nums; color:var(--green); }
+.pace-question { padding-bottom:12px; }
 .mock-result > a:last-child { display:inline-block; margin-top:10px; }
 .weak-skill { margin-top:8px; border-top:1px solid var(--line); padding-top:8px; font-size:.91rem; }
 .weak-skill button { text-align:left; color:var(--ink); padding:8px; }
@@ -322,7 +332,7 @@ label.comparing { box-shadow:inset 4px 0 #d89225; }
   .layout { display:block; }
   aside { position:static; max-height:none; padding:18px; margin-bottom:16px; }
   #sections { grid-template-columns:repeat(2,1fr); }
-  .mock-side { max-height:none; }
+  .mock-side,.mock-bar:has(#mock-reminder:not([hidden])) + .layout .mock-side { max-height:none; }
   .gap-window { display:block; }
   #answer-sheet { grid-template-columns:repeat(auto-fit,minmax(42px,1fr)); }
   #sections button { padding:8px; gap:6px; }
@@ -342,6 +352,10 @@ label.comparing { box-shadow:inset 4px 0 #d89225; }
   .mock-bar b { width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
   .mock-bar button { padding:10px 12px; }
   #mock-clock { font-size:1.14rem; padding:6px; }
+  #mock-reminder { padding:5px 8px; gap:4px; }
+  #mock-reminder span { flex-basis:100%; }
+  #mock-reminder button { padding:8px; font-size:.78rem; }
+  #mock-reminder [data-dismiss] { margin-left:auto; min-width:34px; }
   #mock-question { scroll-margin-top:108px; }
   .weak-skill,.result-row { align-items:start; flex-direction:column; }
   .mock-result { padding:14px; }

@@ -12,6 +12,14 @@ Mở [Thi thử Hà Nội](https://nana-learn.github.io/learn-english/#/thi-thu)
 
 **Căn cứ:** [Sở GD&ĐT Hà Nội – công bố đề thi và đáp án không chuyên 2026–2027](https://hanoi.edu.vn/phong-quan-ly-thi-va-kdcl/ha-noi-cong-bo-de-thi-va-dap-an-cac-mon-toan-ngu-van-ngoai-ngu-khong-chuyen-ky/ctfull/552/16984) · [Đề tiếng Anh ngày 30/5/2026 trên Báo Tin tức](https://baotintuc.vn/thoi-su/de-thi-chinh-thuc-mon-tieng-anh-vao-lop-10-ha-noi-nam-20260530144148504.htm) · [VTV – nhận xét giáo viên về 40 câu, 60 phút và việc đọc ngữ cảnh](https://vtv.vn/thi-lop-10-ha-noi-de-tieng-anh-vua-suc-khong-danh-do-thi-sinh-100260530162842216.htm). Việc luyện lại sau một khoảng nghỉ tham khảo [hướng dẫn của IES về ôn cách quãng và tự kiểm tra](https://ies.ed.gov/ncee/wwc/PracticeGuide/1). Cách nhóm lỗi, chọn đề phù hợp và thứ tự ôn là gợi ý của website, không phải quy định của Sở.
 
+## Phân bổ thời gian và soát bài
+
+Trước khi bắt đầu, chọn **Nhắc soát bài khi còn** 3, 5 hoặc 10 phút, hoặc tắt nhắc. Đến mốc đó, dùng **Câu trống** và **Đánh dấu** để đi thẳng tới câu cần xem. Có thể đóng lời nhắc, tiếp tục làm hoặc nộp sớm. Đây là tuỳ chọn luyện tập, không phải mốc thời gian của Sở. Hạn nộp vẫn tính từ lúc bắt đầu và không dừng khi chuyển tab.
+
+Sau khi nộp, mở **Thời gian theo dạng**. Bảng cho biết khi nào em đã chọn đủ 40 câu, số câu đúng hoặc trống và thời gian hiển thị từng dạng. Bấm vào một dạng để xem câu được mở lâu nhất. Một câu đọc hiểu có thể bao gồm cả thời gian đọc đoạn chung; không cần ép mọi câu vào cùng một giới hạn. Thời gian rời trang, tab bị ẩn hoặc nhịp đo bị gián đoạn lâu không được gán cho một câu. Đây là ước tính thời gian hiển thị, không đo mức tập trung. Các bài lưu trước khi có tính năng này vẫn giữ điểm, không tự suy diễn thời gian đã dùng.
+
+Bảng đổi đáp án so sánh lựa chọn **đầu tiên** với lựa chọn **khi nộp**, không đếm những lần đổi rồi quay lại đáp án đầu. Tự hỏi: em tìm ra bằng chứng mới hay chỉ thấy phân vân? Không nên giữ hoặc đổi đáp án theo một quy tắc cứng. Tham khảo [Cambridge English, Exam day tips, tr. 11](https://www.cambridgeenglish.org/images/47528-information-for-candidates-document.pdf#page=11) và [Kruger, Wirtz và Miller (2005) về việc sửa đáp án trắc nghiệm](https://pubmed.ncbi.nlm.nih.gov/15898871/). Đây không phải dự báo điểm thi của học sinh Hà Nội.
+
 ## Sổ lỗi sai
 
 Mở [Sổ lỗi sai](https://nana-learn.github.io/learn-english/#/so-loi) sau khi nộp đề. Khác với **Làm lại** toàn bộ lỗi của một đề, mỗi lượt trong sổ có tối đa 5 câu. Có thể ôn riêng một dạng hoặc trộn các dạng. Thử trả lời khi chưa nhìn thấy lựa chọn cũ. Sau khi bấm **Kiểm tra**, đối chiếu lời giải và giải thích vì sao phương án cũ không phù hợp. Mở bài luyện liên quan để kiểm tra xem em có vận dụng được trong câu mới không.
