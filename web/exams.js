@@ -158,7 +158,7 @@ const examBank = [
     },
     { type: "signs",
       questions: [
-        ["Plastic bags – $0.20. Use your own bag – FREE!\n\nWhat does the notice say?", ["Customers can get plastic bags free of charge.", "Customers have to pay for plastic bags.", "The shop sells two different kinds of bag.", "The shop doesn’t sell bags to customers."], "B", "Miễn phí khi dùng túi riêng. Túi nhựa của cửa hàng có ghi giá nên phải trả tiền."],
+        ["Plastic bags – $0.20\nUse your own bag – FREE!\n\nWhat does the notice say?", ["Customers can get plastic bags free of charge.", "Customers have to pay for plastic bags.", "The shop sells two different kinds of bag.", "The shop doesn’t sell bags to customers."], "B", "Miễn phí khi dùng túi riêng. Túi nhựa của cửa hàng có ghi giá nên phải trả tiền."],
         ["Hey! I can’t come to basketball practice today. I have a dentist appointment after school. Can you tell the coach for me? Emma\n\nWhat does the message say?", ["Emma is asking you to tell the coach she won’t come.", "Emma is asking you to reschedule her appointment.", "Emma wants you to meet her after basketball practice.", "Emma invites you to go to the dentist with her."], "A", "Emma nhờ báo cho huấn luyện viên rằng mình vắng mặt, không nhờ đổi lịch khám."],
       ],
     },

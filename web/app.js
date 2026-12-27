@@ -1,11 +1,28 @@
 const $ = id => document.getElementById(id);
-const names = { course: 'Bài học', grammar: 'Ngữ pháp', words: 'Từ vựng', drills: 'Luyện dạng', ordering: 'Xếp câu', cloze: 'Điền từ', cohesion: 'Ghép đoạn', sentences: 'Luyện câu', reading: 'Luyện đọc', pronunciation: 'Ngữ âm', exams: 'Thi vào 10' };
-const guidedTracks = ['ordering','cloze','cohesion','sentences','reading','pronunciation'];
+const names = { course: 'Bài học', grammar: 'Ngữ pháp', words: 'Từ vựng', drills: 'Luyện dạng', signs: 'Biển và tin nhắn', ordering: 'Xếp câu', cloze: 'Điền từ', cohesion: 'Ghép đoạn', sentences: 'Luyện câu', reading: 'Luyện đọc', pronunciation: 'Ngữ âm', exams: 'Thi vào 10' };
+// Use the same destinations in the catalogs, practice results and mock review.
+const guides = {
+  signs: {types:['signs'], intro:'Đọc biển và tin nhắn, gạch phương án sai rồi tìm chi tiết bị thay đổi.', report:'Xem các chi tiết dễ bỏ sót', catalog:signsCatalog},
+  ordering: {types:['order'], intro:'Đổi thứ tự thẻ và đọc lại đoạn văn vừa xếp.', report:'Ôn theo cách hỏi', catalog:orderCatalog},
+  cloze: {types:['notice','cloze'], intro:'Đoán trước, thử từng từ trong câu rồi đọc lại cả đoạn.', report:'Xem kết quả theo nhóm lỗi', catalog:clozeCatalog},
+  pronunciation: {types:['sound','stress'], intro:'Đánh dấu âm, nghe từng từ và thử lại từ dễ nhầm.', report:'Xem kết quả và ôn từ dễ nhầm', catalog:pronunciationCatalog},
+  reading: {types:['reading'], intro:'Đánh dấu dòng làm căn cứ rồi đối chiếu với lời giải.', report:'Xem kết quả theo kĩ năng đọc', catalog:readingCatalog},
+  cohesion: {types:['fill'], intro:'Thử ghép trực tiếp và tìm manh mối ở cả hai phía.', report:'Xem kết quả theo manh mối', catalog:cohesionCatalog},
+  sentences: {types:['equivalent','cues'], intro:'So sánh từng từ trong hai phương án và xem vì sao một câu sai.', report:'Xem kết quả luyện câu', catalog:sentenceCatalog},
+};
+const guidedTracks = Object.keys(guides);
+function guideLink(group, currentTrack) {
+  const track = guidedTracks.find(id => guides[id].types.includes(group.type));
+  if (!track) return '';
+  const text = track === currentTrack ? guides[track].report : headings[track][1];
+  return `<a class="drill-link" href="#/${track}">${text} →</a>`;
+}
 const headings = {
   course: ['Global Success · Lớp 9', 'Học tiếng Anh lớp 9', '12 Unit và 4 bài ôn tập. Nghe, đọc, luyện nói rồi kiểm tra kiến thức.'],
   grammar: ['Ngữ pháp · Lớp 9', 'Hiểu cách dùng', `${grammar.length} chuyên đề với ví dụ, lỗi dễ mắc và câu hỏi vận dụng.`],
   words: ['Từ vựng · 12 Unit', 'Học từ theo chủ đề', `266 mục từ có phiên âm và nghĩa tiếng Việt. Luyện thêm ${phrases.size} cụm từ trong ngữ cảnh thi vào 10.`],
   drills: ['Hà Nội · 11 dạng bài', 'Luyện theo dạng', 'Mỗi dạng có hai bài ngắn với ngữ cảnh khác nhau. Làm một bài hôm nay, rồi quay lại thử bài còn lại.'],
+  signs: ['Luyện dạng · Hà Nội', 'Biển báo và tin nhắn', 'Ai cần làm gì, vào lúc nào? Đọc đề trước, thử gạch các phương án không khớp rồi chọn A–D. Nộp bài để tìm chi tiết em đã bỏ sót.'],
   ordering: ['Luyện dạng · Hà Nội', 'Xếp câu theo mạch ý', 'Chọn câu còn thiếu và xếp các thẻ thành đoạn văn. Tìm mối liên hệ giữa các câu rồi đọc lại cả đoạn trước khi nộp.'],
   cloze: ['Luyện dạng · Hà Nội', 'Điền từ theo ngữ cảnh', 'Đọc cả bài và thử đoán từ trước khi xem A–D. Chọn một phương án để đọc lại câu với từ vừa điền. Bật manh mối khi cần.'],
   cohesion: ['Luyện dạng · Đọc hiểu', 'Ghép đoạn văn', 'Đọc cả đoạn, chọn một ô trống rồi thử ghép A–D. Bật manh mối để tìm từ khóa trước và sau ô đó.'],
@@ -35,7 +52,7 @@ function done(activity, data) {
 }
 function startedActivity(activity) {
   const data = attempt(activity);
-  return !data.graded && (done(activity, data) > 0 || data.orderDraft || hasClozeDraft(data) || hasReadingMarks(data) || hasPronunciationNotes(data));
+  return !data.graded && (done(activity, data) > 0 || data.orderDraft || data.eliminated || hasClozeDraft(data) || hasReadingMarks(data) || hasPronunciationNotes(data));
 }
 function num(i) { return String(i).padStart(2, '0'); }
 function escapeText(s) {
@@ -51,6 +68,7 @@ function badge(activity) {
   const amount = done(activity, data);
   if (amount) return `<span class="pill">${amount}/${activity.questions.length} đã làm</span>`;
   if (data.orderDraft) return '<span class="pill">Đang xếp câu</span>';
+  if (data.eliminated) return '<span class="pill">Đã loại phương án</span>';
   if (hasClozeDraft(data)) return '<span class="pill">Đã ghi dự đoán</span>';
   if (hasPronunciationNotes(data)) return '<span class="pill">Đã đánh dấu âm</span>';
   return hasReadingMarks(data) ? '<span class="pill">Đã đánh dấu dẫn chứng</span>' : '';
@@ -88,18 +106,8 @@ function catalog(track, selectedUnit) {
     vocabulary(selectedUnit);
   } else if (track === 'drills') {
     drillCatalog();
-  } else if (track === 'ordering') {
-    orderCatalog(list);
-  } else if (track === 'cloze') {
-    clozeCatalog(list);
-  } else if (track === 'cohesion') {
-    cohesionCatalog(list);
-  } else if (track === 'sentences') {
-    sentenceCatalog(list);
-  } else if (track === 'reading') {
-    readingCatalog(list);
-  } else if (track === 'pronunciation') {
-    pronunciationCatalog(list);
+  } else if (guidedTracks.includes(track)) {
+    guides[track].catalog(list);
   } else {
     const recent = list.filter(a => a.paper);
     const original = list.filter(a => !a.paper);
@@ -108,14 +116,9 @@ function catalog(track, selectedUnit) {
       <select id="collection" aria-label="Bộ đề"><option value="all">Tất cả đề</option>
       <option value="school">Đề trường và đề mẫu 2026–2027</option><option value="practice">Practice Tests · 60 phút</option>
       <option value="mixed">Practice Tests · 90 phút</option><option value="original">Đề trước đây và đề tự luyện</option></select></div>
-      <div class="practice-links"><a class="mock-link" href="#/pronunciation">Phát âm và trọng âm →</a>
-        <a class="mock-link" href="#/ordering">Xếp câu theo mạch ý →</a>
-        <a class="mock-link" href="#/cloze">Điền từ theo ngữ cảnh →</a>
-        <a class="mock-link" href="#/reading">Đọc tìm dẫn chứng →</a>
-        <a class="mock-link" href="#/cohesion">Luyện ghép đoạn văn →</a>
-        <a class="mock-link" href="#/sentences">Luyện câu tương đương và dựng câu →</a></div>
+      <div class="practice-links">${guidedTracks.map(id => `<a class="mock-link" href="#/${id}">${headings[id][1]} →</a>`).join('')}</div>
       <div id="exam-list"></div>
-      <p class="note">Nguồn: bộ đề luyện thi 2026–2027 của Academic English — Thầy Hà và các đề do Loigiaihay.com tổng hợp. Đây là bản luyện tập đã biên tập, không phải đáp án chính thức. Biển báo chuyển thành chữ hoặc kí hiệu. Câu thảo luận không tính điểm.</p>`;
+      <p class="note">Nguồn: bộ đề luyện thi 2026–2027 của Academic English — Thầy Hà và các đề do Loigiaihay.com tổng hợp. Đây là bản luyện tập đã biên tập, không phải đáp án chính thức. Biển báo dùng chữ hoặc hình vẽ lại kèm mô tả. Câu thảo luận không tính điểm.</p>`;
     function showExams() {
       const query = normalize($('exam-search').value.trim());
       const collection = $('collection').value;
@@ -186,12 +189,8 @@ function drillCatalog() {
   const basis = report.paperCount ? `Dựa trên ${report.paperCount} đề đã nộp đúng bố cục Hà Nội. Chỉ tính câu chấm được; bỏ trống khi thi thử tính là sai. Nếu cùng đề, ưu tiên kết quả thi thử.` :
     'Chưa có kết quả đề phù hợp. Em có thể bắt đầu bằng cụm từ trong ngữ cảnh hoặc làm một đề để tìm dạng cần ôn.';
   $('listing').innerHTML = `<div class="guided-links">
-    <a class="result-row" href="#/ordering"><b>Xếp câu theo mạch ý →</b><span>Đổi thứ tự thẻ và đọc lại đoạn văn vừa xếp.</span></a>
-    <a class="result-row" href="#/cloze"><b>Điền từ theo ngữ cảnh →</b><span>Đoán trước, thử từng từ trong câu rồi đọc lại cả đoạn.</span></a>
-    <a class="result-row" href="#/pronunciation"><b>Phát âm và trọng âm →</b><span>Đánh dấu âm, nghe từng từ và thử lại từ dễ nhầm.</span></a>
-    <a class="result-row" href="#/reading"><b>Đọc tìm dẫn chứng →</b><span>Đánh dấu dòng làm căn cứ rồi đối chiếu với lời giải.</span></a>
-    <a class="result-row" href="#/cohesion"><b>Ghép đoạn văn →</b><span>Thử ghép trực tiếp và tìm manh mối ở cả hai phía.</span></a>
-    <a class="result-row" href="#/sentences"><b>Câu tương đương và dựng câu →</b><span>So sánh từng từ trong hai phương án và xem vì sao một câu sai.</span></a></div>
+    ${guidedTracks.map(id => `<a class="result-row" href="#/${id}"><b>${headings[id][1]} →</b><span>${guides[id].intro}</span></a>`).join('')}
+    <a class="result-row" href="#/phrases"><b>Ôn cụm từ →</b><span>Gõ lại từ trí nhớ rồi thử dùng cụm trong ngữ cảnh khác.</span></a></div>
     <section class="block"><h2>${first.next ? 'Gợi ý ôn tập' : 'Kết quả luyện theo dạng'}</h2>
     <p class="note">${basis} Ưu tiên bài đang làm, bài đến hạn ôn rồi đến dạng có tỉ lệ sai cao và nhiều câu trong đề.</p>
     <div class="skill-list">${rows.map(row => {
@@ -294,7 +293,7 @@ function study() {
   if (lesson.grammar) {
     const n = Number(item.id.split('-')[1]);
     $('related').innerHTML = `<small>Học cùng bài này</small><a href="#/words/${n}">Tra ${words[n-1].length} từ · Unit ${n}</a>
-      <a href="#/vocab-${n}">Luyện từ vựng</a><a href="#/phrases/${n}">Cụm từ · Unit ${n}</a><a href="#/xep-${n}">Xếp câu · Unit ${n}</a><a href="#/dien-${n}">Điền từ · Unit ${n}</a><a href="#/doc-${n}">Luyện đọc · Unit ${n}</a><a href="#/ghep-${n}">Ghép đoạn · Unit ${n}</a><a href="#/cau-${n}">Luyện câu · Unit ${n}</a>${lesson.grammar.map(g => `<a href="#/grammar-${g}">${grammar[g-1].title}</a>`).join('')}`;
+      <a href="#/vocab-${n}">Luyện từ vựng</a><a href="#/phrases/${n}">Cụm từ · Unit ${n}</a><a href="#/bien-${n}">Biển và tin nhắn · Unit ${n}</a><a href="#/xep-${n}">Xếp câu · Unit ${n}</a><a href="#/dien-${n}">Điền từ · Unit ${n}</a><a href="#/doc-${n}">Luyện đọc · Unit ${n}</a><a href="#/ghep-${n}">Ghép đoạn · Unit ${n}</a><a href="#/cau-${n}">Luyện câu · Unit ${n}</a>${lesson.grammar.map(g => `<a href="#/grammar-${g}">${grammar[g-1].title}</a>`).join('')}`;
   }
   $('study').innerHTML = `${lesson.rule ? `<h2>${lesson.focus}</h2><p>${lesson.rule}</p>
     <div class="example"><p lang="en">${lesson.example}</p>${speechButton(lesson.example, 'Nghe ví dụ')}</div>` : ''}
@@ -319,15 +318,16 @@ function feedback(q, selected) {
     ${d?.reference ? line('Đáp án tham khảo', d.reference) : ''}
     <p>${escapeText(q.why)}</p>
     ${q.evidence ? `<p><b>Dẫn chứng:</b> <q lang="en">${escapeText(q.evidence)}</q></p>` : ''}
-    ${line('Lỗi', sentenceErrors[d?.traps?.[selected]])}
+    ${line('Lỗi', sentenceErrors[d?.traps?.[selected]] || signTraps[d?.signTraps?.[selected]]?.[0])}
     ${line(`Phương án ${selected}`, d?.other?.[selected])}
     ${d?.grammarId ? `<a class="drill-link" href="#/${d.grammarId}">Ôn ${escapeText(d.skill)} →</a>` : ''}
     ${d ? `<details><summary>Phân tích chi tiết · ${d.traps ? 'Các phương án còn lại' : escapeText(d.skill)}</summary>
       ${line('Dịch', d.translation)}${line('Dẫn chứng', d.evidence)}${other}
       ${line('Dễ nhầm', d.trap)}${line('Ghi nhớ', d.remember)}</details>` : ''}</div>`;
 }
-function renderQuestion(q, index, data, {vocabulary = false, sentence = false, reader = false, pronunciation = false} = {}) {
+function renderQuestion(q, index, data, {vocabulary = false, sentence = false, reader = false, pronunciation = false, signs = false} = {}) {
   const selected = data.answers[index];
+  const sign = signs && signParts(q);
   const manual = !scored(q);
   // Only the guided sets offer listening before submission. Never cue a live mock.
   const listen = !!q.models || (pronunciation && data.graded && !manual);
@@ -342,7 +342,8 @@ function renderQuestion(q, index, data, {vocabulary = false, sentence = false, r
     return listen ? pronunciationChoice(label, q, index, i, data) : label;
   }).join('') : `<textarea name="${index}" maxlength="1200" aria-label="Bài viết câu ${index+1}" rows="3" placeholder="Viết câu trả lời bằng tiếng Anh…">${escapeText(selected || '')}</textarea>`;
   return `<fieldset id="q${index}" ${data.graded && !sentence && !reader && !listen ? 'disabled' : ''}>
-    <legend><b>Câu ${index+1}${note ? ' · '+note : ''}</b><span lang="en">${mark(q.prompt)}</span></legend>
+    <legend><b>Câu ${index+1}${note ? ' · '+note : ''}</b><span lang="en">${mark(sign ? sign.ask : q.prompt)}</span></legend>
+    ${sign ? signStimulus(sign, data.graded ? q.detail?.highlights : undefined) : ''}
     ${sentence ? comparisonBar(pair) : ''}
     ${vocabulary ? speechButton(q.prompt.split(' /')[0].split(' (')[0], 'Nghe từ') : ''}
     ${inputs}${data.graded ? feedback(q, selected) : ''}
@@ -379,7 +380,8 @@ function renderPart(showMissing = false) {
     reading ? '<div id="reader"></div>' :
     matching ? '<div id="gap-board"></div>' :
     cloze ? '<div id="cloze-board"></div>' : '';
-  const options = {vocabulary:item.track === 'words', sentence:isSentenceGroup(group), pronunciation:isPronunciationGroup(group)};
+  const options = {vocabulary:item.track === 'words', sentence:isSentenceGroup(group),
+    pronunciation:isPronunciationGroup(group), signs:group.type === 'signs'};
   const solution = cloze && state.graded ? completedPassage(group) : '';
   const related = group.tip && activities.get(group.tip[1]);
   const help = !related ? '' : state.graded
@@ -396,6 +398,7 @@ function renderPart(showMissing = false) {
     ${board || group.questions.map((q,j) => renderQuestion(q,group.start+j,state,options)).join('')}`;
   const changed = () => { save(); updateProgress(); };
   if (order) mountOrdering($('order-board'), group, order, state, changed);
+  if (options.signs) mountSignTools($('lesson'), group, state, save);
   if (reading) mountReader($('reader'), group, state, save);
   if (matching) mountGapBoard($('gap-board'), group, state, changed);
   if (cloze) mountCloze($('cloze-board'), group, state, changed, item.track === 'cloze', showMissing);
@@ -419,24 +422,7 @@ function renderPart(showMissing = false) {
       const when = plan.dueAt ? `<p>${plan.due ? 'Đã đến lượt ôn.' : `Thử ngữ cảnh khác từ ${reviewTime(plan.dueAt)} hoặc luyện ngay.`}</p>` : '';
       $('result').insertAdjacentHTML('beforeend', when + drillLink(group.type));
     }
-    if (order) {
-      $('result').insertAdjacentHTML('beforeend', `<a class="drill-link" href="#/ordering">${item.track === 'ordering' ? 'Ôn theo cách hỏi' : 'Luyện xếp câu theo mạch ý'} →</a>`);
-    }
-    if (cloze) {
-      $('result').insertAdjacentHTML('beforeend', `<a class="drill-link" href="#/cloze">${item.track === 'cloze' ? 'Xem kết quả theo nhóm lỗi' : 'Luyện điền từ theo ngữ cảnh'} →</a>`);
-    }
-    if (options.pronunciation) {
-      $('result').insertAdjacentHTML('beforeend', `<a class="drill-link" href="#/pronunciation">${item.track === 'pronunciation' ? 'Xem kết quả và ôn từ dễ nhầm' : 'Luyện phát âm và trọng âm'} →</a>`);
-    }
-    if (group.type === 'reading') {
-      $('result').insertAdjacentHTML('beforeend', `<a class="drill-link" href="#/reading">${item.track === 'reading' ? 'Xem kết quả theo kĩ năng đọc' : 'Luyện đọc tìm dẫn chứng'} →</a>`);
-    }
-    if (options.sentence) {
-      $('result').insertAdjacentHTML('beforeend', `<a class="drill-link" href="#/sentences">${item.track === 'sentences' ? 'Xem kết quả luyện câu' : 'Luyện câu tương đương và dựng câu'} →</a>`);
-    }
-    if (matching && item.track !== 'cohesion') {
-      $('result').insertAdjacentHTML('beforeend', '<a class="drill-link" href="#/cohesion">Luyện ghép đoạn có manh mối →</a>');
-    }
+    $('result').insertAdjacentHTML('beforeend', guideLink(group,item.track));
     $('result').insertAdjacentHTML('beforeend', phrasePractice.resultLink(item, state.answers));
   }
   updateProgress();
@@ -445,7 +431,7 @@ function renderActivity(activity, reviewNumber) {
   item = activity;
   state = attempt(item);
   const target = Number(reviewNumber) - 1;
-  const review = ['ordering','cloze','sentences','reading','pronunciation'].includes(item.track) && state.graded && !!item.questions[target];
+  const review = guidedTracks.includes(item.track) && item.track !== 'cohesion' && state.graded && !!item.questions[target];
   if (review) {
     state.part = item.groups.findLastIndex(g => g.start <= target);
     if (item.reader) state.reader.cursor = target - item.reader.start;

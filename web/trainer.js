@@ -101,7 +101,7 @@ const trainer = (() => {
       ${passage ? `<details class="stimulus" open><summary>Ngữ liệu đi kèm</summary><div class="passage" lang="en">${mark(passage)}</div></details>` : ''}${context}
       ${order ? `<details class="order-preview" open><summary>Đọc đoạn đã chữa</summary><div class="passage" lang="en">${orderParagraph(group,order,data,true,true)}</div></details>` : ''}
       ${renderQuestion(paper.questions[index], index, data, {
-        sentence:data.graded && isSentenceGroup(group), pronunciation:isPronunciationGroup(group),
+        sentence:data.graded && isSentenceGroup(group), pronunciation:isPronunciationGroup(group), signs:group.type === 'signs',
       })}`;
   }
   function answerSheet(paper, run) {
@@ -127,12 +127,7 @@ const trainer = (() => {
         const link = group.tip?.[1];
         return `<div class="weak-skill"><button data-jump="${errors[0]}">${group.title} · ${errors.length} câu cần xem</button>
           <div>${link ? `<a href="#/${link}">Ôn ${activities.get(link).title} →</a>` : ''}${drillLink(group.type)}
-            ${isPronunciationGroup(group) ? '<a href="#/pronunciation">Luyện phát âm và trọng âm →</a>' : ''}
-            ${group.type === 'order' ? '<a href="#/ordering">Xếp câu theo mạch ý →</a>' : ''}
-            ${isCloze(group) ? '<a href="#/cloze">Điền từ theo ngữ cảnh →</a>' : ''}
-            ${group.type === 'reading' ? '<a href="#/reading">Đọc tìm dẫn chứng →</a>' : ''}
-            ${group.type === 'fill' ? '<a href="#/cohesion">Ghép đoạn có manh mối →</a>' : ''}
-            ${isSentenceGroup(group) ? '<a href="#/sentences">Luyện phân biệt câu →</a>' : ''}</div></div>`;
+            ${guideLink(group)}</div></div>`;
       }).join('')}</details>` : '<p>Em đã trả lời đúng cả 40 câu. Hãy thử một đề khác để kiểm tra lại.</p>'}
       ${phrasePractice.resultLink(paper, run.answers, true)}
       <a href="#/thi-thu">Về danh sách thi thử →</a></section>`;

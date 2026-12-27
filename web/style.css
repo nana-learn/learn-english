@@ -113,10 +113,26 @@ footer { padding-block:30px; flex-wrap:wrap; }
 .practice-links { display:flex; flex-wrap:wrap; gap:0 22px; }
 .drill-link { display:block; color:var(--green); font-weight:650; margin-top:8px; text-decoration:underline; }
 .sentence-errors,.reading-score { margin-top:10px; padding:14px 18px; }
-.guided-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:16px; }
+.guided-links { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:16px; }
 .guided-links .result-row { margin:0; flex-direction:column; align-items:start; justify-content:start; gap:6px; }
 .guided-links span { color:var(--muted); font-size:.91rem; }
 .guided-links a:hover { border-color:var(--green); }
+.sign-text,.sign-graphic { max-width:540px; margin:10px auto 18px; }
+.sign-text { white-space:pre-line; padding:17px 20px; font-size:1.04rem; line-height:1.6; }
+.sign-notice { text-align:center; font-weight:550; border:4px double var(--ink); border-radius:6px; background:#fff8df; }
+.sign-notice::first-line { font-weight:730; }
+.sign-message { border-radius:18px 18px 18px 3px; background:#e2f2fb; border:1px solid #b1cfe0; }
+.sign-text mark { color:inherit; background:var(--gold); border-radius:3px; }
+.sign-graphic { text-align:center; }
+.sign-graphic svg { display:block; margin:0 auto 5px; width:140px; max-width:100%; }
+.sign-graphic summary { font-size:.86rem; }
+.sign-tools { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+.sign-tools button,.sign-option button { font-size:.84rem; padding:9px 10px; min-height:42px; }
+.sign-option { display:grid; grid-template-columns:minmax(0,1fr) 78px; align-items:center; gap:8px; margin:7px 0; }
+.sign-option label { margin:0; }
+.sign-option.crossed label span { text-decoration:line-through; color:var(--muted); }
+.sign-option.crossed button,.sign-tools [aria-pressed=true] { border-color:#c39238; background:#fff3d4; color:#754700; }
+.sign-summary { margin:0 0 8px; font-size:.94rem; }
 .order-tools { display:flex; gap:7px; flex-wrap:wrap; margin-top:10px; }
 .order-tools:empty { display:none; }
 .order-tools button { font-size:.88rem; padding:9px 12px; }
@@ -354,6 +370,12 @@ label.comparing { box-shadow:inset 4px 0 #d89225; }
   .guided-links { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
   .guided-links .result-row { padding:12px; gap:2px; font-size:.91rem; }
   .guided-links span { display:none; }
+  .sign-text { font-size:1rem; padding:13px; }
+  .sign-graphic svg { width:114px; }
+  .sign-option { grid-template-columns:minmax(0,1fr) 65px; gap:5px; }
+  .sign-option label { gap:7px; padding:11px 8px; }
+  .sign-option button { padding:8px 4px; }
+  .sign-tools span { flex:1; min-width:118px; font-size:.84rem; }
   .order-tiles button { font-size:.96rem; padding:10px; gap:7px; }
   .order-tools { gap:5px; }
   .order-tools button { padding:10px 7px; font-size:.82rem; }

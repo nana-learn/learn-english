@@ -44,7 +44,7 @@ const studyTips = {
 };
 const letters = 'ABCD';
 const activities = new Map();
-const tracks = { course: [], grammar: [], words: [], drills: [], ordering: [], cloze: [], cohesion: [], sentences: [], reading: [], pronunciation: [], exams: [] };
+const tracks = { course: [], grammar: [], words: [], drills: [], signs: [], ordering: [], cloze: [], cohesion: [], sentences: [], reading: [], pronunciation: [], exams: [] };
 
 function addActivity(track, id, title, label, parts, lesson = null, paper = null) {
   let start = 0;
@@ -109,6 +109,7 @@ function restoreAttempt(item, data) {
   const graded = data.graded === true && missingIndex(item, data.answers) < 0;
   const saved = { part: data.part, answers: data.answers, graded };
   if (data.orderDraft) restoreOrderDraft(item, saved, data.orderDraft);
+  if (data.eliminated) restoreEliminations(item, saved, data.eliminated);
   if (item.groups.some(isCloze)) saved.cloze = clozeDraft(item, data.cloze);
   if (item.reader) saved.reader = readerProgress(item.reader, data.reader);
   if (item.track === 'pronunciation') saved.notes = pronunciationNotes(item, data.notes);

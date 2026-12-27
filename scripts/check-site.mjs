@@ -11,6 +11,7 @@ import { checkReading } from './check-reading.mjs';
 import { checkPronunciation } from './check-pronunciation.mjs';
 import { checkCloze } from './check-cloze.mjs';
 import { checkOrder } from './check-order.mjs';
+import { checkSigns } from './check-signs.mjs';
 
 const [root = fileURLToPath(new URL('../web/', import.meta.url)), version] = process.argv.slice(2);
 const read = name => readFileSync(join(root, name), 'utf8');
@@ -37,7 +38,7 @@ for (const [, id] of app.matchAll(/\$\('([\w-]+)'\)/g)) {
 }
 const { activities, tracks, units, grammar, words, emptyAttempt, missingIndex, score, restoreAttempt, choiceLetters } =
   runInContext('({ activities, tracks, units, grammar, words, emptyAttempt, missingIndex, score, restoreAttempt, choiceLetters })', context);
-assert.equal(activities.size, 202);
+assert.equal(activities.size, 214);
 assert.equal(grammar.length, 30);
 assert.equal(tracks.exams.length, 50);
 assert.equal(new Set(Array.from(activities.values(), a => a.storageKey)).size, activities.size);
@@ -57,7 +58,7 @@ for (const [i,u] of units.entries()) {
 }
 for (let i=1; i<=4; i++) assert(activities.get(`review-${i}`).lesson.story);
 for (const t of grammar) assert(t.rule && t.example && t.trap && t.questions.length >= 3);
-const counts = { course: 52, grammar: 90, words: 266, drills: 80, ordering: 24, cloze: 120, cohesion: 48, sentences: 48, reading: 72, pronunciation: 48, exams: 1990 };
+const counts = { course: 52, grammar: 90, words: 266, drills: 80, signs: 24, ordering: 24, cloze: 120, cohesion: 48, sentences: 48, reading: 72, pronunciation: 48, exams: 1990 };
 for (const [track, list] of Object.entries(tracks)) {
   assert.equal(list.flatMap(a => a.questions).length, counts[track]);
 }
@@ -174,6 +175,7 @@ checkReading(context);
 checkPronunciation(context);
 checkCloze(context);
 checkOrder(context);
+checkSigns(context);
 for (const item of activities.values()) {
   const { id, groups, questions } = item;
   assert(item.title && item.label && item.count > 0, id);
@@ -275,4 +277,4 @@ const mixedPaper = activities.get('hn26-36');
 const errors = missedQuestions(mixedPaper, mixedPaper.questions.map(() => null));
 assert.equal(errors.length, mixedPaper.count);
 assert(errors.every(i => i < 28 && mixedPaper.questions[i].key !== '?'));
-console.log(`OK: ${activities.size} activities + 48 phrase pairs, 2,934 prompts, 50 papers, ${mockPapers.length} mock options; sentence ordering, context blanks, pronunciation models, reading evidence, sentence comparisons, gap boards, grading, deadlines and review schedules passed.`);
+console.log(`OK: ${activities.size} activities + 48 phrase pairs, 2,958 prompts, 50 papers, ${mockPapers.length} mock options; signs, sentence ordering, context blanks, pronunciation models, reading evidence, sentence comparisons, gap boards, grading, deadlines and review schedules passed.`);

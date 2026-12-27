@@ -24,6 +24,18 @@ Sau khi chữa lỗi trong một đề, vào [Luyện dạng](https://nana-learn
 
 **Căn cứ biên soạn:** [Phân tích đề Hà Nội 2026 trên VTV](https://vtv.vn/de-thi-va-dap-an-mon-tieng-anh-vao-lop-10-ha-noi-nam-2026-100260530162032529.htm) nhấn mạnh cụm từ cố định, cụm động từ và việc thay đổi cách hỏi sắp xếp câu. [Pan & Rickard (2018), tổng quan về vận dụng sau luyện tập](https://doi.org/10.1037/bul0000151) cho thấy lợi ích phụ thuộc cách đặt câu hỏi và bối cảnh. Các cặp A/B dùng tình huống khác nhau thay vì chỉ đảo đáp án. Mốc 24 giờ, công thức xếp bài và câu hỏi là lựa chọn của website, không phải quy định thi hay kết luận về khoảng ôn tối ưu.
 
+## Biển báo và tin nhắn
+
+Đối chiếu theo đúng mã đề: ở [011 năm 2025](https://navi.edu.vn/thu-vien/wp-content/uploads/2025/06/de-thi-tuyen-sinh-lop-10-mon-tieng-anh-nam-2025-2026-so-gddt-ha-noi.pdf), câu 29 hỏi về phí túi nhựa, câu 30 về tin nhắn của Emma. Trong [019 năm 2026](https://img.loigiaihay.com/picture/share_img/2026/0601/de-thi-vao-10-mon-anh-ha-noi-2026-co-dap-an-va-loi-giai-chi-tiet-1780308804.pdf), câu 35 yêu cầu hiểu lời nhắc báo cho nhân viên an ninh khi thấy túi không có người trông, câu 36 là thông báo tại sân chơi. Không suy ra rằng mỗi năm bắt buộc có một biển giao thông và một tin nhắn.
+
+1. Mở [12 bài theo Unit](https://nana-learn.github.io/learn-english/#/signs). Bấm **Che A–D**, tự nói lại ai cần làm gì, thông tin nào thay đổi và điều kiện nào phải giữ. Với hình vẽ, xem dấu gạch chéo nằm trên thiết bị hay chỉ trên loa. Nếu cần, mở **Mô tả hình**.
+2. Thử [bài 1](https://nana-learn.github.io/learn-english/#/bien-1) về phí tham gia hoặc [bài 8](https://nana-learn.github.io/learn-english/#/bien-8) về giờ vào và giờ đóng cửa. Bấm **Loại** để gạch phương án sai. Có thể bỏ gạch hoặc chọn lại ngay bằng nút tròn. Dù đã gạch ba phương án, em vẫn phải chọn A–D. Dấu gạch là ghi chú, không tính điểm.
+3. Nộp bài để đối chiếu từ khoá và lời giải tiếng Việt. Đọc lí do loại các lựa chọn còn lại, kể cả khi đã chọn đúng. Bảng lỗi phân loại theo phương án thực sự chọn trong 12 bài đã nộp, không dùng bài dở hoặc điểm thi thử.
+
+Bảng loại trừ còn dùng được trong 46 đề không bấm giờ và hai bài luyện dạng. Hình SVG tự vẽ từ mô tả, không đăng ảnh quét. Khi thi thử chỉ hiển thị đề và lựa chọn, không có dấu gạch hoặc gợi ý. Câu thảo luận vẫn không tính điểm.
+
+**Tham khảo:** [Cambridge English, Reading Part 1, bước 5–6](https://www.cambridgeenglish.org/images/563301-B1-Preliminary-for-Schools-Reading-Part-1.pdf#page=1) về đọc văn bản trước rồi kiểm tra cả phương án sai · [British Council: Shopping signs and notices](https://learnenglishteens.britishcouncil.org/skills/reading/a2-reading/shopping-signs-notices). Trang dùng bốn phương án theo đề Hà Nội, không dùng cách chấm của Cambridge.
+
 ## Xếp câu theo mạch ý
 
 Ở [mã 011 năm 2025](https://navi.edu.vn/thu-vien/wp-content/uploads/2025/06/de-thi-tuyen-sinh-lop-10-mon-tieng-anh-nam-2025-2026-so-gddt-ha-noi.pdf), câu 17 hỏi câu chủ đề mở đoạn, câu 18 yêu cầu xếp ba câu vào giữa đoạn. *These non-verbal signals* phải có những tín hiệu như ánh mắt, cử chỉ được nêu trước đó. Ở [mã 019 năm 2026](https://img.loigiaihay.com/picture/share_img/2026/0601/de-thi-vao-10-mon-anh-ha-noi-2026-co-dap-an-va-loi-giai-chi-tiet-1780308804.pdf), câu 25 yêu cầu hoàn thành **phần đầu** chứ không chọn câu mở đoạn. Câu 26 xếp ba câu còn lại: *Finally* giới thiệu hành động cuối, nhưng sau đó vẫn còn câu tổng kết. Một số đề luyện lại yêu cầu xếp trước, chọn câu kết sau. Đây là các cách hỏi đã gặp, không phải dự báo.
